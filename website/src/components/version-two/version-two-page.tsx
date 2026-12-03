@@ -250,7 +250,7 @@ export function VersionTwoPage({
               <p className="operational-label text-on-ink">
                 Workflow transformation and implementation
               </p>
-              <h1 className="mt-7 max-w-[11ch] font-editorial text-[clamp(3.75rem,8vw,7.25rem)] leading-[0.88] font-normal tracking-[-0.055em]">
+              <h1 className="mt-7 max-w-[14ch] type-display">
                 Turn manual workflows into production systems.
               </h1>
               <p className="mt-8 max-w-[30ch] text-xl leading-8 text-on-ink lg:text-2xl lg:leading-9">
@@ -307,7 +307,7 @@ export function VersionTwoPage({
             <p className="operational-label text-signal-strong md:col-span-4">
               How it fits
             </p>
-            <h2 className="max-w-[16ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em] md:col-span-8">
+            <h2 className="max-w-[19ch] type-chapter md:col-span-8">
               We redesign your workflow with your team. You run it where it works best.
             </h2>
           </div>
@@ -355,7 +355,7 @@ export function VersionTwoPage({
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-7">
               <p className="operational-label text-signal-strong">Built from real cases</p>
-              <h2 className="mt-6 max-w-[13ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[16ch] type-chapter">
                 We start with your hardest real cases.
               </h2>
             </div>
@@ -401,7 +401,7 @@ export function VersionTwoPage({
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-7">
               <p className="operational-label text-signal-strong">What you get</p>
-              <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[15ch] type-chapter">
                 Working systems your team can take over.
               </h2>
               <p className="mt-7 max-w-[44ch] text-base leading-7 text-muted-foreground">
@@ -438,7 +438,7 @@ export function VersionTwoPage({
               <p className="operational-label text-on-ink">
                 Workflow pilot
               </p>
-              <h2 className="mt-6 max-w-[11ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[15ch] type-chapter-sans">
                 Turn one repeatable workstream into a working AI skill or plugin.
               </h2>
               <p className="mt-7 max-w-[50ch] text-base leading-7 text-on-ink">
@@ -506,7 +506,7 @@ export function VersionTwoPage({
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-8">
               <p className="operational-label text-signal-strong">Where this applies</p>
-              <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[15ch] type-chapter">
                 Different workflows, the same failure points.
               </h2>
             </div>
@@ -567,7 +567,7 @@ export function VersionTwoPage({
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-8">
               <p className="operational-label text-signal-on-ink">Workflow opportunity estimate</p>
-              <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[16ch] type-chapter-sans">
                 Put a number on the opportunity.
               </h2>
             </div>
@@ -592,7 +592,7 @@ export function VersionTwoPage({
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-7">
               <p className="operational-label text-signal-strong">How we work</p>
-              <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[15ch] type-chapter">
                 Prove the result before you expand.
               </h2>
               <p className="mt-7 max-w-[32ch] text-base leading-7 text-muted-foreground">
@@ -623,7 +623,7 @@ export function VersionTwoPage({
         <div className="section-shell grid gap-12 py-20 sm:py-24 md:grid-cols-12 md:gap-6 lg:py-32">
           <div className="md:col-span-5 md:pr-10">
             <p className="operational-label text-signal-strong">Before we start</p>
-            <h2 className="mt-6 max-w-[10ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+            <h2 className="mt-6 max-w-[14ch] type-chapter-sans">
               Common questions.
             </h2>
           </div>
@@ -652,7 +652,7 @@ export function VersionTwoPage({
           <div className="flex flex-col justify-between gap-12 border border-ink-line p-6 sm:p-9 md:col-span-5 md:border-r-0 lg:p-12">
             <div>
               <p className="operational-label text-signal-on-ink">Get in touch</p>
-              <h2 className="mt-6 max-w-[10ch] font-editorial text-[clamp(3rem,5.2vw,5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[13ch] type-chapter">
                 Show us the workflow you want to fix.
               </h2>
               <p className="mt-7 max-w-[42ch] text-base leading-7 text-on-ink-muted">

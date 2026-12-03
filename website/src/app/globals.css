@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/instrument-sans";
-@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@fontsource/ibm-plex-mono/latin-600.css";
@@ -155,6 +155,45 @@
 }
 
 @layer components {
+  /* Display roles: serif for the H1 and narrative chapters, sans for functional chapters. */
+  .type-display {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 420;
+    font-size: clamp(3rem, 6.2vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .type-chapter {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 420;
+    font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .type-chapter-sans {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4.2vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .type-figure {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
   .casefile-svg {
     display: block;
     width: 100%;

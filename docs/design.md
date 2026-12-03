@@ -144,7 +144,13 @@ The previous five-percent cap on blue is retired. Cobalt may form one or two ful
 ### Typography
 
 - **Primary:** Instrument Sans. Use for navigation, body, controls, card titles, and functional titles.
-- **Display:** Instrument Serif for the homepage H1 and chapter H2s (owner decision, December 2026), and for large display numbers such as the calculator result. Keep body, cards, and controls in sans so the serif stays a display voice.
+- **Display:** Newsreader (variable, optical sizes; SIL Open Font License) for the H1 and narrative chapter H2s (owner decision, December 2026), and for large display numbers such as the calculator result. Functional chapters (offer, calculator, FAQ) and all H3s stay in Instrument Sans 600. Keep body, cards, and controls in sans so the serif stays a display voice.
+- **Display roles** (defined in `website/src/app/globals.css`):
+  - `type-display`: H1, serif 420, `clamp(3rem, 6.2vw, 5.5rem)`, line-height 0.98, tracking −0.02em.
+  - `type-chapter`: narrative H2, serif 420, `clamp(2.5rem, 4.6vw, 4.5rem)`, line-height 1.02, tracking −0.015em.
+  - `type-chapter-sans`: functional H2, sans 600, `clamp(2.25rem, 4.2vw, 4rem)`, line-height 1, tracking −0.035em.
+  - `type-figure`: large serif numerals, lining tabular figures, tracking −0.02em.
+- Do not track the serif tighter than −0.02em or set it below 0.98 line-height; below 2.5rem use tracking 0 or switch to sans.
 - **Operational:** IBM Plex Mono. Use for case IDs, stage labels, provenance, ASCII, and measurements.
 
 Key roles:
