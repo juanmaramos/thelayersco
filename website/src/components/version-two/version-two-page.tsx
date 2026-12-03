@@ -3,6 +3,11 @@ import { IconArrowNarrowRight } from "@tabler/icons-react"
 
 import { WorkflowOpportunityCalculator } from "@/components/calculator/workflow-opportunity-calculator"
 import { WorkflowForm } from "@/components/forms/workflow-form"
+import {
+  BaselineComparisonFigure,
+  HandoverPackageFigure,
+  HeroLayersFigure,
+} from "@/components/illustrations/operational-figures"
 import { PlatformLogoStrip } from "@/components/site/platform-logo-strip"
 import { TrackedAnchor } from "@/components/site/tracked-anchor"
 import {
@@ -35,9 +40,9 @@ const outcomes = [
 
 const deliverables = [
   {
-    name: "Your method, with the context it needs",
+    name: "Your method, written down so the system can follow it",
     description:
-      "Only the information this workflow needs, with a clear owner and an agreed expectation for keeping it current.",
+      "Only the information this workflow needs, with an owner who keeps it current.",
   },
   {
     name: "AI and software, each with a role",
@@ -47,12 +52,12 @@ const deliverables = [
   {
     name: "A clear before-and-after",
     description:
-      "Agree the measures that matter: cycle time, quality, errors, rework, expert intervention, satisfaction, and business impact.",
+      "Pick two measures before we start, usually cycle time and error rate. We report the same ones after launch.",
   },
   {
     name: "Your team, ready to run it",
     description:
-      "A named maintainer receives source ownership and freshness expectations, tests, controls, decision log, release history, and operating documentation.",
+      "Someone on your team owns it after handover, with the tests and documentation to run it.",
   },
 ] as const
 
@@ -78,7 +83,7 @@ const workflowPatterns = [
   {
     name: "Deliverable production and approval",
     description:
-      "We turn a repeatable method into a production flow for reports, assessments, proposals, or other client deliverables. Review stays part of the process.",
+      "We turn a repeatable method into a production flow for reports, assessments, proposals, or other client deliverables. An expert still reviews before anything goes out.",
     layout: "md:col-span-4",
   },
   {
@@ -148,7 +153,7 @@ const faqItems = [
   {
     question: "Do we need to replace our existing platforms?",
     answer:
-      "Usually not. Run the workflow in Amplio or your approved AI environment, and connect only what it needs. Important instructions, tests, decision rules, and data boundaries stay documented so they can move where the target environment supports them.",
+      "Usually not. Run the workflow in your approved AI environment, and connect only what it needs. Important instructions, tests, decision rules, and data boundaries stay documented so they can move where the target environment supports them.",
   },
   {
     question: "What remains under human control?",
@@ -158,7 +163,7 @@ const faqItems = [
   {
     question: "How do you prove the result?",
     answer:
-      "Before we build, we agree on the baseline and measures that matter: cycle time, quality, errors, rework, expert intervention, satisfaction, or business impact. We use the same scorecard before and after launch.",
+      "Before we build, we agree today's baseline and two or three measures that matter to you, such as cycle time, error rate, or expert hours. We use the same scorecard before and after launch.",
   },
   {
     question: "What happens before production?",
@@ -168,11 +173,11 @@ const faqItems = [
   {
     question: "How do you work with IT, security, and compliance?",
     answer:
-      "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, controls, and risk review before production. The scrutiny matches the risk.",
+      "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, controls, and risk review before production. Connectors use your existing sign-in, get only the permissions they need, and log every call.",
   },
 ] as const
 
-export type VersionTwoHeroBackground = "still-life" | "colorflow"
+export type VersionTwoHeroBackground = "solid" | "still-life" | "colorflow"
 
 type VersionTwoPageProps = {
   contactEmail: string | null
@@ -190,6 +195,7 @@ export function VersionTwoPage({
   schedulingUrl,
 }: VersionTwoPageProps) {
   const usesColorflow = heroBackground === "colorflow"
+  const usesSolid = heroBackground === "solid"
 
   return (
     <main id="main-content">
@@ -198,7 +204,7 @@ export function VersionTwoPage({
         data-theme="signal"
         id="top"
       >
-        {usesColorflow ? (
+        {usesSolid ? null : usesColorflow ? (
           <>
             <div
               aria-hidden="true"
@@ -228,32 +234,37 @@ export function VersionTwoPage({
             src="/images/hero-operational-still-life-2x.webp"
           />
         )}
-        <div
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-0",
-            usesColorflow ? "bg-ink/35" : "bg-ink/25"
-          )}
-        />
+        {usesSolid ? null : (
+          <div
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-0",
+              usesColorflow ? "bg-ink/35" : "bg-ink/25"
+            )}
+          />
+        )}
 
         <div className="section-shell relative z-10 flex flex-col justify-between py-16 sm:py-20 lg:min-h-[calc(100svh-4.5rem)] lg:py-24">
           <div className="grid gap-10 md:grid-cols-12 md:items-end md:gap-6">
-            <div className="md:col-span-9">
+            <div className="md:col-span-7">
               <p className="operational-label text-on-ink">
                 Workflow transformation and implementation
               </p>
               <h1 className="mt-7 max-w-[11ch] font-editorial text-[clamp(3.75rem,8vw,7.25rem)] leading-[0.88] font-normal tracking-[-0.055em]">
                 Turn manual workflows into production systems.
               </h1>
+              <p className="mt-8 max-w-[30ch] text-xl leading-8 text-on-ink lg:text-2xl lg:leading-9">
+                AI on top of a messy process is still a messy process.
+              </p>
             </div>
-            <p className="max-w-[26ch] pb-1 text-lg leading-8 text-on-ink md:col-span-3 md:ml-auto md:bg-ink/90 md:p-5 lg:text-xl lg:leading-9">
-              Adding AI to a fragmented workflow does not repair the process underneath it.
-            </p>
+            <div className="hidden md:col-span-5 md:block">
+              <HeroLayersFigure className="ml-auto max-w-lg" />
+            </div>
           </div>
 
           <div className="mt-16 grid gap-8 border-t border-white/55 pt-7 md:grid-cols-12 md:gap-6 lg:mt-24">
             <p className="max-w-[52ch] text-lg leading-8 text-on-ink md:col-span-7 lg:text-xl">
-              We work with an internal process champion and the people who run the work to redesign one workflow, build the production system, and measure the result.
+              We work alongside the people who run one People, Workforce or client-delivery workflow. Together we redesign it, build the tested system that runs it in the AI tools your company already approves, and measure the result against today&apos;s baseline.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row md:col-span-5 md:justify-end">
               <TrackedAnchor
@@ -283,7 +294,7 @@ export function VersionTwoPage({
             {outcomes.map((outcome) => (
               <div className="border-r border-b border-line bg-background p-5 sm:p-6" key={outcome.name}>
                 <dt className="text-base font-semibold">{outcome.name}</dt>
-                <dd className="mt-2 text-sm leading-6 text-muted-foreground">{outcome.description}</dd>
+                <dd className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">{outcome.description}</dd>
               </div>
             ))}
           </dl>
@@ -294,9 +305,9 @@ export function VersionTwoPage({
         <div className="section-shell py-20 sm:py-24 lg:py-28">
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
             <p className="operational-label text-signal-strong md:col-span-4">
-              Start with the work
+              How it fits
             </p>
-            <h2 className="max-w-[16ch] text-[clamp(2.75rem,5vw,4.75rem)] leading-[0.96] font-semibold tracking-[-0.05em] md:col-span-8">
+            <h2 className="max-w-[16ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em] md:col-span-8">
               We redesign your workflow with your team. You run it where it works best.
             </h2>
           </div>
@@ -306,10 +317,10 @@ export function VersionTwoPage({
               <span className="font-mono text-xs text-signal-strong">01</span>
               <div>
                 <h3 className="text-2xl font-semibold tracking-[-0.03em]">
-                  We redesign your workflow with your team.
+                  Redesign it with the people who do it.
                 </h3>
-                <p className="mt-4 max-w-[34ch] text-sm leading-6 text-muted-foreground">
-                  Layers works with your process champion and the people who run the work.
+                <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
+                  We work with the process owner and the people who handle the cases every day.
                 </p>
               </div>
             </li>
@@ -319,8 +330,8 @@ export function VersionTwoPage({
                 <h3 className="text-2xl font-semibold tracking-[-0.03em]">
                   You run it in your approved AI platform.
                 </h3>
-                <p className="mt-4 max-w-[34ch] text-sm leading-6 text-muted-foreground">
-                  Workflow Launch turns the first workstream into a tested working version for Claude, ChatGPT Work, Codex, Gemini, or your internal assistant.
+                <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
+                  A workflow pilot turns the first workstream into a tested working version for Claude, ChatGPT Work, Codex, Gemini, or your internal assistant.
                 </p>
               </div>
             </li>
@@ -328,11 +339,10 @@ export function VersionTwoPage({
               <span className="font-mono text-xs text-signal-strong">03</span>
               <div>
                 <h3 className="text-2xl font-semibold tracking-[-0.03em]">
-                  Use Amplio if you need one.
+                  Connect only what it needs.
                 </h3>
-                <p className="mt-4 max-w-[34ch] text-sm leading-6 text-muted-foreground">
-                  <a className="font-semibold text-foreground underline decoration-signal-strong underline-offset-4" href="https://ampliohq.com">Amplio</a>{" "}
-                  gives your team a place to run and share AI work.
+                <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
+                  We link the systems the workflow touches through your existing sign-in, with only the permissions it needs and every call logged.
                 </p>
               </div>
             </li>
@@ -344,13 +354,13 @@ export function VersionTwoPage({
         <div className="section-shell py-20 sm:py-24 lg:py-28">
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-7">
-              <p className="operational-label text-signal-strong">Close to the work</p>
+              <p className="operational-label text-signal-strong">Built from real cases</p>
               <h2 className="mt-6 max-w-[13ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
-                The work tells us what to build.
+                We start with your hardest real cases.
               </h2>
             </div>
             <p className="max-w-[42ch] self-end text-lg leading-8 text-muted-foreground md:col-span-5">
-              We work directly with the people who run the process. Their real cases show us where it breaks and what the new system has to handle.
+              We work directly with the people who run the process. Their cases show us where it breaks and what the new system has to handle.
             </p>
           </div>
 
@@ -358,9 +368,9 @@ export function VersionTwoPage({
             <li className="flex min-h-56 flex-col justify-between border-r border-b border-line-strong p-6 lg:p-8">
               <span className="font-mono text-xs text-signal-strong">01</span>
               <div>
-                <h3 className="text-xl font-semibold tracking-[-0.025em]">See the work as it runs</h3>
-                <p className="mt-4 max-w-[34ch] text-sm leading-6 text-muted-foreground">
-                  We follow a case from request to decision and watch where it slows down. The real process often lives in workarounds that no document captured.
+                <h3 className="text-xl font-semibold tracking-[-0.025em]">Follow real cases</h3>
+                <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
+                  We follow a case from request to decision and note every handoff, wait, and workaround. Many of the rules were never written down.
                 </p>
               </div>
             </li>
@@ -368,7 +378,7 @@ export function VersionTwoPage({
               <span className="font-mono text-xs text-signal-strong">02</span>
               <div>
                 <h3 className="text-xl font-semibold tracking-[-0.025em]">Build for the difficult cases</h3>
-                <p className="mt-4 max-w-[34ch] text-sm leading-6 text-muted-foreground">
+                <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
                   We use the systems and policies already in place. Exceptions are part of the test from the beginning.
                 </p>
               </div>
@@ -377,7 +387,7 @@ export function VersionTwoPage({
               <span className="font-mono text-xs text-signal-strong">03</span>
               <div>
                 <h3 className="text-xl font-semibold tracking-[-0.025em]">Carry it into use</h3>
-                <p className="mt-4 max-w-[34ch] text-sm leading-6 text-muted-foreground">
+                <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
                   The team that learns the workflow also builds it and proves it in use. Handover includes the checks and documentation your team needs.
                 </p>
               </div>
@@ -389,25 +399,17 @@ export function VersionTwoPage({
       <section className="section-anchor" id="deliverable">
         <div className="section-shell py-20 sm:py-24 lg:py-32">
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-8">
+            <div className="md:col-span-7">
               <p className="operational-label text-signal-strong">What you get</p>
               <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
                 Working systems your team can take over.
               </h2>
               <p className="mt-7 max-w-[44ch] text-base leading-7 text-muted-foreground">
-                The work includes everything needed to move from today&apos;s process to a system your team can own.
+                Everything your team needs to run the new workflow without us.
               </p>
             </div>
-            <div className="artwork-drift relative min-h-56 self-center sm:min-h-64 md:col-span-4 md:min-h-80">
-              <Image
-                alt=""
-                aria-hidden="true"
-                className="object-contain md:translate-x-3 md:scale-110"
-                fill
-                loading="eager"
-                sizes="(min-width: 768px) 33vw, 100vw"
-                src="/images/layers-glass-fold.webp"
-              />
+            <div className="self-center md:col-span-5">
+              <HandoverPackageFigure className="max-w-md md:ml-auto" />
             </div>
           </div>
 
@@ -417,7 +419,7 @@ export function VersionTwoPage({
                 <span className="font-mono text-xs text-signal-strong">{String(index + 1).padStart(2, "0")}</span>
                 <div className="mt-14">
                   <h3 className="min-h-14 max-w-[16ch] text-xl leading-7 font-semibold tracking-[-0.025em]">{item.name}</h3>
-                  <p className="mt-4 text-sm leading-6 text-muted-foreground">{item.description}</p>
+                  <p className="mt-4 text-[0.9375rem] leading-[1.6] text-muted-foreground">{item.description}</p>
                 </div>
               </article>
             ))}
@@ -434,23 +436,23 @@ export function VersionTwoPage({
           <div className="grid gap-10 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-7">
               <p className="operational-label text-on-ink">
-                Workflow Launch
+                Workflow pilot
               </p>
               <h2 className="mt-6 max-w-[11ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
                 Turn one repeatable workstream into a working AI skill or plugin.
               </h2>
               <p className="mt-7 max-w-[50ch] text-base leading-7 text-on-ink">
-                We map how the work runs, remove unnecessary steps, and build
-                the smallest reliable solution inside the AI environment your
-                team already uses.
+                We map how the workflow runs today, remove the steps nobody
+                needs, and build the smallest reliable version inside the AI
+                environment your team already uses.
               </p>
 
               <div className="mt-8 border-t border-white/45 pt-5">
                 <p className="font-mono text-[0.6875rem] leading-5 tracking-[0.05em] text-on-ink uppercase">
-                  Run it in Amplio or your approved AI environment
+                  Run it in your approved AI environment
                 </p>
                 <PlatformLogoStrip tone="inverse" />
-                <p className="mt-4 text-sm leading-6 text-on-ink">
+                <p className="mt-4 text-[0.9375rem] leading-[1.6] text-on-ink">
                   Examples include Claude, ChatGPT Work, Codex, Gemini, and internal assistants.
                 </p>
               </div>
@@ -469,7 +471,7 @@ export function VersionTwoPage({
                     <h3 className="text-xl leading-7 font-semibold tracking-[-0.025em]">
                       {option.title}
                     </h3>
-                    <p className="mt-2 max-w-[48ch] text-sm leading-6 text-on-ink">
+                    <p className="mt-2 max-w-[48ch] text-[0.9375rem] leading-[1.6] text-on-ink">
                       {option.description}
                     </p>
                   </div>
@@ -480,8 +482,8 @@ export function VersionTwoPage({
 
           <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-white/45 pt-7 sm:flex-row sm:items-center">
             <p className="max-w-[62ch] text-base leading-7 text-on-ink">
-              A first version can be tested in as little as two weeks. Timing
-              depends on the workflow, data, integrations, and approvals.
+              A workflow pilot takes 4–6 weeks on your real cases and ends
+              with a clear go or no-go for production.
             </p>
             <TrackedAnchor
               className={cn(
@@ -490,9 +492,9 @@ export function VersionTwoPage({
               )}
               eventName="cta_click"
               eventProperties={{ location: "homepage_workflow_launch" }}
-              href="/workflow-launch"
+              href="/workflow-pilot"
             >
-              See how Workflow Launch works
+              How a workflow pilot works
               <IconArrowNarrowRight data-icon="inline-end" />
             </TrackedAnchor>
           </div>
@@ -505,11 +507,11 @@ export function VersionTwoPage({
             <div className="md:col-span-8">
               <p className="operational-label text-signal-strong">Where this applies</p>
               <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
-                The same problems show up in very different work.
+                Different workflows, the same failure points.
               </h2>
             </div>
             <p className="max-w-[42ch] self-end text-base leading-7 text-muted-foreground md:col-span-4">
-              An intake queue and a monthly report may look unrelated. Both can break when information is missing, rules live in someone&apos;s head, or approval has no clear owner.
+              An intake queue and a monthly report look unrelated. Both break when information is missing or nobody owns the approval.
             </p>
           </div>
 
@@ -530,7 +532,7 @@ export function VersionTwoPage({
                   <h3 className="max-w-[18ch] text-2xl leading-8 font-semibold tracking-[-0.03em]">
                     {pattern.name}
                   </h3>
-                  <p className="mt-5 max-w-[58ch] text-sm leading-6 text-muted-foreground">
+                  <p className="mt-5 max-w-[58ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
                     {pattern.description}
                   </p>
                 </div>
@@ -540,8 +542,8 @@ export function VersionTwoPage({
 
           <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-line-strong pt-7 sm:flex-row sm:items-center">
             <p className="max-w-[68ch] text-base leading-7 text-muted-foreground">
-              A good first workflow is frequent, painful, has a known output,
-              a clear owner, representative examples, and a quick human review.
+              Good first candidates are frequent and painful, with a clear owner
+              and real examples we can test on.
             </p>
             <TrackedAnchor
               className={cn(buttonVariants({ size: "text", variant: "link" }), "shrink-0")}
@@ -564,7 +566,7 @@ export function VersionTwoPage({
         <div className="section-shell py-20 sm:py-24 lg:py-32">
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-8">
-              <p className="operational-label text-signal">Workflow opportunity estimate</p>
+              <p className="operational-label text-signal-on-ink">Workflow opportunity estimate</p>
               <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
                 Put a number on the opportunity.
               </h2>
@@ -588,26 +590,17 @@ export function VersionTwoPage({
       <section className="section-anchor" id="approach">
         <div className="section-shell py-20 sm:py-24 lg:py-32">
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-8">
+            <div className="md:col-span-7">
               <p className="operational-label text-signal-strong">How we work</p>
               <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
-                Prove the result before expanding the work.
+                Prove the result before you expand.
               </h2>
               <p className="mt-7 max-w-[32ch] text-base leading-7 text-muted-foreground">
-                We establish the baseline first, then measure what changes. The evidence tells us where further investment will pay off.
+                We measure today&apos;s baseline first, then the same measures after the change. The numbers decide what to build next.
               </p>
             </div>
-            <div className="artwork-drift w-full max-w-sm self-center md:col-span-4 md:ml-auto">
-              <div className="relative aspect-square w-full max-w-96">
-                <Image
-                  alt=""
-                  aria-hidden="true"
-                  className="object-contain"
-                  fill
-                  sizes="(min-width: 768px) 25vw, 100vw"
-                  src="/images/layers-gradient-cube.png"
-                />
-              </div>
+            <div className="w-full max-w-md self-center md:col-span-5 md:ml-auto">
+              <BaselineComparisonFigure />
             </div>
           </div>
 
@@ -617,7 +610,7 @@ export function VersionTwoPage({
                 <span className="font-mono text-xs text-signal-strong">{step.number}</span>
                 <div>
                   <h3 className="max-w-[15ch] text-2xl leading-7 font-semibold tracking-[-0.03em]">{step.title}</h3>
-                  <p className="mt-5 text-sm leading-6 text-muted-foreground">{step.description}</p>
+                  <p className="mt-5 text-[0.9375rem] leading-[1.6] text-muted-foreground">{step.description}</p>
                   <p className="mt-6 border-t border-line pt-4 text-sm leading-6 font-medium">{step.decision}</p>
                 </div>
               </li>
@@ -631,7 +624,7 @@ export function VersionTwoPage({
           <div className="md:col-span-5 md:pr-10">
             <p className="operational-label text-signal-strong">Before we start</p>
             <h2 className="mt-6 max-w-[10ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
-              Questions worth asking up front.
+              Common questions.
             </h2>
           </div>
 
@@ -658,16 +651,16 @@ export function VersionTwoPage({
         <div className="section-shell grid py-20 sm:py-24 md:grid-cols-12 lg:py-32">
           <div className="flex flex-col justify-between gap-12 border border-ink-line p-6 sm:p-9 md:col-span-5 md:border-r-0 lg:p-12">
             <div>
-              <p className="operational-label text-signal">Tell us about the work</p>
+              <p className="operational-label text-signal-on-ink">Get in touch</p>
               <h2 className="mt-6 max-w-[10ch] font-editorial text-[clamp(3rem,5.2vw,5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
-                Show us the work you want to improve.
+                Show us the workflow you want to fix.
               </h2>
               <p className="mt-7 max-w-[42ch] text-base leading-7 text-on-ink-muted">
                 Tell us how it runs today, who owns it, and what a better result looks like. A few real examples are enough to see where AI or software can help.
               </p>
             </div>
             <p className="border-t border-ink-line pt-6 font-mono text-[0.6875rem] leading-5 tracking-[0.05em] text-on-ink-muted">
-              START WITH THE WORK. THEN DECIDE WHAT TO BUILD.
+              ONE WORKFLOW. ONE BASELINE. ONE MEASURABLE RESULT.
             </p>
           </div>
 

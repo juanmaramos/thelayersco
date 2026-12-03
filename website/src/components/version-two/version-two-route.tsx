@@ -37,7 +37,7 @@ export function VersionTwoRoute({
         description="We redesign slow, manual workflows and build the systems that run them."
         location={siteConfig.publicLocation}
         navigationLinks={[
-          { label: "Workflow Launch", href: "/workflow-launch" },
+          { label: "Workflow pilot", href: "/workflow-pilot" },
           { label: "FAQ", href: "/#faq" },
         ]}
         privacyUrl={siteConfig.privacyUrl}

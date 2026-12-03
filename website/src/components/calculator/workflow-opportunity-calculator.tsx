@@ -353,14 +353,14 @@ export function WorkflowOpportunityCalculator({
           <p className="mt-8 text-sm leading-6 text-on-ink">
             Estimated annual capacity value
           </p>
-          <output className="mt-2 block font-editorial text-[clamp(3.5rem,7vw,6.5rem)] leading-[0.88] tracking-[-0.055em]">
+          <output className="mt-2 block font-editorial text-[clamp(3.5rem,7vw,6.5rem)] leading-[0.88] tracking-[-0.055em] tabular-nums">
             {currencyFormatter.format(result.returnedCapacityValue)}
           </output>
           <p className="mt-7 max-w-[38ch] text-lg leading-8 text-on-ink">
             {wholeNumberFormatter.format(result.returnedHours)} hours could move from repeat handling to higher-value work each year.
           </p>
 
-          <dl className="mt-10 grid border-t border-l border-white/40 sm:grid-cols-3">
+          <dl className="mt-10 grid border-t border-l border-white/40 tabular-nums sm:grid-cols-3">
             <div className="border-r border-b border-white/40 p-5">
               <dt className="text-xs leading-5 text-on-ink">Current workflow value</dt>
               <dd className="mt-3 text-xl font-semibold">

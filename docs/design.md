@@ -80,7 +80,7 @@ It is selectable text in IBM Plex Mono. It is not a terminal aesthetic, hero dev
 ### Avoid
 
 - abstract axonometric diamonds, orbital meshes, contour clouds, and generic network diagrams;
-- the repeated formula of tiny eyebrow, large serif heading, faint line art, and excessive empty space;
+- the repeated formula of tiny eyebrow, large heading, faint line art, and excessive empty space;
 - equal card grids that make every claim look equally important;
 - fake product UI, fake customer material, unverified metrics, or placeholder logos;
 - generic AI imagery, gradients, glow, glass, robots, brains, sparkles, and “magic” language;
@@ -125,17 +125,26 @@ The page should contain no more visual inventory than needed to explain the argu
 - `--surface-muted`: source fragments and secondary panes.
 - `--signal-strong`: full cobalt fields and accessible blue text.
 - `--signal`: active evidence, selected state, and focused detail.
+- `--signal-on-ink`: blue labels and accents on ink sections (6.1:1 on `--ink`).
 - `--signal-soft`: selected evidence surface.
 - `--human`: accountable human review.
 - `--success`: confirmed success only.
 - `--error`: errors and invalid states only.
+- `--line-input`: borders of form and calculator fields (3.6:1 on surface, meets WCAG 1.4.11).
+
+Contrast rules (checked December 2026):
+
+- Do not use `--line` alone as the boundary of an interactive control (1.4:1); use `--line-input`.
+- Do not use `--signal` as text on `--ink` or on light surfaces; use `--signal-on-ink` on ink and `--signal-strong` on light.
+- Do not use `--human` or `--on-ink-muted` on cobalt as text.
+- `--text-faint` is tuned to 4.6:1 on canvas; keep it for secondary text only.
 
 The previous five-percent cap on blue is retired. Cobalt may form one or two full page chapters when it creates hierarchy. Within light artifacts, blue and ochre remain sparse and semantic. Primary actions use ink on light or surface on cobalt; do not create a second brand color.
 
 ### Typography
 
-- **Primary and display:** Instrument Sans. Use for navigation, body, controls, H1/H2, functional titles, and oversized editorial type.
-- **Editorial counterpoint:** Instrument Serif. Use only for one short statement, quote-like transition, or rare emphasis. It is never the default H1/H2 treatment.
+- **Primary:** Instrument Sans. Use for navigation, body, controls, card titles, and functional titles.
+- **Display:** Instrument Serif for the homepage H1 and chapter H2s (owner decision, December 2026), and for large display numbers such as the calculator result. Keep body, cards, and controls in sans so the serif stays a display voice.
 - **Operational:** IBM Plex Mono. Use for case IDs, stage labels, provenance, ASCII, and measurements.
 
 Key roles:
