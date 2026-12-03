@@ -52,6 +52,8 @@
   --color-line-strong: var(--line-strong);
   --color-signal: var(--signal);
   --color-signal-strong: var(--signal-strong);
+  --color-signal-on-ink: var(--signal-on-ink);
+  --color-line-input: var(--line-input);
   --color-signal-soft: var(--signal-soft);
   --color-review: var(--human);
   --color-success: var(--success);

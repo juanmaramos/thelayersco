@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: new URL("/workflow-launch", siteConfig.canonicalUrl).toString(),
+      url: new URL("/workflow-pilot", siteConfig.canonicalUrl).toString(),
       changeFrequency: "monthly",
       priority: 0.8,
     },

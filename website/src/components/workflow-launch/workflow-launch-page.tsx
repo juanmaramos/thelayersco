@@ -121,12 +121,12 @@ const faqItems = [
   {
     question: "Do we need to replace our existing tools?",
     answer:
-      "No—not by default. We build inside the tools your team has approved and connect only the files, systems, and actions the workflow needs. We recommend a new application only when the existing environment cannot run the work reliably.",
+      "No, not by default. We build inside the tools your team has approved and connect only the files, systems, and actions the workflow needs. We recommend a new application only when the existing environment cannot run the work reliably.",
   },
   {
-    question: "How quickly can a first version be tested?",
+    question: "How long does a pilot take?",
     answer:
-      "A first version can be tested in as little as two weeks. Timing depends on the workflow, data, integrations, and approvals.",
+      "4–6 weeks on your real cases. It ends with a clear go or no-go for production. Where it lands in that range depends on the workflow, data, integrations, and approvals.",
   },
   {
     question: "Is a skill reliable enough for real work?",
@@ -141,7 +141,7 @@ const faqItems = [
   {
     question: "Are we tied to one model?",
     answer:
-      "No. Run it in Amplio or your approved AI environment. Important instructions, tests, decision rules, and data boundaries stay documented so they can move where the target environment supports them.",
+      "No. Run it in your approved AI environment. Important instructions, tests, decision rules, and data boundaries stay documented so they can move where the target environment supports them.",
   },
   {
     question: "Who owns the skills, plugins, and code?",
@@ -175,7 +175,7 @@ export function WorkflowLaunchPage({
         <div className="section-shell grid gap-12 py-16 sm:py-20 md:grid-cols-12 md:gap-6 lg:py-28">
           <div className="md:col-span-8">
             <p className="operational-label text-signal-strong">
-              Workflow Launch by Layers
+              Workflow pilot by Layers
             </p>
             <h1 className="mt-7 max-w-[11ch] font-editorial text-[clamp(3.75rem,7.7vw,7rem)] leading-[0.88] font-normal tracking-[-0.055em]">
               Turn one repeatable workstream into a working AI skill or plugin.
@@ -189,7 +189,7 @@ export function WorkflowLaunchPage({
               with your experts.
             </p>
             <p className="mt-5 max-w-[38ch] text-base leading-7 text-muted-foreground">
-              Then we build the smallest reliable solution in Amplio or the AI
+              Then we build the smallest reliable solution in the AI
               environment your team already uses. A dedicated application is
               the next step only when the work requires one.
             </p>
@@ -197,8 +197,8 @@ export function WorkflowLaunchPage({
 
           <div className="border-t border-line-strong pt-6 md:col-span-8">
             <p className="max-w-[54ch] text-sm leading-6 text-muted-foreground">
-              A first version can be tested in as little as two weeks. Timing
-              depends on the workflow, data, integrations, and approvals.
+              A pilot takes 4–6 weeks on your real cases and ends with a clear
+              go or no-go for production.
             </p>
           </div>
 
@@ -216,7 +216,7 @@ export function WorkflowLaunchPage({
 
           <div className="border-t border-line pt-5 md:col-span-12">
             <p className="font-mono text-[0.6875rem] leading-5 tracking-[0.05em] text-muted-foreground uppercase">
-              Run it in Amplio or your approved AI environment. Examples
+              Run it in your approved AI environment. Examples
               include Claude, ChatGPT Work, Codex, Gemini, and internal assistants.
             </p>
             <PlatformLogoStrip />
@@ -360,7 +360,7 @@ export function WorkflowLaunchPage({
             </div>
             <div className="border-r border-b border-line-strong bg-signal-soft p-6 sm:p-8">
               <p className="operational-label text-signal-strong">
-                With Workflow Launch
+                After the pilot
               </p>
               <p className="mt-4 max-w-[48ch] text-base leading-7">
                 The workflow prepares the package, records each check, and
@@ -455,16 +455,16 @@ export function WorkflowLaunchPage({
           <div className="grid gap-8 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-8">
               <p className="operational-label text-signal-strong">
-                Workflow Launch
+                Workflow pilot
               </p>
               <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
                 From business result to working system.
               </h2>
             </div>
             <p className="max-w-[42ch] self-end text-base leading-7 text-muted-foreground md:col-span-4">
-              We limit the first launch to one named workstream, one internal
-              process champion, and one measurable result, then test it on real
-              cases before expanding.
+              We limit a pilot to one named workstream, one process owner, and
+              one measurable result, then test it on real cases before
+              expanding.
             </p>
           </div>
 

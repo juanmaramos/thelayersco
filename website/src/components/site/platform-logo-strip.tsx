@@ -50,13 +50,11 @@ export function GeminiMark() {
 }
 
 const platforms = [
-  { name: "Amplio", isAmplio: true },
   { name: "Claude", mark: <ClaudeMark /> },
   { name: "ChatGPT Work", mark: <OpenAIMark /> },
   { name: "Codex", mark: <OpenAIMark /> },
   { name: "Gemini", mark: <GeminiMark /> },
 ] satisfies ReadonlyArray<{
-  isAmplio?: boolean
   mark?: ReactNode
   name: string
 }>
@@ -72,7 +70,7 @@ export function PlatformLogoStrip({
 }: PlatformLogoStripProps) {
   return (
     <ul
-      aria-label="AI environments for Workflow Launch"
+      aria-label="Supported AI environments"
       className={cn(
         "mt-4 grid grid-cols-2 items-center gap-y-3 text-[0.8125rem] leading-none font-medium tracking-[-0.01em] sm:flex sm:flex-wrap",
         tone === "inverse" ? "text-on-ink" : "text-foreground",
@@ -93,23 +91,7 @@ export function PlatformLogoStrip({
           )}
           key={platform.name}
         >
-          {platform.isAmplio ? (
-            <Image
-              alt=""
-              aria-hidden="true"
-              className="size-4 shrink-0 object-contain"
-              height={16}
-              src={
-                tone === "inverse"
-                  ? "/images/amplio-logo-negative.svg"
-                  : "/images/amplio-logo.svg"
-              }
-              unoptimized
-              width={16}
-            />
-          ) : (
-            platform.mark
-          )}
+          {platform.mark}
           <span>{platform.name}</span>
         </li>
       ))}

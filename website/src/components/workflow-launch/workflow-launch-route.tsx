@@ -27,7 +27,7 @@ export function WorkflowLaunchRoute() {
         location={siteConfig.publicLocation}
         navigationLinks={[
           { label: "Home", href: "/" },
-          { label: "FAQ", href: "/workflow-launch#faq" },
+          { label: "FAQ", href: "/workflow-pilot#faq" },
         ]}
         privacyUrl={siteConfig.privacyUrl}
         termsUrl={siteConfig.termsUrl}
