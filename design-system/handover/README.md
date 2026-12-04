@@ -1,16 +1,16 @@
-# Landing-page implementation handover
+# Website implementation handover
 
-This folder converts the approved **Operational Casefile** direction into a production contract for the Next.js, Tailwind v4, and shadcn application.
+This folder holds the production contract for the **One Ink** direction in the Next.js, Tailwind v4 and shadcn application. The earlier Operational Casefile contract is retired.
 
 ## Source precedence
 
-1. `docs/company-context.md` — pointer to the private company source of truth.
-2. `docs/design.md` — visual system, hierarchy, and responsive intent.
-3. `design-system/illustrations/README.md` — editable SVG construction and QA.
-4. `design-system/handover/tokens.css` — the only canonical token values.
-5. `design-system/handover/globals.css` — Tailwind v4 theme bridge.
+1. `docs/company-context.md` — pointer to the private company source of truth. Copy and claims are approved there, not here.
+2. `docs/design.md` — the visual system: tokens, type, components, imagery, layout, do's and don'ts.
+3. `design-system/handover/tokens.css` — the only canonical token values.
+4. `design-system/prints/make_prints.py` — the only source of imagery.
+5. `design-system/handover/globals.css` — an older Tailwind v4 theme bridge, kept for reference. The live bridge is `website/src/app/globals.css`.
 
-The static design previews are comparison and QA material. They do not override these written sources, and their CSS must not be copied into production.
+The static preview in `design-system/index.html`, `styles.css` and `script.js`, and everything in `design-system/illustrations/`, show the retired direction. They are history, not guidance, and their CSS must not be copied into production.
 
 ## Scaffold contract
 
@@ -18,88 +18,63 @@ The static design previews are comparison and QA material. They do not override 
 - Tailwind CSS v4.
 - shadcn preset `b77BzJ2fAo` using the project-detected Base UI configuration.
 - Framework-standard `website/src` architecture described in `docs/design.md`.
-- Server Components by default; client components only for the mobile sheet, accordion, tracked links, and form behavior.
+- Server Components by default; client components only for the mobile sheet, accordion, tracked links, calculator and form behaviour.
 
-The initialized project must report the intended preset and aliases through `npx shadcn@latest info --json`. Add primitives through the shadcn CLI rather than hand-copying another component system.
+Add primitives through the shadcn CLI rather than hand-copying another component system.
 
 ## Token contract
 
 `tokens.css` is the only place token values may live. The application keeps `website/src/app/tokens.css` as an import bridge to that file. Do not paste or redefine token values in the app.
 
-`globals.css` maps tokens to Tailwind and may contain structural recipes such as the page shell, operational labels, focus treatment, casefile SVG classes, and reduced-motion rules. It may not introduce one-off colors or a second design system.
+Token names are read by code (`website/src/lib/design-tokens.ts`). Change values; never rename or delete a name. Some names are left over from the retired direction (`--human`, `--font-serif`, `--font-mono`, `--shadow-sheet`); they stay defined and are not used in new work.
+
+`website/src/app/globals.css` maps tokens to Tailwind and holds the few structural recipes: the page shell, type roles (`.type-display`, `.type-chapter`, `.type-title`, `.type-figure`), labels (`.side-label`, `.operational-label`), the section rule (`.atlas-section`), the cobalt plate (`.plate`), the hero print rules, focus treatment and reduced motion. It may not introduce one-off colours or a second design system.
 
 ## Typography
 
-- Instrument Sans: all H1/H2 headings, body, navigation, controls, and functional titles.
-- Newsreader (variable, optical sizes): H1 and narrative chapter H2s only; see `docs/design.md` display roles.
-- IBM Plex Mono: case IDs, evidence states, measurements, and the single Operational Trace readout.
-
-All fonts are self-hosted with Fontsource. Do not depend on Google Fonts at runtime.
+Instrument Sans Variable is the only family in use: headings, body, navigation, controls and labels. It is self-hosted with Fontsource; do not depend on Google Fonts at runtime. Newsreader and IBM Plex Mono are no longer used on any live page.
 
 ## shadcn ownership
 
-Use generated shadcn components for reusable interface behavior:
-
 | Need | Primitive | Contract |
 | --- | --- | --- |
-| Actions | `Button`, `buttonVariants` | Primary action is ink; add one reusable inverse treatment for cobalt/ink chapters if required. |
-| State | `Badge` | Color is paired with text; blue is active/evidence, ochre is review, green is confirmed success. |
-| Form | `Field`, `Label`, `Input`, `Textarea` | Visible labels, connected descriptions/errors, invalid and disabled states. |
-| FAQ | `Accordion` | Native keyboard behavior, visible focus, no custom imitation. |
-| Mobile navigation | `Sheet` | Correct accessible title and focus handling. |
-| Rules | `Separator` | Semantic separators; casefile grids may use CSS borders. |
+| Actions | `Button`, `buttonVariants` | Square. Cobalt fill on paper; `inverse` (white fill, cobalt label) on cobalt; `link` for text links. No arrows or icons on call-to-action buttons. |
+| Form | `Field`, `Label`, `Input`, `Textarea` | Visible labels, connected descriptions and errors, 1px cobalt outline, 44px tall. |
+| FAQ | `Accordion` | Native keyboard behaviour, visible focus. |
+| Mobile navigation | `Sheet` | Accessible title and focus handling. |
 
-Marketing casefiles and SVG illustrations are original compositions, not generic shadcn Cards.
-
-## Component architecture
-
-- `app/`: route composition, metadata, global stylesheet imports.
-- `components/ui/`: CLI-generated registry primitives only.
-- `components/site/`: shared site chrome and navigation behavior.
-- `components/sections/`: semantic sections; one file per page chapter.
-- `components/illustrations/`: inline, editable Operational Casefile SVGs.
-- `components/forms/`: qualification form and UI states.
-- `lib/`: site configuration, analytics, form validation, and utilities.
-
-Do not extract a component merely because two blocks look similar. Extract when meaning, behavior, and visual contract repeat. Keep section-specific composition close to its section.
+There is no state colour system: no ochre, no green, no badges. Red appears only on a form error.
 
 ## Composition rules
 
-- The hero is a full cobalt chapter with a descriptive sans headline and an SVG-first representative casefile.
-- Use a visible 12-column editorial grid and square seams.
-- Use light, cobalt, and ink chapters to establish hierarchy; avoid a uniform stack of pale sections.
-- Use fewer, larger artifacts. Never repeat an abstract flow diagram to fill space.
-- Casefile labels, IDs, and semantic endpoints remain readable at production sizes.
-- People and Workforce receives the dominant practice composition; professional-services delivery is a compact translation.
-- Control is the central evidence dossier and appears before Practices.
-- Method is a compact four-gate band, not a large abstract systems diagram.
-- Do not render the retired commitment strip or unsupported accountable-team section.
+- Homepage hero: a full-bleed cobalt plate with the display headline and the casework print (`casework` from 1184px, `casework-mid` from 992px, `casework-narrow` below). Inner pages open on paper with type only.
+- Every other section hangs from a 1px cobalt rule: side label in columns 1–3, heading and content in 4–12.
+- Content is rows and rules. No cards, no boxes, no numbered tiles.
+- One full-bleed cobalt band per page besides the hero and footer; never two cobalt bands in a row.
+- At most three prints on a page. No interface mock-ups, sample documents, flowcharts or abstract diagrams.
 
-## Illustration contract
+## Imagery contract
 
-Production artwork is editable inline SVG. It depicts recognizable documents, tables, policy or method fragments, exceptions, annotations, review actions, and outputs. Follow `design-system/illustrations/README.md`.
+Imagery is the set of 1-bit dithered prints generated by `design-system/prints/make_prints.py`. Run `python3 design-system/prints/make_prints.py website/public/prints` to regenerate them (needs Pillow and NumPy; the two `preview-*.png` files it also writes are not shipped). The output is deterministic. Show a print through the `DitherPrint` component at exactly twice its pixel size. Add a picture by adding a scene to the script; do not add photographs, screenshots, raster generation or SVG illustrations.
 
-Do not use raster generation, gradients, filters, glows, 3D, free-perspective scenes, abstract orbital geometry, or icon-library glyphs as brand illustration. Canvas UI ASCII Object is omitted from the initial release; it adds no value to the selected casefile route.
+Vendor marks in the platform row are third-party trademarks, not imagery. `website/ASSET-LICENSES.md` records their status.
 
 ## Interaction and accessibility
 
 - Minimum interactive target: 44×44px.
-- Visible `:focus-visible` treatment on every interactive surface.
+- Visible `:focus-visible` treatment on every interactive surface, on paper and on cobalt.
 - `scroll-margin-top` on sticky-header destinations.
 - Correct heading hierarchy and landmarks.
-- Meaning is not conveyed by color alone.
 - Form submission either reaches a configured endpoint or clearly reports that the development form is not connected.
 - Respect `prefers-reduced-motion`; the complete static state remains available.
-- At 390px, 768px, 1024px, 1440px, and 200% zoom, no content clips or creates horizontal page overflow.
+- At 390, 768, 992, 1184 and 1440px, and at 200% zoom, no content clips or creates horizontal page overflow.
 
 ## Acceptance checklist
 
 - Offer and value are clear above the fold.
-- Hero shows source-to-approved-output work and is labelled representative/not customer data.
-- Exact single Operational Trace readout is present in Control only.
-- Source, rule, exception, review, and output are visible in Control.
-- All CTA targets and anchor offsets work.
-- Mobile navigation, keyboard order, focus, errors, reduced motion, and contrast pass.
+- The seven checks at the end of the Agent prompt guide in `docs/design.md` pass.
+- All call-to-action targets and anchor offsets work.
+- Mobile navigation, keyboard order, focus, errors, reduced motion and contrast pass.
 - No browser or console errors.
-- Typecheck, lint, relevant tests, and production build pass.
-- Preview remains available locally for visual approval; do not deploy without approval.
+- Typecheck, lint, tests and the production build pass.
+- Do not deploy without approval.

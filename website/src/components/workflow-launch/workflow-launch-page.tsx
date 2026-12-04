@@ -1,9 +1,7 @@
-import { IconArrowNarrowRight } from "@tabler/icons-react"
-
 import { WorkflowForm } from "@/components/forms/workflow-form"
+import { DitherPrint } from "@/components/illustrations/prints/dither-print"
 import { PlatformLogoStrip } from "@/components/site/platform-logo-strip"
 import { TrackedAnchor } from "@/components/site/tracked-anchor"
-import { PlatformWorkflowDemo } from "@/components/workflow-launch/platform-workflow-demo"
 import {
   Accordion,
   AccordionContent,
@@ -12,27 +10,6 @@ import {
 } from "@/components/ui/accordion"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-
-const currentWorkSteps = [
-  {
-    number: "01",
-    title: "Define the result",
-    description:
-      "We agree what the work should improve and record how it performs today.",
-  },
-  {
-    number: "02",
-    title: "Follow the real work",
-    description:
-      "We trace a real case through its sources, decisions, handoffs, exceptions, tools, and risks.",
-  },
-  {
-    number: "03",
-    title: "Redesign the flow",
-    description:
-      "We decide what AI can prepare, what software must control, and where people make the call.",
-  },
-] as const
 
 const buildOptions = [
   {
@@ -161,6 +138,33 @@ type WorkflowLaunchPageProps = {
   schedulingUrl: string | null
 }
 
+const statementClass =
+  "text-[clamp(1.375rem,2.3vw,2rem)] leading-[1.2] font-medium tracking-[-0.02em]"
+
+function SectionHead({
+  label,
+  lead,
+  title,
+}: {
+  label: string
+  lead?: string
+  title: string
+}) {
+  return (
+    <div className="grid gap-4 md:grid-cols-12 md:gap-6">
+      <p className="side-label md:col-span-3 md:pt-3">{label}</p>
+      <div className="md:col-span-9">
+        <h2 className="max-w-[21ch] type-chapter">{title}</h2>
+        {lead ? (
+          <p className="mt-6 max-w-[56ch] text-lg leading-[1.6] text-ink-soft">
+            {lead}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
 export function WorkflowLaunchPage({
   contactEmail,
   formEndpoint,
@@ -168,390 +172,284 @@ export function WorkflowLaunchPage({
 }: WorkflowLaunchPageProps) {
   return (
     <main id="main-content">
-      <section
-        className="section-anchor border-b border-line-strong bg-canvas"
-        id="top"
-      >
-        <div className="section-shell grid gap-12 py-16 sm:py-20 md:grid-cols-12 md:gap-6 lg:py-28">
-          <div className="md:col-span-8">
-            <p className="operational-label text-signal-strong">
-              Workflow pilot by Layers
-            </p>
-            <h1 className="mt-7 max-w-[14ch] type-display">
+      <section className="section-anchor" id="top">
+        <div className="section-shell pt-12 pb-20 md:pt-16 lg:pt-20 lg:pb-28">
+          <p className="side-label">Workflow pilot by Layers</p>
+          <div className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-12">
+            <h1 className="max-w-[14ch] type-display md:col-span-8">
               Turn one repeatable workstream into a working AI skill or plugin.
             </h1>
+            <div className="md:col-span-4 md:self-end">
+              <p className="max-w-[40ch] text-lg leading-[1.6] text-ink-soft">
+                We map how the work runs today, remove unnecessary steps, and
+                define what AI prepares, what software checks, and what stays
+                with your experts.
+              </p>
+              <p className="mt-5 max-w-[40ch] text-base leading-[1.6] text-muted-foreground">
+                Then we build the smallest reliable solution in the AI
+                environment your team already uses. A dedicated application is
+                the next step only when the work requires one.
+              </p>
+            </div>
           </div>
 
-          <div className="self-end md:col-span-4 md:pb-2">
-            <p className="max-w-[38ch] text-lg leading-8 text-foreground">
-              We map how the work runs today, remove unnecessary steps, and
-              define what AI prepares, what software checks, and what stays
-              with your experts.
-            </p>
-            <p className="mt-5 max-w-[38ch] text-base leading-7 text-muted-foreground">
-              Then we build the smallest reliable solution in the AI
-              environment your team already uses. A dedicated application is
-              the next step only when the work requires one.
-            </p>
-          </div>
-
-          <div className="border-t border-line-strong pt-6 md:col-span-8">
-            <p className="max-w-[54ch] text-sm leading-6 text-muted-foreground">
+          <div className="mt-12 grid gap-x-6 gap-y-8 border-t border-ink pt-6 md:grid-cols-12 lg:mt-16">
+            <p className={cn(statementClass, "max-w-[34ch] text-ink md:col-span-8")}>
               A pilot takes 4–6 weeks on your real cases and ends with a clear
-              go or no-go for production.
+              go or <span className="whitespace-nowrap">no-go</span> for production.
             </p>
+            <div className="md:col-span-4">
+              <TrackedAnchor
+                className={cn(buttonVariants({ size: "cta" }))}
+                eventName="cta_click"
+                eventProperties={{ location: "workflow_launch_hero" }}
+                href="#discuss"
+              >
+                Discuss one workflow
+              </TrackedAnchor>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row md:col-span-4 md:justify-end md:border-t md:border-line-strong md:pt-6">
-            <TrackedAnchor
-              className={buttonVariants({ size: "cta" })}
-              eventName="cta_click"
-              eventProperties={{ location: "workflow_launch_hero" }}
-              href="#discuss"
-            >
-              Discuss one workflow
-              <IconArrowNarrowRight data-icon="inline-end" />
-            </TrackedAnchor>
-          </div>
-
-          <div className="border-t border-line pt-5 md:col-span-12">
-            <p className="font-mono text-[0.6875rem] leading-5 tracking-[0.05em] text-muted-foreground uppercase">
-              Run it in your approved AI environment. Examples
-              include Claude, ChatGPT Work, Codex, Gemini, and internal assistants.
+          <div className="mt-12 border-t border-line pt-6 lg:mt-16">
+            <p className="max-w-[72ch] operational-label text-muted-foreground">
+              Run it in your approved AI environment. Examples include Claude,
+              ChatGPT, Codex, Gemini, Microsoft Copilot, and internal assistants.
             </p>
             <PlatformLogoStrip />
           </div>
         </div>
       </section>
 
-      <section
-        className="section-anchor border-b border-ink-line bg-ink text-on-ink"
-        data-theme="ink"
-        id="current-work"
-      >
-        <div className="section-shell py-20 sm:py-24 lg:py-32">
-          <div className="grid gap-10 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-7">
-              <p className="operational-label text-signal">
-                Process before platform
-              </p>
-              <h2 className="mt-6 max-w-[15ch] type-chapter">
-                Fix the flow before adding AI.
-              </h2>
-            </div>
-            <div className="self-end md:col-span-5">
-              <p className="max-w-[46ch] text-base leading-7 text-on-ink-muted">
-                Process maps rarely show the email threads, spreadsheet fixes,
-                judgment calls, and local workarounds that keep delivery moving.
-                We work alongside an internal process champion and the people
-                who run it, following real cases from request to approved output.
-              </p>
-              <p className="mt-5 max-w-[46ch] text-base leading-7 text-on-ink">
-                The mapping is brief and practical. It shows what should change,
-                what must stay under human control, and the fastest reliable way
-                to put the new flow into use.
-              </p>
+      <section className="section-anchor bg-canvas" id="current-work">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label="Process before platform"
+              title="Fix the flow before adding AI."
+            />
+            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
+              <div className="grid gap-y-6 border-t border-ink py-7 md:col-span-9 md:col-start-4 md:grid-cols-9 md:gap-x-6">
+                <p className="max-w-[54ch] text-base leading-[1.6] text-muted-foreground md:col-span-5">
+                  Process maps rarely show the email threads, spreadsheet fixes,
+                  judgment calls, and local workarounds that keep delivery moving.
+                  We work alongside an internal process champion and the people
+                  who run it, following real cases from request to approved output.
+                </p>
+                <p className="text-lg leading-[1.45] font-medium tracking-[-0.01em] text-ink md:col-span-4 md:border-l md:border-line md:pl-6">
+                  The mapping is brief and practical. It shows what should change,
+                  what must stay under human control, and the fastest reliable way
+                  to put the new flow into use.
+                </p>
+              </div>
             </div>
           </div>
-
-          <ol className="mt-14 grid border-t border-l border-ink-line md:grid-cols-3 lg:mt-20">
-            {currentWorkSteps.map((step) => (
-              <li
-                className="flex min-h-64 flex-col justify-between border-r border-b border-ink-line p-6 lg:min-h-72 lg:p-8"
-                key={step.number}
-              >
-                <span className="font-mono text-xs text-signal">{step.number}</span>
-                <div>
-                  <h3 className="max-w-[16ch] text-2xl leading-8 font-semibold tracking-[-0.03em]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-4 max-w-[36ch] text-sm leading-6 text-on-ink-muted">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
-      <section
-        className="section-anchor bg-signal-strong text-on-ink"
-        data-theme="signal"
-        id="build-options"
-      >
-        <div className="section-shell py-20 sm:py-24 lg:py-32">
-          <div className="grid gap-10 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-7">
-              <p className="operational-label text-on-ink">
+      <section className="section-anchor plate" data-theme="ink" id="build-options">
+        <div className="section-shell py-16 lg:py-24">
+          <div className="grid gap-x-6 gap-y-8 md:grid-cols-12">
+            <div className="md:col-span-7 md:pr-8">
+              <p className="side-label text-on-ink-muted">
                 Use what you already have
               </p>
-              <h2 className="mt-6 max-w-[15ch] type-chapter">
+              <h2 className="mt-5 max-w-[16ch] type-chapter">
                 Start with the simplest system that can run the work.
               </h2>
             </div>
-            <p className="max-w-[44ch] self-end text-base leading-7 text-on-ink md:col-span-5">
+            <p
+              className={cn(
+                statementClass,
+                "border-t border-on-ink pt-5 text-on-ink md:col-span-5 md:col-start-8 md:self-end"
+              )}
+            >
               Some workflows need a new application. Many do not. We make that
               decision from the work itself.
             </p>
           </div>
 
-          <ol className="mt-14 grid border-t border-l border-white/45 md:grid-cols-3 lg:mt-20">
+          <ol className="mt-14 grid gap-x-6 gap-y-8 border-t border-ink-line pt-8 md:grid-cols-3 lg:mt-16">
             {buildOptions.map((option) => (
-              <li
-                className="flex min-h-64 flex-col justify-between border-r border-b border-white/45 p-6 lg:min-h-72 lg:p-8"
-                key={option.number}
-              >
-                <span className="font-mono text-xs text-on-ink">
-                  {option.number}
-                </span>
-                <div>
-                  <h3 className="text-3xl leading-9 font-semibold tracking-[-0.035em]">
-                    {option.name}
-                  </h3>
-                  <p className="mt-4 max-w-[38ch] text-sm leading-6 text-on-ink">
-                    {option.description}
-                  </p>
-                </div>
+              <li key={option.number}>
+                <h3 className="type-title">{option.name}</h3>
+                <p className="mt-1.5 max-w-[40ch] text-[0.9375rem] leading-[1.6] text-on-ink-muted">
+                  {option.description}
+                </p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section
-        className="section-anchor border-b border-line-strong bg-background"
-        id="workflow"
-      >
-        <div className="section-shell py-20 sm:py-24 lg:py-32">
-          <div className="grid gap-8 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-8">
-              <p className="operational-label text-signal-strong">
-                One workflow in familiar tools
-              </p>
-              <h2 className="mt-6 max-w-[15ch] type-chapter">
-                Production moves. Judgment stays with experts.
-              </h2>
-            </div>
-            <div className="self-end md:col-span-4">
-              <p className="max-w-[43ch] text-base leading-7 text-muted-foreground">
-                See the same delivery workflow inside Codex, Claude, and
-                Gemini. It reads approved inputs, runs the checks, prepares the
-                outputs, and stops uncertain work for expert review.
-              </p>
-              <p className="mt-5 max-w-[43ch] text-sm leading-6 text-muted-foreground">
-                The interface changes. The method, controls, and human review
-                points do not.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-14 lg:mt-20">
-            <PlatformWorkflowDemo />
-          </div>
-
-          <div className="mt-8 grid border-t border-l border-line-strong sm:grid-cols-2">
-            <div className="border-r border-b border-line-strong p-6 sm:p-8">
-              <p className="operational-label text-muted-foreground">Today</p>
-              <p className="mt-4 max-w-[48ch] text-base leading-7">
-                Analysts rerun calculations, rebuild documents, format decks,
-                and trace the latest version through review.
-              </p>
-            </div>
-            <div className="border-r border-b border-line-strong bg-signal-soft p-6 sm:p-8">
-              <p className="operational-label text-signal-strong">
-                After the pilot
-              </p>
-              <p className="mt-4 max-w-[48ch] text-base leading-7">
-                The workflow prepares the package, records each check, and
-                brings experts only the exceptions and final decisions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="section-anchor border-b border-line-strong bg-canvas"
-        id="workstreams"
-      >
-        <div className="section-shell py-20 sm:py-24 lg:py-32">
-          <div className="grid gap-8 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-8">
-              <p className="operational-label text-signal-strong">
-                Good first workstreams
-              </p>
-              <h2 className="mt-6 max-w-[16ch] type-chapter">
-                Start where experts rebuild the same output every time.
-              </h2>
-              <p className="mt-6 max-w-[58ch] text-base leading-7 text-muted-foreground">
-                A strong first workstream is frequent and painful, has a known
-                output and clear owner, includes representative examples, and
-                can receive a quick human review.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-14 grid border-t border-l border-line-strong md:grid-cols-2 lg:mt-20">
-            {workflowExamples.map((example, index) => (
-              <article
-                className={cn(
-                  "flex min-h-64 flex-col justify-between border-r border-b border-line-strong p-6 sm:p-8 lg:min-h-72 lg:p-10",
-                  index === 0 || index === 3 ? "bg-background" : "bg-surface-muted"
-                )}
-                key={example.name}
-              >
-                <span className="font-mono text-xs text-signal-strong">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="max-w-[18ch] text-2xl leading-8 font-semibold tracking-[-0.03em]">
-                    {example.name}
-                  </h3>
-                  <p className="mt-5 max-w-[54ch] text-sm leading-6 text-muted-foreground">
-                    {example.description}
-                  </p>
+      <section className="section-anchor" id="workflow">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label="One workflow in familiar tools"
+              title="Production moves. Judgment stays with experts."
+            />
+            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
+              <dl className="grid gap-y-6 border-t border-ink py-7 md:col-span-9 md:col-start-4 md:grid-cols-9 md:gap-x-6">
+                <div className="md:col-span-4">
+                  <dt className="operational-label text-muted-foreground">Today</dt>
+                  <dd className="mt-3 max-w-[44ch] text-base leading-[1.6] text-muted-foreground">
+                    Analysts rerun calculations, rebuild documents, format decks,
+                    and trace the latest version through review.
+                  </dd>
                 </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-anchor bg-background" id="deliverables">
-        <div className="section-shell grid gap-12 py-20 sm:py-24 md:grid-cols-12 md:gap-6 lg:py-32">
-          <div className="md:col-span-5 md:pr-10">
-            <p className="operational-label text-signal-strong">
-              What we deliver
-            </p>
-            <h2 className="mt-6 max-w-[15ch] type-chapter">
-              A workflow your team can inspect, run, and improve.
-            </h2>
-          </div>
-
-          <ol className="border-t border-line-strong md:col-span-7">
-            {deliverables.map((deliverable, index) => (
-              <li
-                className="grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-line-strong py-5 sm:grid-cols-[3rem_minmax(0,1fr)] sm:py-6"
-                key={deliverable}
-              >
-                <span className="font-mono text-xs text-signal-strong">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="max-w-[48ch] text-base leading-7">
-                  {deliverable}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section
-        className="section-anchor border-y border-line-strong bg-canvas"
-        id="launch"
-      >
-        <div className="section-shell py-20 sm:py-24 lg:py-32">
-          <div className="grid gap-8 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-8">
-              <p className="operational-label text-signal-strong">
-                Workflow pilot
-              </p>
-              <h2 className="mt-6 max-w-[15ch] type-chapter">
-                From business result to working system.
-              </h2>
-            </div>
-            <p className="max-w-[42ch] self-end text-base leading-7 text-muted-foreground md:col-span-4">
-              We limit a pilot to one named workstream, one process owner, and
-              one measurable result, then test it on real cases before
-              expanding.
-            </p>
-          </div>
-
-          <ol className="mt-14 grid border-t border-l border-line-strong md:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-            {launchSteps.map((step) => (
-              <li
-                className="flex min-h-72 flex-col justify-between border-r border-b border-line-strong bg-background p-6 lg:min-h-80 lg:p-8"
-                key={step.number}
-              >
-                <span className="font-mono text-xs text-signal-strong">
-                  {step.number}
-                </span>
-                <div>
-                  <h3 className="text-2xl leading-8 font-semibold tracking-[-0.03em]">
-                    {step.name}
-                  </h3>
-                  <p className="mt-4 max-w-[36ch] text-sm leading-6 text-muted-foreground">
-                    {step.description}
-                  </p>
+                <div className="border-t border-line pt-6 md:col-span-5 md:border-t-0 md:border-l md:pt-0 md:pl-6">
+                  <dt className="operational-label text-ink">After the pilot</dt>
+                  <dd className="mt-3 text-lg leading-[1.3] font-medium tracking-[-0.015em] text-ink md:text-[1.375rem] md:leading-[1.25] md:tracking-[-0.02em]">
+                    The workflow prepares the package, records each check, and
+                    brings experts only the exceptions and final decisions.
+                  </dd>
                 </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section-anchor bg-background" id="faq">
-        <div className="section-shell grid gap-12 py-20 sm:py-24 md:grid-cols-12 md:gap-6 lg:py-32">
-          <div className="md:col-span-5 md:pr-10">
-            <p className="operational-label text-signal-strong">
-              Before we start
-            </p>
-            <h2 className="mt-6 max-w-[13ch] type-chapter">
-              Questions worth settling up front.
-            </h2>
-          </div>
-
-          <div className="border-t border-line-strong md:col-span-7">
-            <Accordion>
-              {faqItems.map((item, index) => (
-                <AccordionItem
-                  key={item.question}
-                  value={`workflow-launch-faq-${index + 1}`}
-                >
-                  <AccordionTrigger>{item.question}</AccordionTrigger>
-                  <AccordionContent>
-                    <p>{item.answer}</p>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+              </dl>
+            </div>
           </div>
         </div>
       </section>
 
-      <section
-        className="section-anchor bg-ink text-on-ink"
-        data-theme="ink"
-        id="discuss"
-      >
-        <div className="section-shell grid py-20 sm:py-24 md:grid-cols-12 lg:py-32">
-          <div className="flex flex-col justify-between gap-12 border border-ink-line p-6 sm:p-9 md:col-span-5 md:border-r-0 lg:p-12">
-            <div>
-              <p className="operational-label text-signal">
-                Discuss one workflow
-              </p>
-              <h2 className="mt-6 max-w-[14ch] type-chapter">
+      <section className="section-anchor bg-canvas" id="workstreams">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label="Good first workstreams"
+              lead="A strong first workstream is frequent and painful, has a known output and clear owner, includes representative examples, and can receive a quick human review."
+              title="Start where experts rebuild the same output every time."
+            />
+            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
+              <ul className="md:col-span-9 md:col-start-4">
+                {workflowExamples.map((example) => (
+                  <li
+                    className="grid gap-2 border-t border-line py-6 first:border-ink md:grid-cols-9 md:gap-6"
+                    key={example.name}
+                  >
+                    <h3 className="type-title md:col-span-3">{example.name}</h3>
+                    <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
+                      {example.description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-anchor" id="deliverables">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label="What we deliver"
+              title="A workflow your team can inspect, run, and improve."
+            />
+            <div className="mt-12 grid gap-12 md:grid-cols-12 md:gap-6 lg:mt-16">
+              <div className="min-w-0 md:col-span-5 md:self-start">
+                <div className="flex aspect-[480/560] max-w-[30rem] items-center justify-center overflow-hidden bg-ink">
+                  <DitherPrint className="shrink-0" name="handover" />
+                </div>
+              </div>
+              <ul className="md:col-span-7 md:pl-6">
+                {deliverables.map((deliverable) => (
+                  <li
+                    className="border-t border-line py-4 type-title first:border-ink"
+                    key={deliverable}
+                  >
+                    {deliverable}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-anchor bg-canvas" id="launch">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label="Workflow pilot"
+              lead="We limit a pilot to one named workstream, one process owner, and one measurable result, then test it on real cases before expanding."
+              title="From business result to working system."
+            />
+            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
+              <ol className="md:col-span-9 md:col-start-4">
+                {launchSteps.map((step) => (
+                  <li
+                    className="grid gap-2 border-t border-line py-6 first:border-ink md:grid-cols-9 md:gap-6"
+                    key={step.number}
+                  >
+                    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 md:col-span-3">
+                      <span className="pt-0.5 text-sm font-medium text-signal-strong tabular-nums">
+                        {step.number}
+                      </span>
+                      <h3 className="type-title">{step.name}</h3>
+                    </div>
+                    <p className="max-w-[58ch] pl-14 text-base leading-[1.6] text-muted-foreground md:col-span-6 md:pl-0">
+                      {step.description}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-anchor" id="faq">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label="Before we start"
+              title="Questions worth settling up front."
+            />
+            <div className="mt-10 grid md:grid-cols-12 md:gap-6">
+              <div className="border-t border-line-strong md:col-span-9 md:col-start-4">
+                <Accordion>
+                  {faqItems.map((item, index) => (
+                    <AccordionItem
+                      key={item.question}
+                      value={`workflow-launch-faq-${index + 1}`}
+                    >
+                      <AccordionTrigger>{item.question}</AccordionTrigger>
+                      <AccordionContent>
+                        <p>{item.answer}</p>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-anchor" id="discuss">
+        <div className="section-shell">
+          <div className="atlas-section grid gap-12 md:grid-cols-12 md:gap-6">
+            <div className="md:col-span-5 md:pr-8">
+              <p className="side-label">Discuss one workflow</p>
+              <h2 className="mt-5 max-w-[14ch] type-chapter">
                 Show us what your team rebuilds every time.
               </h2>
-              <p className="mt-7 max-w-[42ch] text-base leading-7 text-on-ink-muted">
+              <p className="mt-6 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
                 A few representative inputs and outputs are enough to see
                 whether the right first build is a skill, a plugin, or dedicated
                 software.
               </p>
+              <p className="mt-10 border-t border-line pt-5 text-sm leading-[1.5] font-medium text-ink-soft">
+                Start with the work. Then decide what to build.
+              </p>
             </div>
-            <p className="border-t border-ink-line pt-6 font-mono text-[0.6875rem] leading-5 tracking-[0.05em] text-on-ink-muted uppercase">
-              Start with the work. Then decide what to build.
-            </p>
-          </div>
-
-          <div className="border border-ink-line bg-background text-foreground md:col-span-7">
-            <WorkflowForm
-              contactEmail={contactEmail}
-              formEndpoint={formEndpoint}
-              initialPracticeInterest="professional-services"
-              schedulingUrl={schedulingUrl}
-            />
+            <div className="border-t border-ink bg-surface-raised md:col-span-7">
+              <WorkflowForm
+                contactEmail={contactEmail}
+                formEndpoint={formEndpoint}
+                initialPracticeInterest="professional-services"
+                schedulingUrl={schedulingUrl}
+              />
+            </div>
           </div>
         </div>
       </section>

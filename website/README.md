@@ -20,7 +20,7 @@ src/
   app/             Route composition, metadata, and global theme bridge
   components/
     forms/         Stateful form composition
-    illustrations/ Editable Operational Casefile SVGs
+    illustrations/ Dithered print component (prints/); the SVG files are retired
     sections/      Semantic landing-page chapters
     site/          Header, footer, and shared site behavior
     ui/            shadcn-generated interface primitives

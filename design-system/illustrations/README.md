@@ -1,8 +1,10 @@
 # Operational Casefile illustration system
 
-**Status:** Production construction and QA standard
-**Parent direction:** [`design.md`](../../docs/design.md)
+**Status:** Retired on 4 December 2026. Kept as history only.
+**Current direction:** One Ink, in [`design.md`](../../docs/design.md). Imagery is now the dithered prints made by [`../prints/make_prints.py`](../prints/make_prints.py).
 **Canonical tokens:** [`../handover/tokens.css`](../handover/tokens.css)
+
+> Do not use this manual for new work. The live site has no casefile SVGs, no editorial system objects, no monospace labels, and no ochre or green states. Nothing below overrides `docs/design.md`.
 
 ## 1. Purpose
 

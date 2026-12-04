@@ -225,7 +225,12 @@ export function VersionTwoPage({
             eager
             name="casework"
           />
-          <div className="flex justify-end overflow-hidden md:absolute md:inset-x-0 md:top-0 lg:hidden">
+          <DitherPrint
+            className="print-develop absolute right-0 bottom-0 hidden md:block lg:hidden"
+            eager
+            name="casework-mid"
+          />
+          <div className="flex justify-end overflow-hidden md:hidden">
             <DitherPrint
               className="print-develop shrink-0"
               eager
@@ -309,7 +314,7 @@ export function VersionTwoPage({
                 <li className="border-t border-line-strong pt-5">
                   <h3 className="type-title">You run it in your approved AI platform.</h3>
                   <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                    A workflow pilot turns the first workstream into a tested working version for Claude, ChatGPT Work, Codex, Gemini, or your internal assistant.
+                    A workflow pilot turns the first workstream into a tested working version for Claude, ChatGPT, Codex, Gemini, Microsoft Copilot, or your internal assistant.
                   </p>
                 </li>
                 <li className="border-t border-line-strong pt-5">
@@ -505,7 +510,7 @@ export function VersionTwoPage({
               <p className="operational-label text-on-ink-muted">
                 Run it in your approved AI environment
               </p>
-              <PlatformLogoStrip marks={false} tone="inverse" />
+              <PlatformLogoStrip tone="inverse" />
             </div>
           </div>
         </div>

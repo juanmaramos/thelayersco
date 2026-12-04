@@ -107,13 +107,23 @@ def outline(img, pts, tone):
     ImageDraw.Draw(img).line(pts + [pts[0]], fill=int(255 * tone), width=SS)
 
 
-def casework(W=480, H=380, seed=7, narrow=False):
+# Mid widths (992-1183px): the hero is too narrow for the wide print beside the text, so the run comes down more
+# steeply and the print is a window onto the wide scene at the same scale. The sheets stay hero-sized.
+MID_W, MID_H = 320, 310          # cells; shown at 640 x 620 CSS px
+MID_ORIGIN = (105, 70)           # window origin inside the 480 x 380 wide scene, in cells
+MID_FAR_X = -1.2                 # far end of the path moves right, which makes the run steeper
+
+
+def casework(W=480, H=380, seed=7, narrow=False, mid=False):
     """Hero. Loose case papers (far, top left) come into one registered run and end in one clear sheet (near, bottom right)."""
     rnd = random.Random(seed)
     w, h = W * SS, H * SS
     img = Image.new("L", (w, h), 22)  # faint table tone
     cam = Camera(eye=(2.2, -7.4, 9.6), target=(0.2, 1.3, 0), focal=1.02, w=w, h=h, cx=0.5, cy=0.61 if narrow else 0.5)
-    P0, P1 = np.array([-5.2, 8.4]), np.array([3.3, -2.3])
+    if mid:  # project as for the 480 x 380 scene, then shift so the window lands on this canvas
+        ox, oy = MID_ORIGIN
+        cam = Camera(eye=(2.2, -7.4, 9.6), target=(0.2, 1.3, 0), focal=1.02, w=480 * SS, h=380 * SS, cx=0.5 - ox / 480, cy=0.5 - oy / 380)
+    P0, P1 = np.array([MID_FAR_X if mid else -5.2, 8.4]), np.array([3.3, -2.3])
     path = P1 - P0
     base = math.atan2(path[1], path[0]) - math.pi / 2   # header edge faces the far end
     SW, SL = 2.2, 3.1
@@ -139,6 +149,10 @@ def casework(W=480, H=380, seed=7, narrow=False):
     light = np.clip(0.42 + 0.50 * x + 0.34 * y, 0, 1.08)          # brightest at the clear sheet
     left = np.clip((x - 0.21) / 0.34, 0, 1) ** 1.6                  # dissolves into solid ink on the text side
     left = left * np.clip(y / 0.08, 0, 1)                           # soft top edge, so the print can sit below the top of a taller hero
+    if mid:
+        light = np.clip(0.42 + 0.50 * (xx + ox) / 480 + 0.34 * (yy + oy) / 380, 0, 1.08)   # same light as the wide scene
+        left = np.clip((x - (0.20 + 0.25 * y)) / 0.12, 0, 1) ** 1.6                          # the text side follows the run down and to the right
+        left = left * np.clip(y / 0.07, 0, 1)                                                # soft top edge
     if narrow:  # small screens: the print is a band above the text, so it dissolves downward instead
         left = np.clip(1 - np.clip((y - 0.52) / 0.42, 0, 1) ** 1.1, 0, 1)
     return dither(g * light * left, gamma=1.05)
@@ -171,6 +185,7 @@ if __name__ == "__main__":
     cw = casework()
     save_bits(cw, f"{out}/casework-on-cobalt.png", (255, 255, 255))      # light dots; ground is the cobalt panel
     save_bits(casework(W=210, H=135, narrow=True), f"{out}/casework-on-cobalt-narrow.png", (255, 255, 255))
+    save_bits(casework(W=MID_W, H=MID_H, mid=True), f"{out}/casework-on-cobalt-mid.png", (255, 255, 255))
     ho = handover()
     save_bits(ho, f"{out}/handover-on-cobalt.png", (255, 255, 255))
     # previews (not shipped)

@@ -1,269 +1,395 @@
-# Design System Direction
+# Layers — Design Reference ("One Ink")
 
-**Status:** Canonical production direction
-**Direction:** Operational Casefile
+**Status:** Canonical. This is the visual source of truth for thelayersco.com.
+**Direction:** One Ink. Live in production since 4 December 2026. It replaces the earlier "Operational Casefile" direction, which is retired.
 **Company source of truth:** [`company-context.md`](./company-context.md)
-**Implementation handover:** [`design-system/handover/README.md`](../design-system/handover/README.md)
-**Illustration manual:** [`design-system/illustrations/README.md`](../design-system/illustrations/README.md)
+**Implementation contract:** [`design-system/handover/README.md`](../design-system/handover/README.md)
+**Token values:** [`design-system/handover/tokens.css`](../design-system/handover/tokens.css) (the only place values live)
+**Print generator:** [`design-system/prints/make_prints.py`](../design-system/prints/make_prints.py)
 
-## 1. Purpose
+> One ink on paper. Cobalt carries the type, the rules, the panels and the pictures; cool off-white paper carries everything else. Pictures are our own drawings of paperwork, printed as dots. There are no mock-ups.
 
-This system is for an AI-native workflow transformation and implementation partner. It must help a COO, People or Workforce leader, or professional-services leader understand three things quickly:
+**Theme:** light
+
+## Purpose
+
+Layers is a small senior team that redesigns one manual workflow with the people who run it and builds the tested system that runs it. The site must let a COO, a People or Workforce leader, or a professional-services leader understand three things by scanning:
 
 1. the company redesigns a complete operating workflow, not a software feature;
-2. the work begins with one bounded process and a measurable baseline;
-3. evidence, exceptions, and accountable human judgment remain visible.
+2. the work begins with one bounded process and a measured baseline;
+3. evidence, exceptions and accountable human judgment stay visible.
 
-The website leads with the business result:
+The site leads with the business result (`Turn manual workflows into production systems.`), never with model names, agents, prompts or developer tooling.
 
-> Turn manual workflows into production systems.
+**Scan-first rule.** A page is a decision interface, not a company brief. Each viewport has one job. The headings alone tell the story. At most one short lead paragraph per section. Three or four concrete items beat an exhaustive list. Do not make up for missing customer proof with decoration, invented numbers or generic AI imagery.
 
-It must not lead with model names, agents, prompts, developer tooling, or invented proof.
+**Copy is not design.** Words, claims, numbers, names and product lists are approved separately in LayerOS. A design change never adds or rewrites a claim.
 
-### Scan-first marketing rule
+## The idea
 
-The landing page is a decision interface, not a complete company brief. A transformation leader must be able to understand the offer by scanning headings, short labels, and outcomes.
+The site should look like the working documents of the team: a drawing set, not a brochure. One cobalt ink is used for display type, rules, buttons, full-bleed panels and imagery. Paper is a cool off-white ("mist"). There is no second hue, no gradient, no shadow and no rounded corner. Imagery is a small set of 1-bit dithered prints that we generate ourselves from scenes of case papers, so a page shows real work without a literal flowchart. Where there is no print, type and rules carry the section.
 
-- Give each viewport one job.
-- Let the headings tell the complete story.
-- Use no more than one short lead paragraph per major section.
-- Prefer three or four concrete items over exhaustive taxonomies.
-- Keep architecture, evaluation detail, and implementation nuance behind progressive disclosure or in sales collateral.
-- Use visuals only when they make the workflow, control model, or evidence easier to understand.
-- Do not compensate for missing customer proof with decorative diagrams, invented metrics, or generic AI imagery.
+## Tokens — Colors
 
-The intended impression is **operational editorialism**: the product clarity of a strong infrastructure company, the restraint of a well-edited business publication, and the delivery confidence of a senior specialist firm.
+| Name | Value | Token | Role |
+|------|-------|-------|------|
+| Cobalt | `#1B2EB0` | `--ink`, `--signal-strong`, `--line-strong`, `--line-input`, `--human` | The one ink. Headings, labels, rules, input outlines, primary buttons, full-bleed panels, the ground of prints, links, focus ring |
+| Deep Cobalt | `#14228A` | `--ink-soft`, `--human-strong` | Lead paragraphs, button hover |
+| Slate | `#363E6B` | `--text-muted` | Body paragraphs. A grey taken from the same blue, so long text is calm to read |
+| Faint Slate | `#555C85` | `--text-faint` | Helper text and captions only |
+| Paper | `#EEF0F3` | `--surface` | Page ground. Cool off-white ("mist"), not cream and not white |
+| Light Paper | `#F7F8FA` | `--canvas` | Alternate section band |
+| Sheet White | `#FFFFFF` | `--surface-raised`, `--on-ink` | Form and calculator panels; text and buttons on cobalt |
+| Paper Shade | `#E0E3E8` | `--surface-muted` | Notices and disabled fills |
+| Hairline | `#B9BEE0` | `--line` | Row separators inside a section |
+| Cobalt Wash | `#DADFF6` | `--signal-soft`, `--human-soft` | Text selection and light fills |
+| Tint | `#D6DCFA` | `--signal-on-ink` | Small accents on cobalt |
+| Soft White | `#C9CFF5` | `--on-ink-muted` | Secondary text on cobalt |
+| Panel Rule | `#5F6DCB` | `--ink-line` | Hairlines on cobalt |
+| Raised Cobalt | `#2439C2` | `--ink-surface` | Raised surface on cobalt (rare) |
+| Mid Cobalt | `#4458E0` | `--signal` | Charts only |
+| Error | `#A12623` | `--error` | Form validation only. The single exception to one ink, and only when something is wrong |
 
-## 2. Creative direction: Operational Casefile
+Hex is the source; the OKLCH twins live in the same token file. Token names are read by code (`website/src/lib/design-tokens.ts`): change values, never rename or delete a name.
 
-Operational Casefile treats the page as a clear working dossier rather than a gallery of abstract diagrams. It uses literal source artifacts, policy or method fragments, handoffs, exceptions, review notes, and approved outputs to demonstrate how work changes.
+Checked contrast: Cobalt on Paper 8.9:1, on Light Paper 9.6:1, on Sheet White 10.2:1. Slate on Paper 8.9:1. Faint Slate on Paper 5.7:1, on Paper Shade 5.0:1. Sheet White on Cobalt 10.2:1. Soft White on Cobalt 6.7:1. These are the only text pairs allowed.
 
-### Reference synthesis
+Rules that follow from the numbers:
 
-The approved references contribute a small number of durable patterns:
+- Never use Hairline alone as the edge of a control; inputs are outlined in Cobalt.
+- Never use Mid Cobalt, Tint or Panel Rule as text on paper.
+- On cobalt, text is Sheet White or Soft White and nothing else.
 
-- full-field cobalt used as a meaningful chapter, not a decorative accent;
-- assertive sans typography that can become page architecture;
-- rigid editorial grids, visible seams, numbered rails, and asymmetric compositions;
-- strong light/dark chapter changes instead of repeated pale sections;
-- material, data, and document imagery with a recognizable subject;
-- one dominant visual per chapter rather than many equal cards.
+## Typographic philosophy
 
-Do not borrow category signals, logos, customers, metrics, photographic subjects, crypto or developer aesthetics, lime accents, or faux product dashboards from the references. No reference is evidence about this company.
+One family does everything. Instrument Sans runs from 12px legal text to a 96px headline, so hierarchy comes from size and space, not from switching typeface, weight or case. Headlines behave like the title block of a drawing: large, tight, sentence case, set low and left, and allowed to run three or four lines. Everything under them is plain: one lead paragraph, then ruled rows.
 
-### Tone
+There are three registers and no others:
 
-- Direct, senior, and operational.
-- Specific enough to sound experienced without implying unverified experience.
-- Editorial in proportion; industrial in structure.
-- Calm about technology and exact about accountability.
-- Visually confident without spectacle.
+1. **Statement** — display and chapter headings, and the one large sentence a section must land.
+2. **Title** — 19px/500 cobalt, the name of a row.
+3. **Text** — 16px Slate.
 
-### The memorable device
+Labels are the same family in sentence case at 13–14px. We deliberately do not use the second "technical" register that many editorial sites use (monospace, uppercase, letter-spaced micro-labels). It reads as costume on a site about operations, and it is the fastest way to look machine-made.
 
-The recurring device is the **casefile seam**: a visible route that connects a source, an applied rule or method, an exception, a human action, and an approved output. IDs and labels make the relationship inspectable. Blue means linked or active evidence. Ochre means accountable human review.
+### Instrument Sans Variable — the only family · `--font-sans`, `--font-display`
+- **Licence:** SIL Open Font Licence, self-hosted through Fontsource
+- **Weights:** 400 body, 460 section headings, 500 display, titles, labels and buttons, 600 inline emphasis
+- **Not used on any live page:** Newsreader (serif) and IBM Plex Mono. Their tokens still exist for old, unrouted components; do not use them in new work. No italics. No uppercase labels. No letter-spaced caps.
 
-### Companion language: operational ASCII notation
+### Type scale
 
-Operational ASCII notation is used once on the landing page, inside the Control chapter, to summarize provenance and state:
+| Role | Weight | Size | Line height | Letter spacing | Class |
+|------|--------|------|-------------|----------------|-------|
+| display (H1) | 500 | `clamp(2.75rem, 6.6vw, 6rem)` | 0.98 | -0.04em | `.type-display` |
+| chapter (H2) | 460 | `clamp(2rem, 4.2vw, 3.75rem)` | 1.04 | -0.032em | `.type-chapter` |
+| statement | 500 | `clamp(1.375rem, 2.3vw, 2rem)` | 1.2 | -0.02em | utilities |
+| decision | 500 | 1.375rem (1.125rem on small screens) | 1.25 | -0.02em | utilities |
+| figure | 500 | set by context | 0.95 | -0.045em, tabular numerals | `.type-figure` |
+| title (H3) | 500 | 1.1875rem | 1.35 | -0.015em | `.type-title` |
+| lead | 400 | 1.125rem | 1.6 | 0 | `text-lg` |
+| body | 400 | 1rem or 0.9375rem | 1.6 | 0 | — |
+| side label | 500 | 0.875rem | 1.4 | 0 | `.side-label` |
+| small label | 500 | 0.8125rem | 1.4 | 0 | `.operational-label` |
+| button | 500 | 0.875rem | 1 | 0 | — |
 
-```text
-ILLUSTRATIVE_TRACE
-├─ SOURCE ........ EVIDENCE
-├─ RULE .......... APPLIED
-├─ EXCEPTION ..... REVIEW
-└─ OUTPUT ........ APPROVED
-```
+Smallest text is 0.75rem, for legal microcopy only. Headings use `text-wrap: balance`. Measure: lead 44–56ch, body 54–58ch.
 
-It is selectable text in IBM Plex Mono. It is not a terminal aesthetic, hero device, texture, or animation.
+## Tokens — Spacing & Shapes
 
-### Avoid
+**Base unit:** 4px. **Density:** open. Sections breathe; rows are tight.
 
-- abstract axonometric diamonds, orbital meshes, contour clouds, and generic network diagrams;
-- the repeated formula of tiny eyebrow, large heading, faint line art, and excessive empty space;
-- equal card grids that make every claim look equally important;
-- fake product UI, fake customer material, unverified metrics, or placeholder logos;
-- generic AI imagery, gradients, glow, glass, robots, brains, sparkles, and “magic” language;
-- ASCII as a brand-wide or developer-facing motif;
-- photography until original, rights-cleared process or material imagery is available.
+**Spacing scale:** `--space-1` 4px, `-2` 8px, `-3` 12px, `-4` 16px, `-5` 20px, `-6` 24px, `-8` 32px, `-10` 40px, `-12` 48px, `-16` 64px, `-20` 80px, `-24` 96px, `-32` 128px.
 
-## 3. Design principles
+**Radius:** 0 everywhere (`--radius-xs`, `--radius-control`, `--radius-cta`, `--radius-module`, `--radius-artifact`). The only round thing is a radio dot.
 
-### Show the work
+**Shadows:** none. `--shadow-lifted` is `none`; `--shadow-sheet` is a 1px cobalt outline and is not used on any live page.
 
-Every major visual names recognizable inputs and an output. A document should read as a document; a table as a table; a review as an annotation or decision. Geometry never substitutes for subject matter.
+**Layout:**
 
-### One concrete example, only when it helps
+- Content width 77.5rem (`--content`); gutters 20px, 32px, 48px.
+- 12 columns, 24px gap. Side label in columns 1–3, content in 4–12.
+- A section hangs from a 1px cobalt rule: 24–32px above the heading, 80–128px below the content.
+- Breakpoints: `sm` 736px, `md` 992px, `lg` 1184px.
+- Call-to-action buttons are 48px tall; anything tappable is at least 44px.
 
-A representative casefile may support the narrative when it makes the operating change easier to understand. It is not required in the hero or on the landing page. Until original, commissioned, or purpose-built imagery is available, a clear type-led composition is preferable to generic stock or an elaborate synthetic demonstration. Purpose-built synthetic imagery is atmosphere, not evidence, and must not imply a client, result, or proprietary product.
+## Surfaces
 
-### Evidence before assertion
+| Level | Name | Value | Purpose |
+|-------|------|-------|---------|
+| 0 | Paper | `#EEF0F3` | Page ground, header, sub-page hero |
+| 0 | Light Paper | `#F7F8FA` | Alternate section band |
+| 1 | Sheet White | `#FFFFFF` | Form and calculator panels |
+| 2 | Cobalt | `#1B2EB0` | Homepage hero, one offer band per page, footer, print tiles, primary buttons |
+
+## Elevation
+
+There is none. Depth is a change of ground (Paper, Sheet White, Cobalt) and 1px rules. A form or calculator is a white sheet under a cobalt rule. The page should read as a printed plate, not a glassy app.
+
+## Components
+
+### Header bar
+**Role:** site navigation
+A 68px Paper bar. Cobalt wordmark at left, Slate 14px links, one outlined cobalt button at right (44px tall, square). A cobalt hairline appears under it on scroll.
+
+### Cobalt hero (homepage)
+**Role:** opening statement
+Full-bleed Cobalt. Display H1 in Sheet White, at most 11ch wide, set low and left. Lead paragraph at most 44ch: first sentence Sheet White 600, the rest Soft White. One Sheet White button with cobalt text, one white underlined text link. The casework print is a hero-scale picture at every desktop width and never shares space with body text:
+
+| Viewport | Print | Shown at | Position |
+|----------|-------|----------|----------|
+| 1184px and up | `casework` | 960 × 760 | bottom, right edge slides off as the window narrows; hero is at least 760px tall |
+| 992–1183px | `casework-mid` | 640 × 620 | bottom-right corner; the run comes down more steeply so it clears the text |
+| under 992px | `casework-narrow` | 420 × 270 | a band above the text, right-aligned |
+
+At 992 × 700 and 1100 × 800 the hero buttons stay above the fold.
+
+### Paper hero (inner pages)
+**Role:** opening statement of a page that is not the homepage
+On Paper, under the header. Side label, then display H1 in Cobalt across columns 1–8 with the lead paragraphs in columns 9–12, aligned to the bottom of the H1. Below, a cobalt rule with one Statement and the primary button. No print: an inner page does not repeat the homepage hero.
+
+### Dither print
+**Role:** the only imagery
+A 1-bit PNG of white dots, shown at 86% opacity on Cobalt. Each dot cell is exactly 2 CSS pixels. Rendered with `image-rendering: pixelated` at exactly twice its pixel size; never stretched, never fluid. A container crops it instead. Decorative: empty `alt`, `aria-hidden`. Use the `DitherPrint` component.
+
+### Print tile
+**Role:** a picture beside a list
+A square-cornered Cobalt tile (aspect 480:560, at most 480px wide) with one print centred and cropped by the tile, in columns 1–5; a ruled list in columns 6–12. No caption, no frame, no label.
+
+### Outcomes row
+**Role:** the four results under the hero
+Four columns hanging from the hero's bottom edge, divided by 1px cobalt vertical rules. Title in Cobalt, one line of Slate text. On small screens it becomes a ruled list.
+
+### Section head
+**Role:** start of every section
+A 1px cobalt rule across the content width. Side label (Cobalt, sentence case) at left, chapter heading at right, optional lead in Deep Cobalt.
+
+### Ruled list
+**Role:** rows of title plus explanation
+Rows separated by Hairline; the first row hangs from a cobalt rule. Title in Cobalt 500 in three columns, text in Slate in six. A true sequence may carry a Cobalt 14px tabular number before the title; anything else has no number. No cards, no icons, no bullets.
+
+### Decision table
+**Role:** steps that each end in a decision (How we work)
+A ruled list in columns 4–12. Each row: Cobalt number, title and Slate description at left; at right, behind a vertical Hairline, the decision question in Cobalt 22px/500 with -0.02em tracking. On small screens the question sits under the description at 18px. No header row, no icons, no sample data.
+
+### Before and after
+**Role:** one comparison (Today / After the pilot)
+One row hanging from a cobalt rule. Left: small Slate label and Slate text. Right, behind a vertical Hairline: small Cobalt label and the "after" sentence in the decision style. On small screens the two stack with a Hairline between them.
 
-The Control chapter exposes source, rule, missing evidence, reviewer action, and approved output. If a claim cannot be shown or supported, reduce it rather than illustrating it abstractly.
-
-### Accent carries state
-
-Cobalt may occupy a full chapter, but within an artifact it still has a semantic job: active path, evidence link, or approved state. Ochre marks one human-review intervention. Green remains reserved for confirmed success.
-
-### Hierarchy through contrast
-
-Use a purposeful rhythm of cobalt, canvas, surface, and ink. Vary section density and scale. Avoid giving every chapter the same heading size, grid, or vertical padding.
-
-### Fewer, larger artifacts
-
-The page should contain no more visual inventory than needed to explain the argument. A small number of large, legible artifacts is preferable to repeated decorative SVGs.
-
-## 4. Tokens
-
-`design-system/handover/tokens.css` is the only canonical token-value source. Production imports it; no application file may redefine token values.
-
-### Color roles
-
-- `--ink`: primary text, key rules, and the darkest chapter.
-- `--canvas`: quiet page ground.
-- `--surface`: document and working surfaces.
-- `--surface-muted`: source fragments and secondary panes.
-- `--signal-strong`: full cobalt fields and accessible blue text.
-- `--signal`: active evidence, selected state, and focused detail.
-- `--signal-on-ink`: blue labels and accents on ink sections (6.1:1 on `--ink`).
-- `--signal-soft`: selected evidence surface.
-- `--human`: accountable human review.
-- `--success`: confirmed success only.
-- `--error`: errors and invalid states only.
-- `--line-input`: borders of form and calculator fields (3.6:1 on surface, meets WCAG 1.4.11).
-
-Contrast rules (checked December 2026):
-
-- Do not use `--line` alone as the boundary of an interactive control (1.4:1); use `--line-input`.
-- Do not use `--signal` as text on `--ink` or on light surfaces; use `--signal-on-ink` on ink and `--signal-strong` on light.
-- Do not use `--human` or `--on-ink-muted` on cobalt as text.
-- `--text-faint` is tuned to 4.6:1 on canvas; keep it for secondary text only.
-
-The previous five-percent cap on blue is retired. Cobalt may form one or two full page chapters when it creates hierarchy. Within light artifacts, blue and ochre remain sparse and semantic. Primary actions use ink on light or surface on cobalt; do not create a second brand color.
-
-### Typography
-
-- **Primary:** Instrument Sans. Use for navigation, body, controls, card titles, and functional titles.
-- **Display:** Newsreader (variable, optical sizes; SIL Open Font License) for the H1 and narrative chapter H2s (owner decision, December 2026), and for large display numbers such as the calculator result. Functional chapters (offer, calculator, FAQ) and all H3s stay in Instrument Sans 600. Keep body, cards, and controls in sans so the serif stays a display voice.
-- **Display roles** (defined in `website/src/app/globals.css`):
-  - `type-display`: H1, serif 420, `clamp(3rem, 6.2vw, 5.5rem)`, line-height 0.98, tracking −0.02em.
-  - `type-chapter`: narrative H2, serif 420, `clamp(2.5rem, 4.6vw, 4.5rem)`, line-height 1.02, tracking −0.015em.
-  - `type-chapter-sans`: functional H2, sans 600, `clamp(2.25rem, 4.2vw, 4rem)`, line-height 1, tracking −0.035em.
-  - `type-figure`: large serif numerals, lining tabular figures, tracking −0.02em.
-- Do not track the serif tighter than −0.02em or set it below 0.98 line-height; below 2.5rem use tracking 0 or switch to sans.
-- **Operational:** IBM Plex Mono. Use for case IDs, stage labels, provenance, ASCII, and measurements.
-
-Key roles:
-
-| Role | Size / line height | Weight | Notes |
-| --- | --- | --- | --- |
-| Hero | `clamp(3.5rem, 8vw, 7rem) / .9` | 600 | Tight, descriptive, max 12 words when practical |
-| Major chapter | `clamp(2.75rem, 5.5vw, 5rem) / .96` | 600 | Sans-led; may span the grid |
-| Section title | `clamp(2.25rem, 4vw, 3.75rem) / 1` | 600 | Do not repeat identical scale everywhere |
-| Lead | `clamp(1.125rem, 1.6vw, 1.375rem) / 1.45` | 430 | 45–68 characters per line |
-| Body | `1rem / 1.55` | 430 | Plain, concrete language |
-| Operational | `.6875rem / 1.25` | 500 | Uppercase, `.12em` tracking |
-
-Avoid ornamental display type, all-caps body copy, and mono paragraphs. Use tabular numerals for IDs and sequences.
-
-### Layout and spacing
-
-- Maximum content width: 1240px.
-- Page gutters: 20px mobile, 32px tablet, 48px desktop.
-- Use a 12-column desktop grid and visible one-pixel seams where artifacts meet.
-- Default section spacing: 72–88px mobile and 96–128px desktop.
-- A full chapter may use more space only when its visual justifies it.
-- Minimum interactive target: 44×44px.
-- Avoid large blank areas that do not create a deliberate pause or support a dominant visual.
-
-### Surfaces, radii, and borders
-
-- Structural frames and casefile cells are square.
-- Product controls use the token control radius.
-- Marketing CTAs use the sharper CTA radius.
-- Default border is one pixel using `--line`; strong seams use `--line-strong` or appropriate on-color opacity.
-- Casefiles have no decorative shadow. Depth comes from layer order, contrast, and a small physical offset only when it communicates a stack.
-
-### Motion
-
-Motion is optional and never required to understand the case. Use opacity or small transforms to reveal one route or state. No continuous line drawing, blinking ASCII, parallax, cursor effects, or particle motion. Honor `prefers-reduced-motion` and keep the complete static state visible.
-
-## 5. Page narrative
-
-The production landing page uses this order:
-
-1. **Hero — outcome.** State the workflow transformation and the operating value above the fold.
-2. **What you get — deliverables.** Show four concrete outputs in plain language.
-3. **Workflows — recognizable starting points.** Use a short set of examples that demonstrate range without becoming a service catalogue.
-4. **Method — three decisions.** Prove, Build, Measure and expand.
-5. **Portability — deployment choice.** Existing approved environment first; WorkRun only when a governed runtime is needed.
-6. **FAQ — purchase friction.** Answer only the questions required before a qualified call.
-7. **Discuss — qualified next step.** Ask for one repeated workflow and keep unresolved integration states honest.
-
-Do not include a long measurement lesson, duplicate workflow diagrams, exhaustive service inventories, invented proof, or detailed technical architecture on the landing page.
-
-V2 uses at most two compact editorial system objects: one governed-system stack in What You Get and one three-stage decision instrument in How We Work. Both are deterministic inline SVGs with a centered 320 × 220 artboard, non-scaling hairlines, shallow isometric construction, three opacity tiers, minimal surface fill, and one signal accent. They contain no text, arrows, process-map explanation, invented data, filters, gradients, or perpetual motion. The objects remain subordinate to the headings and must not expand into decorative art on every card.
-
-For the V2 hero, use **Production systems for knowledge work** as the category eyebrow. Use plural language for the company promise and singular language only for the first engagement or call to action. Do not repeat the category or add consulting language.
-
-## 6. Casefile content rules
-
-The initial synthetic case uses a People and Workforce operating sequence because that is the lead market:
-
-1. HCM export, policy, and case notes enter as a source package.
-2. The system prepares a case brief from available evidence.
-3. A missing supporting-evidence condition creates an explicit exception.
-4. An expert reviews the exception and records an action.
-5. The output becomes approved preparation, not an autonomous final judgment.
-
-Required labels:
-
-- `REPRESENTATIVE CASEFILE`
-- `NOT CUSTOMER DATA`
-- stable case and artifact IDs;
-- explicit `EXPERT REVIEW` and `APPROVED` states;
-- no names, employers, metrics, dates, or outcomes that could be mistaken for proof.
-
-## 7. Components and architecture
-
-Use framework-standard folders under `website/src/`:
-
-- `app/` for routes, metadata, and global imports;
-- `components/ui/` for shadcn-generated primitives only;
-- `components/site/` for header, footer, and cross-section navigation behavior;
-- `components/sections/` for one semantic landing-page chapter per file;
-- `components/illustrations/` for editable inline SVG casefile artifacts;
-- `components/forms/` for the qualification form;
-- `lib/` for configuration, analytics, validation, and utilities.
-
-Do not introduce a generic `Card` abstraction for single-use marketing compositions. Extract only a repeated, semantically stable pattern. Keep Server Components as the default and add client boundaries only for interaction.
-
-## 8. Accessibility and responsive behavior
-
-- One H1; logical heading order; every section has an accessible name.
-- SVGs use `role="img"`, a concise title, and useful description, or are hidden when adjacent semantic content duplicates them.
-- Artifact labels remain professionally legible; move detail into HTML at compact sizes rather than shrinking it into texture.
-- Cobalt chapters use tested on-color tokens; never use faint blue-on-blue text for necessary content.
-- Focus indicators remain visible on light, cobalt, and ink surfaces.
-- Sticky-header anchors include adequate scroll margin.
-- At 390px, casefile cells stack in reading order and preserve source → rule → exception → review → output.
-- At 200% zoom, no text or control is clipped, overlapped, or made horizontally scrollable.
-- Form errors are connected programmatically and no unresolved endpoint can fail silently.
-
-## 9. Release gate
+### Statement
+**Role:** the one sentence a section must land
+A single sentence at `clamp(1.375rem, 2.3vw, 2rem)`, weight 500, line height 1.2, -0.02em tracking, hanging from a 1px rule. On cobalt it is Sheet White under a white rule. At most one per section.
+
+### Cobalt band
+**Role:** the offer; once per page
+Full-bleed Cobalt. Side label in Soft White, Sheet White chapter heading and Soft White text at left; a Statement at right, aligned to the bottom; inverse button where there is an action; then three ruled columns (title, Soft White text). No picture.
+
+### Platform row
+**Role:** where a workflow can run
+A small label, then the product names at 13px/500 in one line (two columns on small screens), 28px apart, with no separators. A vendor mark, where shown, is 14px, one colour (`currentColor`: Sheet White on cobalt, Cobalt on paper) and sits 6px before its name. A name may appear without a mark. Whenever marks are shown, the line "Product names and marks belong to their owners." follows in 12px. Vendor marks are third-party trademarks: see `website/ASSET-LICENSES.md` before adding or changing one.
+
+### Primary button
+**Role:** main action on paper
+Square, Cobalt fill, Sheet White 14px/500 sentence-case label, 48px tall, 20px side padding. Hover is Deep Cobalt. No arrow, no brackets, no icon.
+
+### Inverse button
+**Role:** main action on cobalt
+Square, Sheet White fill, Cobalt label. Focus ring is a 2px cobalt gap then a 2px white ring.
+
+### Text link
+**Role:** secondary action
+Cobalt 500 with a 1px underline at 40% that goes solid on hover; 44px tall hit area. On cobalt it is white.
+
+### Accordion
+**Role:** questions
+Rows separated by Hairline under a cobalt rule. Question in Cobalt 500 with a small chevron at right; answer in Slate. 220ms ease-out.
+
+### Form and calculator
+**Role:** contact and estimate
+Sheet White panels hanging from a cobalt rule. Inputs are square with a 1px cobalt outline, 44px tall. The result figure is Cobalt, weight 500. Error text is the only red on the site.
+
+### Footer
+**Role:** close
+Full-bleed Cobalt, white wordmark, Soft White links with 44px hit areas.
+
+## Do's and Don'ts
+
+### Do
+- Use Cobalt `#1B2EB0` as the only ink: type, rules, buttons, panels and prints.
+- Keep the ground Paper `#EEF0F3`; alternate with Light Paper `#F7F8FA`; put forms and the calculator on Sheet White.
+- Let type do the work. Set H1 and H2 large, tight and in sentence case, flush left, and let them run three or four lines. Do not add weight to make up for size.
+- Hang every section from a 1px cobalt rule. Use vertical rules only to divide true columns.
+- Break a run of paper sections with one full-bleed cobalt band. Never put two cobalt bands next to each other.
+- Show work through prints of paperwork. Where there is no print, let type and rules carry the section.
+- Keep corners square and surfaces flat.
+- Keep every tappable thing at least 44px tall and wide.
+- Write labels as plain words in sentence case.
+
+### Don't (anti-slop rules)
+- No second accent colour. No amber, no green ticks, no gradient, no glow, no glass.
+- No monospace type, no uppercase labels, no letter-spaced caps, no numbered eyebrows such as `01 / STRATEGY`.
+- No bracket buttons such as `[ LEARN MORE → ]`, no arrows on buttons, no section codes such as `[OCI.2]`.
+- No rotated or vertical labels, and no two-word headings split across the page.
+- No scramble, glitch, typewriter or counting-number text effects.
+- No tilted cards, no floating cards, no drop shadows, no rounded cards. Do not box content: rows and rules, not cards.
+- No centred headlines.
+- No italic taglines, no figure captions such as "FIG. 1" or "PLATE 2".
+- No literal flowchart, swimlane or node-and-arrow diagram as illustration.
+- No mock-ups of software screens, chat or assistant windows, dashboards or sample documents, however tidy.
+- No dotted globes, particles, starfields, isometric layer stacks, or any abstract "AI" picture.
+- No ASCII character art. Prints are dots, never letters or symbols.
+- No stock photos, no photos of people or offices, no AI-generated images.
+- No client names, logos, numbers or results in any picture.
+- No body text on top of a print.
+- Never scale a print by a non-whole factor.
+- No numbers on lists that are not sequences.
+
+## Imagery
+
+Imagery is one family: **one-ink prints**.
+
+- **Subject:** the paperwork of a workflow. Loose case papers, a registered run of the same form, a squared stack with index tabs. The subject is always our own scene of documents, never a diagram and never an abstract shape.
+- **How they are made:** `design-system/prints/make_prints.py` draws each scene in code (sheets in perspective, greeked lines, soft shadows, a light field) and converts it with an 8×8 ordered (Bayer) dither to a 1-bit PNG. Ordered dithering is a published technique; the scenes and the code are ours. There is no source photograph and no third-party asset. The script is deterministic: running it again must reproduce every PNG byte for byte.
+- **Current prints:** `casework` (homepage hero, 1184px and up: loose papers at the far end come into one even run and end in one clear sheet), `casework-mid` (the same scene, steeper, for 992–1183px), `casework-narrow` (under 992px), `handover` (a squared stack with tabs: the pack the team takes over; used in "What you get" on the homepage and "What we deliver" on the workflow-pilot page).
+- **Rules:** white dots on Cobalt only. Dot cell 2 CSS pixels. A print bleeds off an edge or fills a square cobalt tile; it never floats in a frame with a caption. Marks on a sheet are bars and squares, never readable words. At most three prints on a page.
+- **New prints:** add a scene function to the script. Do not dither photographs, screenshots or anything we did not draw.
+
+There is no second kind of picture: no interface mock-ups and no sample documents. Vendor marks in the platform row are trademarks shown beside a name, not imagery.
+
+## Layout
+
+A text-led page on a 12-column grid. The homepage hero is the only place where type and picture overlap. After it, every section repeats one pattern: cobalt rule, side label at left, large heading and content at right. Rhythm comes from full-bleed cobalt bands separated by paper sections: on the homepage the hero, the pilot band and the footer; on an inner page one band and the footer. Columns of equal items are divided by vertical rules; rows by hairlines. Empty space is left empty.
+
+**Homepage order:** hero and outcomes, how it fits, built from real cases, what you get, where this applies, how we work, workflow pilot band, estimate, questions, get in touch.
+
+**Workflow-pilot page order:** paper hero, process before platform, build options band, before and after, good first workstreams, what we deliver, the four pilot steps, questions, discuss.
+
+Do not add a long measurement lesson, duplicate step lists, an exhaustive service inventory or detailed technical architecture to a marketing page.
+
+## Motion
+
+- One moment only: the hero print "develops" from top to bottom in stepped passes (`clip-path`, 900ms, `steps(14)`, 150ms delay), like a plotter pass.
+- State changes (hover, focus, accordion) use 220ms ease-out.
+- Nothing loops. Nothing moves on scroll. No text animation of any kind.
+- With `prefers-reduced-motion: reduce` the print is simply there.
+
+## Accessibility and responsive behaviour
+
+- WCAG AA at minimum; the pairs listed under Colors are the only text pairs allowed.
+- One H1 per page; logical heading order.
+- Focus ring: 2px Cobalt outline with 3px offset on paper; 2px white on cobalt.
+- Tap targets at least 44×44px.
+- Prints and vendor marks are decorative and hidden from assistive technology; the name is always text.
+- No horizontal scroll at 390, 768, 992, 1184 or 1440px, or at 200% zoom. Images have fixed sizes, so nothing shifts on load.
+- Sticky-header anchors carry a scroll margin.
+- Form errors are connected to their fields, and a form with no endpoint says so.
+
+## Code
+
+- Framework-standard folders under `website/src/`: `app/` routes and global styles; `components/ui/` shadcn primitives only; `components/site/` header, footer and shared rows; `components/version-two/` the homepage; `components/workflow-launch/` the workflow-pilot page; `components/illustrations/prints/` the print component; `components/forms/` and `components/calculator/`; `lib/` configuration, analytics, validation.
+- `components/sections/`, `components/illustrations/casefile-illustrations.tsx`, `editorial-system-objects.tsx` and `operational-figures.tsx` belong to the retired direction and are not routed. Do not build on them.
+- Server Components by default; client components only for interaction.
+- Do not make a generic `Card`. Extract a component only when meaning, behaviour and visual contract repeat.
+- When a token changes, change `design-system/handover/tokens.css` and this file together.
+
+## Release gate
 
 Before release, confirm:
 
-- the offer and value are understandable without scrolling;
-- every section can be understood from its heading and primary labels;
-- all demonstration material is clearly representative;
-- no fake proof, metrics, clients, biographies, prices, timelines, legal, security, or deployment claims appear;
-- navigation, mobile sheet, form states, keyboard use, reduced motion, contrast, and zoom pass;
-- no horizontal overflow, browser errors, hydration errors, or missing assets remain;
-- typecheck, lint, relevant tests, and the production build pass.
+- the offer is understandable without scrolling, and each section from its heading alone;
+- no invented proof: no fake metrics, clients, biographies, prices, timelines, or legal, security or deployment claims;
+- the seven checks at the end of the Agent prompt guide pass;
+- navigation, mobile sheet, form states, keyboard use, reduced motion, contrast and zoom pass;
+- no horizontal overflow, console errors, hydration errors or missing assets;
+- typecheck, lint, tests and the production build pass.
 
-## 10. Direction changes recorded 2026-08-01
+## References: what we took, and what we left
 
-This version retires **Operational Blueprint as a page-wide axonometric aesthetic**. Blueprint remains a useful idea—explicit inputs, rules, decisions, and outputs—but its visual expression is now the more literal Operational Casefile system. It also resolves the prior source conflict by making Instrument Sans the display default, reducing repeated section spacing, moving Control earlier, and unlocking copy that was too abstract to explain the offer.
+Reference studied: the Outsource Consultants site (oci.madebybuzzworthy.com) and a style extraction of it.
 
-The later scan-first refinement removes the requirement for a casefile-led hero and treats Operational Casefile as a supporting evidence device rather than the landing page’s protagonist. It prioritizes outcome-led headings, shorter sections, visible deliverables, and a three-decision engagement story.
+- **Taken, as ideas only:** one ink on grey paper; a single family from small text to poster-size headings; full-bleed colour bands that interrupt paper sections; hairline rules instead of cards; square controls; no elevation; generous empty space; dithering as the texture layer.
+- **Left out:** its typefaces (commercial licences), its monospace uppercase micro-labels, bracket links, section codes, rotated side labels, split two-word headings, scrambled text, tilted cards, dithered photographs, and its rule against imagery (we use our own prints). Nothing was copied: no asset, no code, no image, no layout.
+
+**Kin, for orientation and never to copy:** Swiss editorial broadsides; architectural drawing sets and their title blocks; one-colour risograph and offset printing; the ordered-dither pictures of early bitmap screens.
+
+## Agent prompt guide
+
+Quick colour reference:
+- Cobalt `#1B2EB0` — the one ink: headings, rules, buttons, panels, print ground
+- Deep Cobalt `#14228A` — lead paragraphs, hover
+- Slate `#363E6B` — body text
+- Paper `#EEF0F3` — page ground
+- Light Paper `#F7F8FA` — alternate band
+- Sheet White `#FFFFFF` — forms, calculator, text on cobalt
+- Hairline `#B9BEE0` — row separators
+- Cobalt Wash `#DADFF6` — text selection and light fills
+- Soft White `#C9CFF5` — secondary text on cobalt
+- Primary action: Cobalt fill on paper, Sheet White fill on cobalt
+
+Example component prompts:
+
+1. **Section.** On Paper, a 1px Cobalt rule across the content width. Under it, a Cobalt 14px/500 sentence-case side label in columns 1–3 and an Instrument Sans 460 heading at `clamp(2rem, 4.2vw, 3.75rem)`, line height 1.04, -0.032em tracking, at most 21ch, in columns 4–12. Optional lead: 18px/1.6 Deep Cobalt, at most 56ch.
+2. **Ruled list.** In columns 4–12, rows separated by 1px Hairline `#B9BEE0`, the first hanging from a Cobalt rule, 24px above and below each row. Title in Cobalt 19px/500 in three columns; text in Slate 16px/1.6 in six columns, at most 58ch. On small screens the text sits under the title.
+3. **Decision table.** Rows separated by Hairline, the first hanging from a Cobalt rule. At left a Cobalt 14px tabular number, a Cobalt 19px/500 title and Slate 16px text; at right, behind a vertical Hairline, one question in Cobalt 22px/500 with -0.02em tracking.
+4. **Cobalt band.** Full-bleed `#1B2EB0`, 64–96px above and below. Left seven columns: Soft White 14px label, Sheet White heading. Right five columns, aligned to the bottom: one sentence at `clamp(1.375rem, 2.3vw, 2rem)`/500/1.2 in Sheet White under a 1px white rule. Then a Panel Rule `#5F6DCB` hairline and three columns of Sheet White 19px/500 titles with Soft White 15px text. One square Sheet White button with a Cobalt 14px/500 label, 48px tall.
+5. **Print tile and list.** A square-cornered Cobalt tile, aspect 480:560, at most 480px wide, in columns 1–5, with one `DitherPrint` centred and cropped by `overflow: hidden`. In columns 6–12, a ruled list of Cobalt 19px/500 lines.
+6. **Dither print.** Fixed pixel size at exactly 2× its PNG size, `image-rendering: pixelated`, 86% opacity, on Cobalt, cropped by an `overflow: hidden` container, `alt=""`.
+7. **Form panel.** Sheet White under a 1px Cobalt rule. Cobalt 14px/500 labels, square inputs with a 1px Cobalt outline, 44px tall, a square Cobalt button 48px tall.
+
+Before you hand work back, check:
+1. Is there any colour on the page that is not in the table above (other than the red of a form error)?
+2. Is there any monospace, uppercase, italic, rotated or letter-spaced text?
+3. Is there any shadow, gradient, rounded corner, tilt, card box or arrow on a button?
+4. Is every picture one of the prints, shown at exactly 2×, with no caption? Is there any mock-up of a screen or a document?
+5. Does any body text sit on top of dots?
+6. Did you add or change any words, numbers, names or claims? Copy is approved separately; change none of it.
+7. Are all tap targets at least 44px, and is there no horizontal scroll at 390, 992, 1184 and 1440px?
+
+## Quick start
+
+```css
+:root {
+  --ink: #1b2eb0;
+  --ink-soft: #14228a;
+  --text-muted: #363e6b;
+  --text-faint: #555c85;
+  --surface: #eef0f3;
+  --canvas: #f7f8fa;
+  --surface-muted: #e0e3e8;
+  --surface-raised: #ffffff;
+  --line: #b9bee0;
+  --line-strong: #1b2eb0;
+  --line-input: #1b2eb0;
+  --signal: #4458e0;
+  --signal-strong: #1b2eb0;
+  --signal-on-ink: #d6dcfa;
+  --signal-soft: #dadff6;
+  --human: #1b2eb0;
+  --human-soft: #dadff6;
+  --human-strong: #14228a;
+  --on-ink: #ffffff;
+  --on-ink-muted: #c9cff5;
+  --ink-surface: #2439c2;
+  --ink-line: #5f6dcb;
+  --error: #a12623;
+
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", "Avenir Next", sans-serif;
+  --font-display: var(--font-sans);
+
+  --radius-xs: 0;
+  --radius-control: 0;
+  --radius-cta: 0;
+  --radius-module: 0;
+  --radius-artifact: 0;
+
+  --shadow-lifted: none;
+  --shadow-sheet: 0 0 0 1px #1b2eb0;
+}
+```
+
+This block is a reading aid. The values that ship are in `design-system/handover/tokens.css`; never paste them into application code.
+
+## Direction changes
+
+- **4 December 2026 — One Ink becomes canonical.** Approved by deployment. Cobalt on mist paper, one family, square and flat, dithered prints, no mock-ups. Decision table and Statement replace the last interface mock-ups. The workflow-pilot page follows the same system. Platform row carries one-colour vendor marks at the owner's request.
+- **Retired:** Operational Casefile (inline SVG casefiles, serif display, mono operational labels, ochre and green states) and, before it, Operational Blueprint. Their components remain in the repository unrouted; their rules no longer apply.

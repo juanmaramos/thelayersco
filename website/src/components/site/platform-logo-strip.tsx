@@ -1,29 +1,27 @@
-import Image from "next/image"
 import type { ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
 
-export function ClaudeMark() {
+// Vendor marks are shown in one colour (currentColor) beside the product name,
+// only to say where a workflow can run. See website/ASSET-LICENSES.md.
+const markClass = "size-3.5 shrink-0"
+
+function ClaudeMark() {
   return (
-    <svg
-      aria-hidden="true"
-      className="size-4 shrink-0"
-      fill="none"
-      viewBox="0 0 94 94"
-    >
+    <svg aria-hidden="true" className={markClass} fill="none" viewBox="0 0 94 94">
       <path
         d="M18.7657 62.4437L37.1822 52.1167L37.4857 51.2122L37.1822 50.7085H36.2715L33.1852 50.5208L22.6615 50.2391L13.5545 49.8636L4.70044 49.3942L2.47428 48.9248L0.399902 46.1553L0.602281 44.794L2.47428 43.5266L5.15579 43.7613L11.0754 44.1837L19.98 44.794L26.4055 45.1695L35.9679 46.1553H37.4857L37.6881 45.545L37.1822 45.1695L36.7774 44.794L27.5692 38.5508L17.6021 31.9791L12.3908 28.1769L9.60812 26.2524L8.19147 24.4686L7.58433 20.5256L10.1141 17.7091L13.5545 17.9438L14.4146 18.1785L17.9056 20.8542L25.343 26.6279L35.0572 33.7629L36.4739 34.9364L37.0443 34.5514L37.1316 34.2792L36.4739 33.1996L31.212 23.6706L25.596 13.9539L23.0663 9.91695L22.4086 7.52296C22.1538 6.51831 22.0038 5.68714 22.0038 4.65957L24.8877 0.716544L26.5067 0.200195L30.4025 0.716544L32.0215 2.12477L34.4501 7.66379L38.3458 16.3478L44.4172 28.1769L46.188 31.6975L47.1493 34.9364L47.5035 35.9222H48.1106V35.3589L48.6166 28.6933L49.5273 20.5256L50.438 10.0108L50.7415 7.05356L52.2088 3.48605L55.1433 1.56148L57.42 2.64112L59.292 5.31674L59.039 7.05356L57.926 14.2824L55.7504 25.5952L54.3337 33.1996H55.1433L56.1046 32.2138L59.9497 27.1442L66.3752 19.0704L69.2085 15.8784L72.5478 12.3579L74.6728 10.668H78.7203L81.6548 15.0804L80.3394 19.6337L76.1906 24.8911L72.7502 29.3504L67.8172 35.9595L64.7562 41.2734L65.0307 41.7118L65.7681 41.6489L76.8989 39.255L82.9197 38.1753L90.1041 36.9549L93.3422 38.457L93.6963 40.006L92.4315 43.151L84.7411 45.0287L75.7353 46.8594L62.3244 50.0164L62.1759 50.1358L62.3512 50.3958L68.399 50.9432L70.9794 51.084H77.3037L89.0922 51.9759L92.1785 53.9944L93.9999 56.4822L93.6963 58.4068L88.9404 60.8008L82.5655 59.2987L67.6401 55.7312L62.5301 54.4638H61.8217V54.8862L66.0717 59.064L73.9139 66.1051L83.6786 75.2116L84.1845 77.4648L82.9197 79.2485L81.6042 79.0608L73.0032 72.5829L69.6639 69.6726L62.1759 63.3356H61.67V63.9928L63.3902 66.5276L72.5478 80.2812L73.0032 84.5059L72.3454 85.8672L69.9675 86.7121L67.3871 86.2427L61.9735 78.6852L56.4587 70.2359L52.0064 62.6315L51.4687 62.971L48.8189 91.2654L47.6047 92.7206L44.7714 93.8002L42.3934 92.0164L41.1286 89.1061L42.3934 83.3324L43.9113 75.8219L45.1255 69.8604L46.2386 62.4437L46.9184 59.9661L46.8583 59.8003L46.3153 59.8916L40.7238 67.5603L32.2239 79.0608L25.4948 86.2427L23.8758 86.8999L21.0931 85.4447L21.3461 82.863L22.9145 80.5629L32.2239 68.7338L37.8399 61.3641L41.4594 57.1337L41.4242 56.5218L41.2244 56.5048L16.489 72.6299L12.0873 73.1932L10.1647 71.4094L10.4176 68.4991L11.3283 67.5603L18.7657 62.4437Z"
-        fill="#D97757"
+        fill="currentColor"
       />
     </svg>
   )
 }
 
-export function OpenAIMark() {
+function OpenAIMark() {
   return (
     <svg
       aria-hidden="true"
-      className="size-4 shrink-0"
+      className={markClass}
       fill="none"
       viewBox="146 227 268 265"
     >
@@ -35,25 +33,40 @@ export function OpenAIMark() {
   )
 }
 
-export function GeminiMark() {
+// A four-point spark drawn here as four concave arcs. Not a vendor file.
+function GeminiMark() {
   return (
-    <Image
-      alt=""
-      aria-hidden="true"
-      className="size-4 shrink-0"
-      height={16}
-      src="data:image/webp;base64,UklGRmwCAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSOUAAAABgFRr29rotVCuh0RAYf9XDslIXBREtAMiCg6C62T/DgT+7z0z+4iYAPzXw6EaKRaSgVZMRlo1WUltSNIpPX49hJZsXOmkTYnMga07kTk7zjTKLrnEJzu/CZzZ82R2Ye+z0Ts9Xi1mBb1mU28Het/5Wac0TBb93IvGd9cpjCsKVnHQNKTwUG7wCwjiWqGKAnTdPK2eDr2XiUWygteDvz18z3I/+QyGbz7eYHvpd4b1sc8J9m/dblDMu+SQnHWZamDftoVq0pRAdtm01MHj1x3C7pdTQk1WkI7JSCskAy2QEB8O1f5QAFZQOCBgAQAAkAoAnQEqMAAwAD5tLJBFpCKhlxWYQAbEtgMUAHtyc+M6NXjo+MV1fmf8peIDmJ9wr+0G+Af2n/Aeop6mfoAeWP7Cv7ZelMGFcnSCSkk/tKOSCKIr6EJ9TJvQnmwAAP7+pTc1aBn9gvsu0mLuyPszJFm00XAsnRzPLWvyY+b4Sm6wR5DVPcdz6NVneAF1GuLi0Bf5CZGV1b/1Y1mGd9cNUgv6+F9RscjwIITHXMoeIiA1r2DqBadxOEojbeYlNxd45WMHLQqs5/ShLEzC+McBVGfFBQDIQ6sXxdtiU3fTX+sHE5+q2X+ZsVFOBwb1P9pppWHyhORz8dfPnQkrRpiUM51yhwgLd2Anm+W4GwMmLV0ha13VOYcgGI6lXLu0tVomXAIv3R/OXzR38ACtRKP/ZfrMiwsMITaZRwwl2I5K8IpTwBSokD20gu20lbK9zek4VvLuv/6yl7sTCWm0k/qAAA=="
-      unoptimized
-      width={16}
-    />
+    <svg aria-hidden="true" className={markClass} fill="none" viewBox="0 0 24 24">
+      <path
+        d="M12 1C12 7.08 16.92 12 23 12C16.92 12 12 16.92 12 23C12 16.92 7.08 12 1 12C7.08 12 12 7.08 12 1Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+// Copilot mark supplied by Juanma (one-colour SVG), two shapes in currentColor.
+function CopilotMark() {
+  return (
+    <svg aria-hidden="true" className={markClass} fill="none" viewBox="0 0 24 24">
+      <path
+        d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761"
+        fill="currentColor"
+      />
+      <path
+        d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761"
+        fill="currentColor"
+      />
+    </svg>
   )
 }
 
 const platforms = [
   { name: "Claude", mark: <ClaudeMark /> },
-  { name: "ChatGPT Work", mark: <OpenAIMark /> },
+  { name: "ChatGPT", mark: <OpenAIMark /> },
   { name: "Codex", mark: <OpenAIMark /> },
   { name: "Gemini", mark: <GeminiMark /> },
+  { name: "Microsoft Copilot", mark: <CopilotMark /> },
 ] satisfies ReadonlyArray<{
   mark?: ReactNode
   name: string
@@ -71,32 +84,31 @@ export function PlatformLogoStrip({
   tone = "default",
 }: PlatformLogoStripProps) {
   return (
-    <ul
-      aria-label="Supported AI environments"
-      className={cn(
-        "mt-4 grid grid-cols-2 items-center gap-y-3 text-[0.8125rem] leading-none font-medium tracking-[-0.01em] sm:flex sm:flex-wrap",
-        tone === "inverse" ? "text-on-ink" : "text-foreground",
-        className
-      )}
-    >
-      {platforms.map((platform, index) => (
-        <li
+    <div className={cn("mt-4", className)}>
+      <ul
+        aria-label="Supported AI environments"
+        className={cn(
+          "grid grid-cols-2 gap-x-6 gap-y-3.5 text-[0.8125rem] leading-none font-medium tracking-[-0.01em] sm:flex sm:flex-wrap sm:gap-x-7",
+          tone === "inverse" ? "text-on-ink" : "text-ink"
+        )}
+      >
+        {platforms.map((platform) => (
+          <li className="flex items-center gap-1.5" key={platform.name}>
+            {marks && "mark" in platform ? platform.mark : null}
+            <span>{platform.name}</span>
+          </li>
+        ))}
+      </ul>
+      {marks ? (
+        <p
           className={cn(
-            "flex items-center gap-2",
-            index % 2 === 1
-              ? "border-l border-line-strong pl-4"
-              : "border-l-0 pl-0",
-            index > 0
-              ? "sm:ml-5 sm:border-l sm:border-line-strong sm:pl-5"
-              : "sm:ml-0 sm:border-l-0 sm:pl-0",
-            tone === "inverse" && "border-ink-line sm:border-ink-line"
+            "mt-4 text-xs leading-[1.5]",
+            tone === "inverse" ? "text-on-ink-muted" : "text-muted-foreground"
           )}
-          key={platform.name}
         >
-          {marks ? platform.mark : null}
-          <span>{platform.name}</span>
-        </li>
-      ))}
-    </ul>
+          Product names and marks belong to their owners.
+        </p>
+      ) : null}
+    </div>
   )
 }
