@@ -6,6 +6,11 @@ import { cn } from "@/lib/utils"
 // own pixels; each is shown at exactly twice that so one dot cell is 2 CSS px.
 const prints = {
   casework: { src: "/prints/casework-on-cobalt.png", width: 480, height: 380 },
+  "casework-mid": {
+    src: "/prints/casework-on-cobalt-mid.png",
+    width: 320,
+    height: 310,
+  },
   "casework-narrow": {
     src: "/prints/casework-on-cobalt-narrow.png",
     width: 210,
