@@ -190,7 +190,7 @@ export function HeroLayersFigure({
  * registration lines and outlined in ochre: the part your team now owns.
  */
 export function HandoverPackageFigure({ className }: FigureProps) {
-  const guide = { ...hairline, stroke: "var(--signal)" }
+  const guide = { ...hairline, stroke: "var(--fig-soft)" }
 
   return (
     <svg
@@ -203,11 +203,11 @@ export function HandoverPackageFigure({ className }: FigureProps) {
       {[0, 1, 2, 3].map((k) => (
         <Layer
           d={36}
-          dots={{ color: "var(--line-strong)", radius: 1.2, rows: 4, step: 10 }}
-          fill="var(--surface)"
+          dots={{ color: "var(--fig-soft)", radius: 1.2, rows: 4, step: 10 }}
+          fill="var(--fig-ground)"
           key={k}
           s={68}
-          stroke="var(--ink)"
+          stroke="var(--fig-line)"
           strokeOpacity={k === 3 ? 1 : 0.5}
           w={220}
           x={96}
@@ -221,15 +221,15 @@ export function HandoverPackageFigure({ className }: FigureProps) {
       <Layer
         d={36}
         dots={{
-          color: "var(--text-muted)",
-          mark: [10, 1, "var(--human)"],
+          color: "var(--fig-dot)",
+          mark: [10, 1, "var(--fig-human)"],
           radius: 1.2,
           rows: 4,
           step: 10,
         }}
-        fill="var(--surface)"
+        fill="var(--fig-ground)"
         s={68}
-        stroke="var(--human)"
+        stroke="var(--fig-accent)"
         w={220}
         x={96}
         y={132}
@@ -259,13 +259,13 @@ export function BaselineComparisonFigure({ className }: FigureProps) {
       style={svgStyle}
       viewBox="0 0 480 320"
     >
-      <path d="M16 272h448" style={{ ...hairline, stroke: "var(--line)" }} />
+      <path d="M16 272h448" style={{ ...hairline, stroke: "var(--fig-soft)" }} />
 
       {looseLayers.map(([x, y], k) => (
         <Layer
           d={22}
           dots={{
-            color: "var(--text-muted)",
+            color: "var(--fig-dot)",
             density: 0.78,
             jitter: 1,
             opacity: 0.8,
@@ -274,10 +274,10 @@ export function BaselineComparisonFigure({ className }: FigureProps) {
             seed: k + 3,
             step: 6,
           }}
-          fill="var(--surface)"
+          fill="var(--fig-ground)"
           key={y}
           s={40}
-          stroke="var(--line-strong)"
+          stroke="var(--fig-soft)"
           w={130}
           x={x}
           y={y}
@@ -287,11 +287,11 @@ export function BaselineComparisonFigure({ className }: FigureProps) {
       {[0, 1, 2, 3].map((k) => (
         <Layer
           d={22}
-          dots={{ color: "var(--line-strong)", radius: 1.2, rows: 2, step: 12 }}
-          fill="var(--surface)"
+          dots={{ color: "var(--fig-soft)", radius: 1.2, rows: 2, step: 12 }}
+          fill="var(--fig-ground)"
           key={k}
           s={40}
-          stroke="var(--ink)"
+          stroke="var(--fig-line)"
           strokeOpacity={k === 3 ? 1 : 0.5}
           w={130}
           x={296}
@@ -300,7 +300,7 @@ export function BaselineComparisonFigure({ className }: FigureProps) {
       ))}
 
       {/* Measured gap between the two stack heights */}
-      <path d="M216 116h36M240 186h90M246 116v70" style={{ ...hairline, stroke: "var(--signal)" }} />
+      <path d="M216 116h36M240 186h90M246 116v70" style={{ ...hairline, stroke: "var(--fig-accent)" }} />
     </svg>
   )
 }

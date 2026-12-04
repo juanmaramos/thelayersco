@@ -126,16 +126,16 @@ export function SiteHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 h-[4.5rem] border-b bg-background transition-colors duration-[var(--duration-state)]",
-        isScrolled ? "border-border" : "border-transparent"
+        "sticky top-0 z-40 h-[4.25rem] border-b bg-background transition-colors duration-[var(--duration-state)]",
+        isScrolled ? "border-line-strong" : "border-transparent"
       )}
     >
       <div className="section-shell flex h-full items-center justify-between gap-6">
         <a
-          className="flex min-h-11 items-center gap-2.5 text-[1.375rem] leading-none font-semibold tracking-[-0.035em]"
+          className="flex min-h-11 items-center gap-2.5 text-[1.3125rem] leading-none font-semibold tracking-[-0.035em]"
           href={brandHref}
         >
-          <LayersMark className="size-8 shrink-0" variant="positive" />
+          <LayersMark className="size-7 shrink-0" variant="positive" />
           <span>{companyName}</span>
         </a>
 
@@ -155,7 +155,7 @@ export function SiteHeader({
                         isCurrent ? (isAnchor ? "location" : "page") : undefined
                       }
                       className={cn(
-                        "relative flex min-h-11 min-w-11 items-center justify-center px-1 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-state)] after:absolute after:inset-x-1 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-foreground after:transition-transform after:duration-[var(--duration-state)] hover:text-foreground",
+                        "relative flex min-h-11 min-w-11 items-center justify-center px-1 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-state)] after:absolute after:inset-x-1 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-foreground after:transition-transform after:duration-[var(--duration-state)] hover:text-foreground",
                         isCurrent && "text-foreground after:scale-x-100"
                       )}
                       href={item.href}
@@ -168,7 +168,10 @@ export function SiteHeader({
             </ul>
           </nav>
           <TrackedAnchor
-            className={buttonVariants({ size: "cta" })}
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "h-11 rounded-marketing px-4"
+            )}
             eventName="cta_click"
             eventProperties={{ location: "header" }}
             href={ctaHref}

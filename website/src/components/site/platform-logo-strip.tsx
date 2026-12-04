@@ -61,11 +61,13 @@ const platforms = [
 
 type PlatformLogoStripProps = {
   className?: string
+  marks?: boolean
   tone?: "default" | "inverse"
 }
 
 export function PlatformLogoStrip({
   className,
+  marks = true,
   tone = "default",
 }: PlatformLogoStripProps) {
   return (
@@ -87,11 +89,11 @@ export function PlatformLogoStrip({
             index > 0
               ? "sm:ml-5 sm:border-l sm:border-line-strong sm:pl-5"
               : "sm:ml-0 sm:border-l-0 sm:pl-0",
-            tone === "inverse" && "border-white/45 sm:border-white/45"
+            tone === "inverse" && "border-ink-line sm:border-ink-line"
           )}
           key={platform.name}
         >
-          {platform.mark}
+          {marks ? platform.mark : null}
           <span>{platform.name}</span>
         </li>
       ))}

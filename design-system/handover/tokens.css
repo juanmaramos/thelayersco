@@ -2,33 +2,44 @@
   color-scheme: light;
 
   /* Brand primitives */
-  --ink: #11161c;
-  --ink-soft: #293039;
-  --text-muted: #5d6874;
-  --text-faint: #65707d;
-  --canvas: #f3f6f8;
-  --surface: #fcfdfe;
-  --surface-muted: #eaf0f4;
-  --line: #d7dee5;
-  --line-strong: #9daab7;
-  --line-input: #7c8795;
-  --signal: #3975ff;
-  --signal-strong: #1754d1;
-  --signal-on-ink: #4f91ff;
-  --signal-soft: #e5ecff;
-  --human: #e8a35d;
-  --error: #bf504f;
-  --success: #277c55;
-  --on-ink: #f4f7fa;
-  --on-ink-muted: #aeb8c3;
-  --ink-surface: #1a222b;
-  --ink-line: #35414d;
+  --ink: #1b2eb0;
+  --ink-soft: #14228a;
+  --text-muted: #363e6b;
+  --text-faint: #555c85;
+  --canvas: #f7f8fa;
+  --surface: #eef0f3;
+  --surface-muted: #e0e3e8;
+  --surface-raised: #ffffff;
+  --line: #b9bee0;
+  --line-strong: #1b2eb0;
+  --line-input: #1b2eb0;
+  --signal: #4458e0;
+  --signal-strong: #1b2eb0;
+  --signal-on-ink: #d6dcfa;
+  --signal-soft: #dadff6;
+  --human: #1b2eb0;
+  --human-soft: #dadff6;
+  --human-strong: #14228a;
+  --error: #a12623;
+  --success: #166238;
+  --on-ink: #ffffff;
+  --on-ink-muted: #c9cff5;
+  --ink-surface: #2439c2;
+  --ink-line: #5f6dcb;
 
-  --chart-1: #dbe7ff;
-  --chart-2: #8faeff;
-  --chart-3: #3975ff;
-  --chart-4: #1754d1;
-  --chart-5: #0d327f;
+  /* Figure variables: plates override these (see .plate in globals.css) */
+  --fig-ground: var(--surface);
+  --fig-line: var(--ink);
+  --fig-accent: var(--signal-strong);
+  --fig-dot: var(--text-muted);
+  --fig-soft: var(--line-strong);
+  --fig-human: var(--human);
+
+  --chart-1: #dadff6;
+  --chart-2: #9aa5ea;
+  --chart-3: #5b6bdd;
+  --chart-4: #1b2eb0;
+  --chart-5: #111d75;
 
   /* shadcn semantic roles */
   --background: var(--surface);
@@ -102,11 +113,11 @@
 
   /* Shape */
   --radius-frame: 0;
-  --radius-xs: 0.25rem;
-  --radius-control: 0.5rem;
-  --radius-cta: 0.25rem;
-  --radius-module: 1.125rem;
-  --radius-artifact: 1.75rem;
+  --radius-xs: 0;
+  --radius-control: 0;
+  --radius-cta: 0;
+  --radius-module: 0;
+  --radius-artifact: 0;
   --radius-pill: 999px;
   --radius: var(--radius-control);
 
@@ -124,36 +135,40 @@
   --duration-enter: 700ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-shift: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-lifted: 0 1.5rem 3.5rem -2rem rgb(18 24 22 / 34%);
+  --shadow-lifted: none;
+  --shadow-sheet: 0 0 0 1px #1b2eb0;
 }
 
 @supports (color: oklch(50% 0.1 255)) {
   :root {
-    --ink: oklch(18% 0.017 255);
-    --ink-soft: oklch(29% 0.02 255);
-    --text-muted: oklch(50% 0.025 255);
-    --text-faint: oklch(54% 0.025 255);
-    --canvas: oklch(96.5% 0.008 255);
-    --surface: oklch(99.3% 0.004 255);
-    --surface-muted: oklch(94% 0.014 255);
-    --line: oklch(88.5% 0.016 255);
-    --line-strong: oklch(71% 0.03 255);
-    --line-input: oklch(62% 0.025 255);
-    --signal: oklch(62% 0.2 262);
-    --signal-strong: oklch(49% 0.18 259);
-    --signal-on-ink: oklch(68% 0.2 262);
-    --signal-soft: oklch(94% 0.04 255);
-    --human: oklch(76% 0.13 68);
-    --error: oklch(54% 0.14 27);
-    --success: oklch(50% 0.1 154);
-    --on-ink: oklch(97% 0.008 255);
-    --on-ink-muted: oklch(76% 0.025 255);
-    --ink-surface: oklch(24% 0.018 255);
-    --ink-line: oklch(34% 0.025 255);
-    --chart-1: oklch(90% 0.055 255);
-    --chart-2: oklch(75% 0.125 258);
-    --chart-3: var(--signal);
-    --chart-4: var(--signal-strong);
-    --chart-5: oklch(35% 0.13 260);
+    --ink: oklch(39.3% 0.203 268);
+    --ink-soft: oklch(33% 0.169 268);
+    --text-muted: oklch(37.9% 0.077 274);
+    --text-faint: oklch(48.6% 0.066 276);
+    --canvas: oklch(97.9% 0.003 265);
+    --surface: oklch(95.4% 0.005 258);
+    --surface-muted: oklch(91.5% 0.008 261);
+    --surface-raised: oklch(100% 0 0);
+    --line: oklch(80.9% 0.048 279);
+    --line-strong: oklch(39.3% 0.203 268);
+    --line-input: oklch(39.3% 0.203 268);
+    --signal: oklch(52.9% 0.206 271);
+    --signal-strong: oklch(39.3% 0.203 268);
+    --signal-on-ink: oklch(89.9% 0.042 277);
+    --signal-soft: oklch(90.7% 0.032 276);
+    --human: oklch(39.3% 0.203 268);
+    --human-soft: oklch(90.7% 0.032 276);
+    --human-strong: oklch(33% 0.169 268);
+    --error: oklch(47% 0.16 27);
+    --success: oklch(44% 0.1 154);
+    --on-ink: oklch(100% 0 0);
+    --on-ink-muted: oklch(86.2% 0.053 278);
+    --ink-surface: oklch(43.3% 0.211 268);
+    --ink-line: oklch(56.9% 0.145 275);
+    --chart-1: oklch(90.7% 0.032 276);
+    --chart-2: oklch(74% 0.101 277);
+    --chart-3: oklch(57.5% 0.173 274);
+    --chart-4: oklch(39.3% 0.203 268);
+    --chart-5: oklch(29.6% 0.148 268);
   }
 }
