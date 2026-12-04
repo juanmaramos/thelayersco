@@ -7,6 +7,7 @@ import { siteConfig } from "@/lib/site-config"
 
 type LegalPageShellProps = {
   children: ReactNode
+  effectiveDate?: string
   eyebrow: string
   summary: ReadonlyArray<{ label: string; value: string }>
   title: string
@@ -14,6 +15,7 @@ type LegalPageShellProps = {
 
 export function LegalPageShell({
   children,
+  effectiveDate = legalEntity.effectiveDate,
   eyebrow,
   summary,
   title,
@@ -45,7 +47,7 @@ export function LegalPageShell({
             </div>
             <div className="self-end border-t border-line-strong pt-5 md:col-span-4">
               <p className="text-sm leading-6 text-muted-foreground">
-                Effective {legalEntity.effectiveDate}
+                Effective {effectiveDate}
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 {legalEntity.legalName} operates this site under the Layers brand.
