@@ -3,6 +3,7 @@ export const legalEntity = {
   publicName: "The Layers Co.",
   legalName: "RHAMS LLC",
   effectiveDate: "August 3, 2026",
+  privacyEffectiveDate: "December 4, 2026",
   mailingAddress: [
     "30 N Gould St",
     "STE R",
