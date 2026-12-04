@@ -4,24 +4,24 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-semibold tracking-normal whitespace-nowrap normal-case transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--duration-state)] ease-blueprint-shift outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium tracking-normal whitespace-nowrap normal-case transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--duration-state)] ease-blueprint-shift outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "bg-primary text-primary-foreground hover:bg-ink-soft",
         outline:
-          "border-border bg-transparent hover:border-line-strong hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "border-ink bg-transparent text-foreground hover:bg-ink hover:text-on-ink aria-expanded:bg-ink aria-expanded:text-on-ink",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         inverse:
-          "bg-background text-foreground hover:bg-background/90 focus-visible:border-background focus-visible:ring-background/35",
+          "bg-on-ink text-ink hover:bg-on-ink/90 focus-visible:border-on-ink focus-visible:ring-on-ink focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
         inverseOutline:
           "border-white/55 bg-transparent text-on-ink hover:border-white hover:bg-white/10 focus-visible:border-white focus-visible:ring-white/35",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20",
-        link: "text-foreground underline-offset-4 hover:underline",
+        link: "text-signal-strong underline decoration-signal-strong/40 underline-offset-[6px] hover:decoration-signal-strong",
       },
       size: {
         default:

@@ -177,7 +177,7 @@ export function WorkflowLaunchPage({
             <p className="operational-label text-signal-strong">
               Workflow pilot by Layers
             </p>
-            <h1 className="mt-7 max-w-[11ch] font-editorial text-[clamp(3.75rem,7.7vw,7rem)] leading-[0.88] font-normal tracking-[-0.055em]">
+            <h1 className="mt-7 max-w-[14ch] type-display">
               Turn one repeatable workstream into a working AI skill or plugin.
             </h1>
           </div>
@@ -235,7 +235,7 @@ export function WorkflowLaunchPage({
               <p className="operational-label text-signal">
                 Process before platform
               </p>
-              <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[15ch] type-chapter">
                 Fix the flow before adding AI.
               </h2>
             </div>
@@ -286,7 +286,7 @@ export function WorkflowLaunchPage({
               <p className="operational-label text-on-ink">
                 Use what you already have
               </p>
-              <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[15ch] type-chapter">
                 Start with the simplest system that can run the work.
               </h2>
             </div>
@@ -329,7 +329,7 @@ export function WorkflowLaunchPage({
               <p className="operational-label text-signal-strong">
                 One workflow in familiar tools
               </p>
-              <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[15ch] type-chapter">
                 Production moves. Judgment stays with experts.
               </h2>
             </div>
@@ -381,7 +381,7 @@ export function WorkflowLaunchPage({
               <p className="operational-label text-signal-strong">
                 Good first workstreams
               </p>
-              <h2 className="mt-6 max-w-[13ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[16ch] type-chapter">
                 Start where experts rebuild the same output every time.
               </h2>
               <p className="mt-6 max-w-[58ch] text-base leading-7 text-muted-foreground">
@@ -424,7 +424,7 @@ export function WorkflowLaunchPage({
             <p className="operational-label text-signal-strong">
               What we deliver
             </p>
-            <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.2vw,5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+            <h2 className="mt-6 max-w-[15ch] type-chapter">
               A workflow your team can inspect, run, and improve.
             </h2>
           </div>
@@ -457,7 +457,7 @@ export function WorkflowLaunchPage({
               <p className="operational-label text-signal-strong">
                 Workflow pilot
               </p>
-              <h2 className="mt-6 max-w-[12ch] font-editorial text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[15ch] type-chapter">
                 From business result to working system.
               </h2>
             </div>
@@ -497,7 +497,7 @@ export function WorkflowLaunchPage({
             <p className="operational-label text-signal-strong">
               Before we start
             </p>
-            <h2 className="mt-6 max-w-[10ch] font-editorial text-[clamp(3rem,5.2vw,5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+            <h2 className="mt-6 max-w-[13ch] type-chapter">
               Questions worth settling up front.
             </h2>
           </div>
@@ -531,7 +531,7 @@ export function WorkflowLaunchPage({
               <p className="operational-label text-signal">
                 Discuss one workflow
               </p>
-              <h2 className="mt-6 max-w-[11ch] font-editorial text-[clamp(3rem,5.2vw,5rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              <h2 className="mt-6 max-w-[14ch] type-chapter">
                 Show us what your team rebuilds every time.
               </h2>
               <p className="mt-7 max-w-[42ch] text-base leading-7 text-on-ink-muted">

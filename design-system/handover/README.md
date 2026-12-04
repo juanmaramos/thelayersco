@@ -31,7 +31,7 @@ The initialized project must report the intended preset and aliases through `npx
 ## Typography
 
 - Instrument Sans: all H1/H2 headings, body, navigation, controls, and functional titles.
-- Instrument Serif: rare editorial counterpoint only; never the default section-heading treatment.
+- Newsreader (variable, optical sizes): H1 and narrative chapter H2s only; see `docs/design.md` display roles.
 - IBM Plex Mono: case IDs, evidence states, measurements, and the single Operational Trace readout.
 
 All fonts are self-hosted with Fontsource. Do not depend on Google Fonts at runtime.

@@ -9,7 +9,6 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from "react"
-import { IconArrowNarrowRight } from "@tabler/icons-react"
 
 import { TrackedAnchor } from "@/components/site/tracked-anchor"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -184,7 +183,6 @@ export function WorkflowForm({
             href={schedulingUrl}
           >
             Schedule a conversation
-            <IconArrowNarrowRight data-icon="inline-end" />
           </TrackedAnchor>
         ) : null}
       </div>
@@ -306,7 +304,7 @@ export function WorkflowForm({
         By sending this form, you authorize us to review your details and
         respond to your inquiry. See our {" "}
         <a
-          className="font-semibold text-foreground underline underline-offset-4"
+          className="font-semibold text-foreground underline underline-offset-4 py-[15px]"
           href="/privacy"
         >
           Privacy Notice
@@ -328,7 +326,6 @@ export function WorkflowForm({
         ) : (
           <>
             Send the details
-            <IconArrowNarrowRight data-icon="inline-end" />
           </>
         )}
       </Button>

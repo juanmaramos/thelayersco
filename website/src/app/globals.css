@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/instrument-sans";
-@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@fontsource/ibm-plex-mono/latin-600.css";
@@ -48,6 +48,7 @@
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
+  --color-surface-raised: var(--surface-raised);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-signal: var(--signal);
@@ -56,6 +57,8 @@
   --color-line-input: var(--line-input);
   --color-signal-soft: var(--signal-soft);
   --color-review: var(--human);
+  --color-review-soft: var(--human-soft);
+  --color-review-strong: var(--human-strong);
   --color-success: var(--success);
   --color-error: var(--error);
   --color-on-ink: var(--on-ink);
@@ -94,7 +97,7 @@
   --breakpoint-lg: 74rem;
   --ease-blueprint-out: var(--ease-out);
   --ease-blueprint-shift: var(--ease-shift);
-  --shadow-lifted: 0 1.5rem 3.5rem -2rem rgb(18 24 22 / 34%);
+  --shadow-lifted: none;
 }
 
 @layer base {
@@ -120,8 +123,8 @@
 
   h1,
   h2 {
-    font-family: var(--font-sans);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 500;
   }
 
   p {
@@ -155,6 +158,41 @@
 }
 
 @layer components {
+  .type-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.75rem, 6.6vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .type-chapter,
+  .type-chapter-sans {
+    font-family: var(--font-display);
+    font-weight: 460;
+    font-size: clamp(2rem, 4.2vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+
+  .type-title {
+    font-family: var(--font-sans);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  .type-figure {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
   .casefile-svg {
     display: block;
     width: 100%;
@@ -239,7 +277,46 @@
   .cf-body-on-signal { fill: var(--on-ink); }
 
   .operational-label {
-    @apply font-mono text-[0.6875rem] leading-[1.2] font-medium tracking-[0.13em] uppercase;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .side-label {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* A section hangs from an ink rule, like a ledger page. */
+  .atlas-section {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.5rem;
+    padding-bottom: 5rem;
+  }
+
+  @media (min-width: 62rem) {
+    .atlas-section {
+      padding-top: 2rem;
+      padding-bottom: 8rem;
+    }
+  }
+
+  /* Plates: cobalt bands and panels. */
+  .plate {
+    position: relative;
+    isolation: isolate;
+    border-radius: 0;
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  /* The hero print sits bottom-right and slides off to the right as the viewport narrows. */
+  .hero-print-wide {
+    right: min(0px, calc((100vw - 90rem) / 2));
   }
 
   .section-shell {
@@ -327,6 +404,16 @@
 
   .group:hover .text-action-arrow {
     transform: translateX(2px);
+  }
+}
+
+@keyframes print-develop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -1229,6 +1316,10 @@
   .codex-run-list .is-running svg,
   .claude-progress-list li.is-active svg {
     animation: workflow-ring 1.2s linear infinite;
+  }
+
+  .print-develop {
+    animation: print-develop 900ms steps(14, end) 150ms both;
   }
 }
 

@@ -8,7 +8,6 @@ import {
   useState,
   type FormEvent,
 } from "react"
-import { IconArrowNarrowRight } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -235,17 +234,12 @@ export function WorkflowOpportunityCalculator({
 
   return (
     <div className="grid md:grid-cols-12">
-      <div className="border-b border-line-strong bg-background p-6 text-foreground sm:p-9 md:col-span-5 md:border-r md:border-b-0 lg:p-12">
-        <div className="flex items-start justify-between gap-6">
-          <div>
-            <p className="operational-label text-signal-strong">Current workflow</p>
-            <h3 className="mt-4 max-w-[18ch] text-2xl leading-8 font-semibold tracking-[-0.03em]">
-              Use the work as it runs today.
-            </h3>
-          </div>
-          <span className="font-mono text-[0.6875rem] leading-5 tracking-[0.05em] text-muted-foreground uppercase">
-            Live estimate
-          </span>
+      <div className="border-b border-line p-6 sm:p-9 md:col-span-5 md:border-r md:border-b-0 lg:p-12">
+        <div>
+          <p className="operational-label text-muted-foreground">Current workflow</p>
+          <h3 className="mt-4 max-w-[18ch] font-editorial text-[1.75rem] leading-[1.15] font-normal tracking-[-0.01em]">
+            Use the work as it runs today.
+          </h3>
         </div>
 
         <FieldGroup className="mt-10 gap-7">
@@ -260,7 +254,7 @@ export function WorkflowOpportunityCalculator({
               variant="outline"
             >
               {currencies.map((option) => (
-                <ToggleGroupItem className="flex-1" key={option} value={option}>
+                <ToggleGroupItem className="h-11 flex-1" key={option} value={option}>
                   {option}
                 </ToggleGroupItem>
               ))}
@@ -328,12 +322,12 @@ export function WorkflowOpportunityCalculator({
             >
               {CAPACITY_RETURN_SCENARIOS.map((scenario) => (
                 <ToggleGroupItem
-                  className="h-auto min-w-0 flex-1 flex-col gap-0.5 px-1.5 py-2 text-[0.6875rem] tracking-[0.04em]"
+                  className="h-auto min-w-0 flex-1 flex-col gap-0.5 px-1.5 py-2 text-xs"
                   key={scenario.percent}
                   value={String(scenario.percent)}
                 >
                   <span>{scenario.label}</span>
-                  <span className="font-mono text-[0.6875rem] tracking-normal">
+                  <span className="text-xs tabular-nums">
                     {scenario.percent}%
                   </span>
                 </ToggleGroupItem>
@@ -347,35 +341,35 @@ export function WorkflowOpportunityCalculator({
         </FieldGroup>
       </div>
 
-      <div className="flex flex-col justify-between bg-signal-strong p-6 text-on-ink sm:p-9 md:col-span-7 lg:p-12">
+      <div className="flex flex-col justify-between p-6 sm:p-9 md:col-span-7 lg:p-12">
         <div>
-          <p className="operational-label text-on-ink">Working estimate</p>
-          <p className="mt-8 text-sm leading-6 text-on-ink">
+          <p className="operational-label text-muted-foreground">Working estimate</p>
+          <p className="mt-8 text-sm leading-6 text-muted-foreground">
             Estimated annual capacity value
           </p>
-          <output className="mt-2 block font-editorial text-[clamp(3.5rem,7vw,6.5rem)] leading-[0.88] tracking-[-0.055em] tabular-nums">
+          <output className="mt-2 block type-figure text-signal-strong text-[clamp(3.25rem,6.5vw,6rem)]">
             {currencyFormatter.format(result.returnedCapacityValue)}
           </output>
-          <p className="mt-7 max-w-[38ch] text-lg leading-8 text-on-ink">
+          <p className="mt-7 max-w-[38ch] text-lg leading-8 text-muted-foreground">
             {wholeNumberFormatter.format(result.returnedHours)} hours could move from repeat handling to higher-value work each year.
           </p>
 
-          <dl className="mt-10 grid border-t border-l border-white/40 tabular-nums sm:grid-cols-3">
-            <div className="border-r border-b border-white/40 p-5">
-              <dt className="text-xs leading-5 text-on-ink">Current workflow value</dt>
-              <dd className="mt-3 text-xl font-semibold">
+          <dl className="mt-10 grid gap-x-6 tabular-nums sm:grid-cols-3">
+            <div className="border-t border-line-strong py-4">
+              <dt className="text-xs leading-5 text-muted-foreground">Current workflow value</dt>
+              <dd className="mt-2 text-xl font-medium text-foreground">
                 {currencyFormatter.format(result.currentAnnualEffortValue)}
               </dd>
             </div>
-            <div className="border-r border-b border-white/40 p-5">
-              <dt className="text-xs leading-5 text-on-ink">Hours returned</dt>
-              <dd className="mt-3 text-xl font-semibold">
+            <div className="border-t border-line-strong py-4">
+              <dt className="text-xs leading-5 text-muted-foreground">Hours returned</dt>
+              <dd className="mt-2 text-xl font-medium text-foreground">
                 {wholeNumberFormatter.format(result.returnedHours)}
               </dd>
             </div>
-            <div className="border-r border-b border-white/40 p-5">
-              <dt className="text-xs leading-5 text-on-ink">Working weeks returned</dt>
-              <dd className="mt-3 text-xl font-semibold">
+            <div className="border-t border-line-strong py-4">
+              <dt className="text-xs leading-5 text-muted-foreground">Working weeks returned</dt>
+              <dd className="mt-2 text-xl font-medium text-foreground">
                 {wholeNumberFormatter.format(result.returnedHours / HOURS_PER_WORKWEEK)}
               </dd>
             </div>
@@ -383,19 +377,19 @@ export function WorkflowOpportunityCalculator({
         </div>
 
         <div className="mt-14">
-          <Separator className="bg-white/40" />
-          <p className="mt-7 max-w-[48ch] text-sm leading-6 text-on-ink">
+          <Separator className="bg-line" />
+          <p className="mt-7 max-w-[48ch] text-sm leading-6 text-muted-foreground">
             This estimates capacity, not guaranteed cash or headcount savings. It excludes implementation and model costs.
           </p>
-          <p className="mt-3 max-w-[54ch] text-xs leading-5 text-on-ink">
+          <p className="mt-3 max-w-[54ch] text-xs leading-5 text-muted-foreground">
             This uses the {selectedScenario.label.toLowerCase()} scenario: {capacityReturnPercent}% of repeat effort returned for a suitable workflow redesigned end to end. We validate the real result against your workflow.
           </p>
-          <p className="mt-3 font-mono text-[0.6875rem] leading-5 tracking-[0.04em] text-on-ink uppercase">
+          <p className="mt-3 text-xs leading-5 text-muted-foreground">
             Method: {people} people × {hoursPerPersonPerWeek}/{HOURS_PER_WORKWEEK} of a workweek × {currencyFormatter.format(annualEmploymentCost)} annual cost × {capacityReturnPercent}% · Hours use {WORKING_WEEKS_PER_YEAR} working weeks
           </p>
           {showEmailForm ? (
             <form
-              className="mt-8 border-t border-white/40 pt-8"
+              className="mt-8 border-t border-line pt-8"
               id={emailPanelId}
               onSubmit={handleEmailSubmit}
             >
@@ -412,34 +406,32 @@ export function WorkflowOpportunityCalculator({
                   <h4 className="text-xl font-semibold tracking-[-0.025em]">
                     Send a copy to your inbox.
                   </h4>
-                  <p className="mt-2 text-sm leading-6 text-on-ink">
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     We&apos;ll include your inputs, result, and calculation method.
                   </p>
                 </div>
-                <span className="font-mono text-[0.6875rem] tracking-[0.04em] text-on-ink uppercase">
+                <span className="text-xs text-muted-foreground">
                   No paywall
                 </span>
               </div>
 
               <FieldGroup className="mt-7 grid gap-5 sm:grid-cols-2">
                 <Field>
-                  <FieldLabel className="text-on-ink" htmlFor={estimateNameId}>
+                  <FieldLabel htmlFor={estimateNameId}>
                     Name <span className="font-normal">(optional)</span>
                   </FieldLabel>
                   <Input
                     autoComplete="name"
-                    className="border-white/50 bg-background text-foreground"
                     id={estimateNameId}
                     name="name"
                   />
                 </Field>
                 <Field>
-                  <FieldLabel className="text-on-ink" htmlFor={estimateEmailId}>
+                  <FieldLabel htmlFor={estimateEmailId}>
                     Work email
                   </FieldLabel>
                   <Input
                     autoComplete="email"
-                    className="border-white/50 bg-background text-foreground"
                     id={estimateEmailId}
                     inputMode="email"
                     name="email"
@@ -452,19 +444,18 @@ export function WorkflowOpportunityCalculator({
               <Field className="mt-6" orientation="horizontal">
                 <Checkbox
                   checked={emailConsent}
-                  className="border-white/60 data-checked:border-on-ink data-checked:bg-on-ink data-checked:text-signal-strong"
                   id={estimateConsentId}
                   onCheckedChange={handleEmailConsentChange}
                 />
                 <FieldLabel
-                  className="max-w-[58ch] text-sm leading-6 text-on-ink"
+                  className="max-w-[58ch] text-sm leading-6"
                   htmlFor={estimateConsentId}
                 >
                   Email my estimate and occasional workflow insights. Unsubscribe anytime.
                 </FieldLabel>
               </Field>
 
-              <p className="mt-4 max-w-[58ch] text-xs leading-5 text-on-ink">
+              <p className="mt-4 max-w-[58ch] text-xs leading-5 text-muted-foreground">
                 We use these details to send the estimate and record your email
                 preference. See our {" "}
                 <a
@@ -478,7 +469,7 @@ export function WorkflowOpportunityCalculator({
 
               {emailStatus ? (
                 <p
-                  className="mt-5 text-sm leading-6 text-on-ink"
+                  className="mt-5 text-sm leading-6 text-muted-foreground"
                   role={emailSent ? "status" : "alert"}
                 >
                   {emailStatus}
@@ -490,7 +481,6 @@ export function WorkflowOpportunityCalculator({
                 disabled={!emailConsent || isEmailSending || emailSent}
                 size="cta"
                 type="submit"
-                variant="inverse"
               >
                 {isEmailSending ? (
                   <>
@@ -502,14 +492,13 @@ export function WorkflowOpportunityCalculator({
                 ) : (
                   <>
                     Email my estimate
-                    <IconArrowNarrowRight data-icon="inline-end" />
                   </>
                 )}
               </Button>
             </form>
           ) : (
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-[34ch] text-sm leading-6 text-on-ink">
+              <p className="max-w-[34ch] text-sm leading-6 text-muted-foreground">
                 Keep the inputs, result, and calculation method for your review.
               </p>
               <Button
@@ -518,10 +507,9 @@ export function WorkflowOpportunityCalculator({
                 onClick={handleEmailReveal}
                 size="cta"
                 type="button"
-                variant="inverse"
+                variant="outline"
               >
                 Email me these results
-                <IconArrowNarrowRight data-icon="inline-end" />
               </Button>
             </div>
           )}
