@@ -262,7 +262,7 @@ A text-led page on a 12-column grid. The homepage hero is the only place where t
 
 **Homepage order:** hero and outcomes, the problem, who we help, workflow examples, how we work, what you get, workflow pilot band, estimate, questions, get in touch.
 
-**Workflow-pilot page order:** paper hero, process before platform, build options band, before and after, good first workstreams, what we deliver, the four pilot steps, questions, discuss.
+**Workflow-pilot page order:** paper hero, process before platform, build options band, before and after, good first workflows, what we deliver, the four pilot steps, questions, discuss.
 
 Do not add a long measurement lesson, duplicate step lists, an exhaustive service inventory or detailed technical architecture to a marketing page.
 

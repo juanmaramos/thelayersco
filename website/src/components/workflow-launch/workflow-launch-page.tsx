@@ -74,19 +74,19 @@ const deliverables = [
   "A deployment, access, and security path agreed with your technical teams",
   "Error analysis and a recommendation on what to build",
   "Production scope, dependencies, exclusions, and price",
-  "A clear go or no-go decision",
+  "A go or no-go decision",
 ] as const
 
 const launchSteps = [
   {
     number: "01",
-    name: "Frame the outcome",
+    name: "Pick the workflow and the measure",
     description:
-      "Choose one workstream, name the business result, and record the current measure.",
+      "Choose one workflow, name the business result, and record the current measure.",
   },
   {
     number: "02",
-    name: "Discover the work",
+    name: "Follow real cases",
     description:
       "Map the decisions, exceptions, data, tools, risks, and judgment hidden inside real cases.",
   },
@@ -100,7 +100,7 @@ const launchSteps = [
     number: "04",
     name: "Decide",
     description:
-      "Measure the result against the baseline, agree what a production version needs, and make an explicit go or no-go decision.",
+      "Measure the result against the baseline, agree what a production version needs, and make the go or no-go decision.",
   },
 ] as const
 
@@ -108,7 +108,7 @@ const faqItems = [
   {
     question: "Do we need to replace our existing tools?",
     answer:
-      "No, not by default. The pilot tests a working version inside the tools your team has approved. We recommend a new application only when the existing environment cannot run the work reliably.",
+      "Usually not. The pilot tests a working version inside the tools your team has approved. We recommend a new application only when the existing environment cannot run the work reliably.",
   },
   {
     question: "How long does a pilot take?",
@@ -138,7 +138,7 @@ const faqItems = [
   {
     question: "How do you work with IT, security, and compliance?",
     answer:
-      "The business owner remains accountable for the workflow. With your technical teams, we agree on the data boundary, access, controls, and risk review before production. The scrutiny matches the risk.",
+      "The business owner remains accountable for the workflow. With your technical teams, we agree on the data boundary, access, controls, and risk review before production. Higher-risk workflows get more review.",
   },
 ] as const
 
@@ -274,8 +274,8 @@ export function WorkflowLaunchPage({
                 "border-t border-on-ink pt-5 text-on-ink md:col-span-5 md:col-start-8 md:self-end"
               )}
             >
-              Some workflows need a new application. Many do not. The pilot
-              recommends one from the work itself.
+              Some workflows need a new application. Many don&apos;t. The pilot
+              tells you which you need.
             </p>
           </div>
 
@@ -297,7 +297,7 @@ export function WorkflowLaunchPage({
           <div className="atlas-section">
             <SectionHead
               label="One workflow in familiar tools"
-              title="Production moves. Judgment stays with experts."
+              title="The system prepares the work. Experts make the decisions."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <dl className="grid gap-y-6 border-t border-ink py-7 md:col-span-9 md:col-start-4 md:grid-cols-9 md:gap-x-6">
@@ -322,12 +322,12 @@ export function WorkflowLaunchPage({
         </div>
       </section>
 
-      <section className="section-anchor bg-canvas" id="workstreams">
+      <section className="section-anchor bg-canvas" id="good-first-workflows">
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="Good first workstreams"
-              lead="A strong first workstream is frequent and painful, has a known output and clear owner, includes representative examples, and can receive a quick human review."
+              label="Good first workflows"
+              lead="A strong first workflow is frequent and painful, has a known output and clear owner, includes representative examples, and can receive a quick human review."
               title="Start where experts rebuild the same output every time."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
@@ -382,8 +382,8 @@ export function WorkflowLaunchPage({
           <div className="atlas-section">
             <SectionHead
               label="Workflow pilot"
-              lead="We limit a pilot to one named workstream, one process owner, and one measurable result, then test it on real cases before expanding."
-              title="From business result to a decision."
+              lead="We limit a pilot to one named workflow, one process owner, and one measurable result, then test it on real cases before expanding."
+              title="How a pilot runs."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ol className="md:col-span-9 md:col-start-4">
@@ -451,7 +451,7 @@ export function WorkflowLaunchPage({
                 software.
               </p>
               <p className="mt-10 border-t border-line pt-5 text-sm leading-[1.5] font-medium text-ink-soft">
-                Start with the work. Then decide what to build.
+                We look at the work first, then recommend what to build.
               </p>
             </div>
             <div className="border-t border-ink bg-surface-raised md:col-span-7">

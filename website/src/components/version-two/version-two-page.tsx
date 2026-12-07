@@ -22,17 +22,17 @@ const teamProofLine =
 
 const problemBlocks = [
   {
-    name: "From individual productivity to team capacity",
+    name: "The whole team's process",
     description:
       "One person working faster does not fix a slow handoff. The process has to change.",
   },
   {
-    name: "From prototypes to tested systems",
+    name: "Tested on real cases",
     description:
       "A demo that handles easy examples is not ready for real cases, exceptions, and review.",
   },
   {
-    name: "From experimentation to a measured result",
+    name: "Measured against a baseline",
     description: "Without a baseline, nobody can say what improved.",
   },
 ] as const
@@ -41,7 +41,7 @@ const practices = [
   {
     name: "People and Workforce operations",
     description:
-      "Reduce the preparation and coordination load on HR and workforce teams, with people staying in control of every material decision.",
+      "Cut the preparation and coordination work for HR and workforce teams. People still make every material decision.",
     examples:
       "Employee-service case preparation, workforce-data preparation, policy lookup with cited sources.",
     interest: "people-workforce",
@@ -50,7 +50,7 @@ const practices = [
   {
     name: "Professional-services delivery",
     description:
-      "Accelerate research, analysis, and client deliverables without taking expert judgment out of the loop.",
+      "Speed up research, analysis, and client deliverables. Experts still make the judgment calls.",
     examples:
       "Evidence and research assembly, methodology-to-deliverable production, recurring reporting and quality review.",
     interest: "professional-services",
@@ -260,7 +260,7 @@ export function VersionTwoPage({
               <span className="font-semibold text-on-ink">
                 AI on top of a messy process is still a messy process.
               </span>{" "}
-              We work alongside the people who run one People, Workforce, or client-delivery workflow. Together we redesign it, build the tested system that runs it in the AI tools your company already approves, and measure the result against today&apos;s baseline.
+              We take one HR, workforce, or client-delivery workflow and work with the people who run it. We redesign it, build and test the system that runs it in AI tools your company has already approved, and measure the result against today&apos;s baseline.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <TrackedAnchor
@@ -317,7 +317,7 @@ export function VersionTwoPage({
             <SectionHead
               label="The problem"
               lead="Many teams already have approved AI tools. Individual productivity helps, but it does not change how a whole process runs."
-              title="Your teams already have AI. Now make it operational."
+              title="Your teams already have AI. Now use it on a whole process."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 md:col-span-9 md:col-start-4 md:grid-cols-3">
@@ -340,8 +340,8 @@ export function VersionTwoPage({
           <div className="atlas-section">
             <SectionHead
               label="Who we help"
-              lead="Built for teams that depend on specialist knowledge, complex processes, and consistent delivery."
-              title="For teams where expertise matters."
+              lead="We work with teams whose output depends on expert judgment."
+              title="For HR, workforce, and client-delivery teams."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ul className="md:col-span-9 md:col-start-4">
@@ -526,8 +526,8 @@ export function VersionTwoPage({
           <div className="atlas-section">
             <SectionHead
               label="Workflow opportunity estimate"
-              lead="Three inputs show how much team capacity a well-suited workflow could return each year."
-              title="Put a number on the opportunity."
+              lead="Enter three figures for how the work runs today. You get a rough yearly figure."
+              title="Estimate what one workflow could free up."
             />
             <div className="grid md:grid-cols-12 md:gap-6">
               <p className="mt-4 operational-label text-muted-foreground md:col-span-9 md:col-start-4">
@@ -569,7 +569,7 @@ export function VersionTwoPage({
             <div className="md:col-span-5 md:pr-8">
               <p className="side-label">Get in touch</p>
               <h2 className="mt-5 max-w-[14ch] type-chapter">
-                Where is manual work limiting your team&apos;s capacity?
+                Which manual workflow is slowing your team down?
               </h2>
               <p className="mt-6 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
                 Tell us how it runs today, who owns it, and what a better result looks like. A few real examples are enough to see where AI or software can help.
@@ -578,7 +578,7 @@ export function VersionTwoPage({
                 We&apos;ll reply by email, and if it looks like a fit, the next step is a short conversation with nothing to prepare.
               </p>
               <p className="mt-10 border-t border-line pt-5 text-sm leading-[1.5] font-medium text-ink-soft">
-                One workflow. One baseline. One measurable result.
+                We start with one workflow and measure it against today&apos;s baseline.
               </p>
             </div>
             <div className="border-t border-ink bg-surface-raised md:col-span-7">
