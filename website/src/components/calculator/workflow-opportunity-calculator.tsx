@@ -401,9 +401,6 @@ export function WorkflowOpportunityCalculator({
                     We&apos;ll include your inputs, result, and calculation method.
                   </p>
                 </div>
-                <span className="text-xs text-muted-foreground">
-                  Free
-                </span>
               </div>
 
               <FieldGroup className="mt-7 grid gap-5 sm:grid-cols-2">

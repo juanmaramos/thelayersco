@@ -275,7 +275,7 @@ export function WorkflowLaunchPage({
               )}
             >
               Some workflows need a new application. Many don&apos;t. The pilot
-              tells you which yours is.
+              tells you which you need.
             </p>
           </div>
 
@@ -322,7 +322,7 @@ export function WorkflowLaunchPage({
         </div>
       </section>
 
-      <section className="section-anchor bg-canvas" id="workflows">
+      <section className="section-anchor bg-canvas" id="good-first-workflows">
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead

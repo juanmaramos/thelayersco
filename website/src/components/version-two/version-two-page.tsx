@@ -341,7 +341,7 @@ export function VersionTwoPage({
             <SectionHead
               label="Who we help"
               lead="We work with teams whose output depends on expert judgment."
-              title="For People, Workforce, and client-delivery teams."
+              title="For HR, workforce, and client-delivery teams."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ul className="md:col-span-9 md:col-start-4">
@@ -527,7 +527,7 @@ export function VersionTwoPage({
             <SectionHead
               label="Workflow opportunity estimate"
               lead="Enter three figures for how the work runs today. You get a rough yearly figure."
-              title="Estimate the hours one workflow could free up."
+              title="Estimate what one workflow could free up."
             />
             <div className="grid md:grid-cols-12 md:gap-6">
               <p className="mt-4 operational-label text-muted-foreground md:col-span-9 md:col-start-4">
