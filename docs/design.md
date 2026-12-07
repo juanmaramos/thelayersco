@@ -287,7 +287,7 @@ Do not add a long measurement lesson, duplicate step lists, an exhaustive servic
 ## Code
 
 - Framework-standard folders under `website/src/`: `app/` routes and global styles; `components/ui/` shadcn primitives only; `components/site/` header, footer and shared rows; `components/version-two/` the homepage; `components/workflow-launch/` the workflow-pilot page; `components/illustrations/prints/` the print component; `components/forms/` and `components/calculator/`; `lib/` configuration, analytics, validation.
-- `components/sections/`, `components/illustrations/casefile-illustrations.tsx`, `editorial-system-objects.tsx` and `operational-figures.tsx` belong to the retired direction and are not routed. Do not build on them.
+- The retired `components/sections/` and earlier illustration files have been deleted. `/v2`, `/v2/colorflow` and `/v2/still-life` redirect to `/`.
 - Server Components by default; client components only for interaction.
 - Do not make a generic `Card`. Extract a component only when meaning, behaviour and visual contract repeat.
 - When a token changes, change `design-system/handover/tokens.css` and this file together.
@@ -391,5 +391,5 @@ This block is a reading aid. The values that ship are in `design-system/handover
 
 ## Direction changes
 
-- **4 December 2026 — One Ink becomes canonical.** Approved by deployment. Cobalt on mist paper, one family, square and flat, dithered prints, no mock-ups. Decision table and Statement replace the last interface mock-ups. The workflow-pilot page follows the same system. Platform row carries one-colour vendor marks at the owner's request.
-- **Retired:** Operational Casefile (inline SVG casefiles, serif display, mono operational labels, ochre and green states) and, before it, Operational Blueprint. Their components remain in the repository unrouted; their rules no longer apply.
+- **4 December 2026 — One Ink becomes canonical.** Approved by deployment. Cobalt on mist paper, one family, square and flat, dithered prints, no mock-ups. Decision table and Statement replace the last interface mock-ups. The workflow-pilot page follows the same system. Platform row carried one-colour vendor marks at the owner's request; as of 7 December 2026 it shows product names only until brand permissions are obtained.
+- **Retired:** Operational Casefile (inline SVG casefiles, serif display, mono operational labels, ochre and green states) and, before it, Operational Blueprint. Their components were deleted on 7 December 2026; their rules no longer apply.

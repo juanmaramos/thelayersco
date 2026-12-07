@@ -34,6 +34,16 @@ const buildOptions = [
 
 const workflowExamples = [
   {
+    name: "Employee-service case preparation",
+    description:
+      "Assemble the case file, cite the relevant policy, and draft the response for an adviser to review and send.",
+  },
+  {
+    name: "Workforce-data preparation",
+    description:
+      "Reconcile spreadsheet and system data, apply the agreed rules, and send gaps back to the data owner.",
+  },
+  {
     name: "Analysis to client deliverable",
     description:
       "Verify calculations, draft the report, build the presentation, and prepare the review notes.",
@@ -57,14 +67,14 @@ const workflowExamples = [
 
 const deliverables = [
   "The workflow, owner, and success measure documented",
-  "A tested, client-owned skill, plugin, or application package",
-  "Source code for calculations, validation, and integrations",
-  "Only the system connections the workflow needs",
-  "Representative test cases and acceptance criteria",
+  "A baseline of how the workflow performs today",
+  "A redesigned workflow and a working version tested on representative cases",
+  "Test cases and acceptance criteria for the production phase",
   "Human review and escalation rules",
-  "Decision log, source ownership, and freshness expectations",
-  "Release history and a named internal maintainer",
-  "Versioned documentation and operating instructions",
+  "A deployment, access, and security path agreed with your technical teams",
+  "Error analysis and a recommendation on what to build",
+  "Production scope, dependencies, exclusions, and price",
+  "A clear go or no-go decision",
 ] as const
 
 const launchSteps = [
@@ -82,15 +92,15 @@ const launchSteps = [
   },
   {
     number: "03",
-    name: "Redesign and build",
+    name: "Redesign and test",
     description:
-      "Redesign the sequence, then build the chosen skill, plugin, or application with its checks, permissions, and review points.",
+      "Redesign the sequence, then test a working version on representative cases, with its checks, permissions, and review points.",
   },
   {
     number: "04",
-    name: "Prove and transfer",
+    name: "Decide",
     description:
-      "Test representative and edge cases, measure the result, train the owner, and transfer the complete package.",
+      "Measure the result against the baseline, agree what a production version needs, and make an explicit go or no-go decision.",
   },
 ] as const
 
@@ -98,22 +108,22 @@ const faqItems = [
   {
     question: "Do we need to replace our existing tools?",
     answer:
-      "No, not by default. We build inside the tools your team has approved and connect only the files, systems, and actions the workflow needs. We recommend a new application only when the existing environment cannot run the work reliably.",
+      "No, not by default. The pilot tests a working version inside the tools your team has approved. We recommend a new application only when the existing environment cannot run the work reliably.",
   },
   {
     question: "How long does a pilot take?",
     answer:
-      "4–6 weeks on your real cases. It ends with a clear go or no-go for production. Where it lands in that range depends on the workflow, data, integrations, and approvals.",
+      "Typically 4–6 weeks on your real cases, depending on the workflow, data, integrations, and approvals. It ends with a go or no-go and a scoped plan for production.",
   },
   {
     question: "Is a skill reliable enough for real work?",
     answer:
-      "Yes, when its role is clearly bounded and tested. The skill carries the methodology, examples, templates, and review instructions. Deterministic software handles calculations, validation, permissions, and other hard rules. We test both against representative cases before handover.",
+      "It can be, when its role is clearly bounded and tested. The skill carries the methodology, examples, templates, and review instructions. Deterministic software handles calculations, validation, permissions, and other hard rules. The pilot tests both against representative cases, and that is how we find out whether it is ready for production.",
   },
   {
     question: "When does this need a full application?",
     answer:
-      "We recommend a dedicated application when several teams share a queue, the workflow must preserve state between runs, permissions are complex, or external users need access. Otherwise, a skill or plugin is the faster first build.",
+      "We recommend a dedicated application when several teams share a queue, the workflow must preserve state between runs, permissions are complex, or external users need access. Otherwise, a skill or plugin is usually the simpler first option.",
   },
   {
     question: "Are we tied to one model?",
@@ -121,9 +131,9 @@ const faqItems = [
       "No. Run it in your approved AI environment. Important instructions, tests, decision rules, and data boundaries stay documented so they can move where the target environment supports them.",
   },
   {
-    question: "Who owns the skills, plugins, and code?",
+    question: "Who owns the work we produce?",
     answer:
-      "You own the client-specific package: skills, plugins, configurations, source code, tests, decision log, release history, and documentation. A named internal maintainer owns the operating handover. Third-party platforms and open-source components remain governed by their existing terms and licenses.",
+      "Ownership of client-specific work is set out in the agreement before we start. Third-party platforms and open-source components remain governed by their existing terms and licenses.",
   },
   {
     question: "How do you work with IT, security, and compliance?",
@@ -177,26 +187,27 @@ export function WorkflowLaunchPage({
           <p className="side-label">Workflow pilot by Layers</p>
           <div className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-12">
             <h1 className="max-w-[14ch] type-display md:col-span-8">
-              Turn one repeatable workstream into a working AI skill or plugin.
+              Start with one workflow.
             </h1>
             <div className="md:col-span-4 md:self-end">
               <p className="max-w-[40ch] text-lg leading-[1.6] text-ink-soft">
-                We map how the work runs today, remove unnecessary steps, and
-                define what AI prepares, what software checks, and what stays
-                with your experts.
+                We measure how one high-cost workflow runs today, remove
+                unnecessary steps, and define what AI prepares, what software
+                checks, and what stays with your experts.
               </p>
               <p className="mt-5 max-w-[40ch] text-base leading-[1.6] text-muted-foreground">
-                Then we build the smallest reliable solution in the AI
-                environment your team already uses. A dedicated application is
-                the next step only when the work requires one.
+                Then we test a working version on your representative cases,
+                in the AI environment your team already uses. Production is a
+                separate decision, made with the evidence in hand.
               </p>
             </div>
           </div>
 
           <div className="mt-12 grid gap-x-6 gap-y-8 border-t border-ink pt-6 md:grid-cols-12 lg:mt-16">
             <p className={cn(statementClass, "max-w-[34ch] text-ink md:col-span-8")}>
-              A pilot takes 4–6 weeks on your real cases and ends with a clear
-              go or <span className="whitespace-nowrap">no-go</span> for production.
+              Typically 4–6 weeks, depending on scope, data, and approvals. A
+              pilot ends with a go or <span className="whitespace-nowrap">no-go</span>{" "}
+              and a scoped plan for production.
             </p>
             <div className="md:col-span-4">
               <TrackedAnchor
@@ -215,7 +226,7 @@ export function WorkflowLaunchPage({
               Run it in your approved AI environment. Examples include Claude,
               ChatGPT, Codex, Gemini, Microsoft Copilot, and internal assistants.
             </p>
-            <PlatformLogoStrip />
+            <PlatformLogoStrip marks={false} />
           </div>
         </div>
       </section>
@@ -237,8 +248,8 @@ export function WorkflowLaunchPage({
                 </p>
                 <p className="text-lg leading-[1.45] font-medium tracking-[-0.01em] text-ink md:col-span-4 md:border-l md:border-line md:pl-6">
                   The mapping is brief and practical. It shows what should change,
-                  what must stay under human control, and the fastest reliable way
-                  to put the new flow into use.
+                  what must stay under human control, and what a production
+                  version would need.
                 </p>
               </div>
             </div>
@@ -251,10 +262,10 @@ export function WorkflowLaunchPage({
           <div className="grid gap-x-6 gap-y-8 md:grid-cols-12">
             <div className="md:col-span-7 md:pr-8">
               <p className="side-label text-on-ink-muted">
-                Use what you already have
+                How we choose what to build
               </p>
               <h2 className="mt-5 max-w-[16ch] type-chapter">
-                Start with the simplest system that can run the work.
+                The simplest system that can run the work.
               </h2>
             </div>
             <p
@@ -263,8 +274,8 @@ export function WorkflowLaunchPage({
                 "border-t border-on-ink pt-5 text-on-ink md:col-span-5 md:col-start-8 md:self-end"
               )}
             >
-              Some workflows need a new application. Many do not. We make that
-              decision from the work itself.
+              Some workflows need a new application. Many do not. The pilot
+              recommends one from the work itself.
             </p>
           </div>
 
@@ -298,10 +309,11 @@ export function WorkflowLaunchPage({
                   </dd>
                 </div>
                 <div className="border-t border-line pt-6 md:col-span-5 md:border-t-0 md:border-l md:pt-0 md:pl-6">
-                  <dt className="operational-label text-ink">After the pilot</dt>
+                  <dt className="operational-label text-ink">The redesigned workflow</dt>
                   <dd className="mt-3 text-lg leading-[1.3] font-medium tracking-[-0.015em] text-ink md:text-[1.375rem] md:leading-[1.25] md:tracking-[-0.02em]">
-                    The workflow prepares the package, records each check, and
-                    brings experts only the exceptions and final decisions.
+                    The target: the workflow prepares the package, records each
+                    check, and brings experts only the exceptions and final
+                    decisions.
                   </dd>
                 </div>
               </dl>
@@ -341,8 +353,8 @@ export function WorkflowLaunchPage({
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="What we deliver"
-              title="A workflow your team can inspect, run, and improve."
+              label="What the pilot delivers"
+              title="Evidence to decide whether to put this into production."
             />
             <div className="mt-12 grid gap-12 md:grid-cols-12 md:gap-6 lg:mt-16">
               <div className="min-w-0 md:col-span-5 md:self-start">
@@ -371,7 +383,7 @@ export function WorkflowLaunchPage({
             <SectionHead
               label="Workflow pilot"
               lead="We limit a pilot to one named workstream, one process owner, and one measurable result, then test it on real cases before expanding."
-              title="From business result to working system."
+              title="From business result to a decision."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ol className="md:col-span-9 md:col-start-4">
@@ -435,7 +447,7 @@ export function WorkflowLaunchPage({
               </h2>
               <p className="mt-6 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
                 A few representative inputs and outputs are enough to see
-                whether the right first build is a skill, a plugin, or dedicated
+                whether the right first option is a skill, a plugin, or dedicated
                 software.
               </p>
               <p className="mt-10 border-t border-line pt-5 text-sm leading-[1.5] font-medium text-ink-soft">
@@ -446,7 +458,7 @@ export function WorkflowLaunchPage({
               <WorkflowForm
                 contactEmail={contactEmail}
                 formEndpoint={formEndpoint}
-                initialPracticeInterest="professional-services"
+                initialPracticeInterest="general"
                 schedulingUrl={schedulingUrl}
               />
             </div>

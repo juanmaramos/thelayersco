@@ -58,6 +58,7 @@ export async function POST(request: Request) {
   const annualEmploymentCost = readNumber(body.annualEmploymentCost)
   const capacityReturnPercent = readNumber(body.capacityReturnPercent)
   const consent = body.consent === true
+  const marketing = body.marketing === true
 
   if (
     !emailPattern.test(email) ||
@@ -132,6 +133,7 @@ export async function POST(request: Request) {
     hoursPerPersonPerWeek,
     hoursReturned: numberFormatter.format(result.returnedHours),
     legalName: legalEntity.legalName,
+    marketing,
     people,
     privacyUrl,
     rerunUrl,
@@ -147,7 +149,7 @@ export async function POST(request: Request) {
     "",
     `Name: ${name || "Not provided"}`,
     `Email: ${email}`,
-    `Marketing preference accepted: yes`,
+    `Marketing preference accepted: ${marketing ? "yes" : "no"}`,
     `Recorded at: ${consentTimestamp}`,
     "",
     resultText,
@@ -156,7 +158,7 @@ export async function POST(request: Request) {
     <h1>Workflow estimate email requested</h1>
     <p><strong>Name:</strong> ${escapeHtml(name || "Not provided")}</p>
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-    <p><strong>Marketing preference accepted:</strong> yes</p>
+    <p><strong>Marketing preference accepted:</strong> ${marketing ? "yes" : "no"}</p>
     <p><strong>Recorded at:</strong> ${escapeHtml(consentTimestamp)}</p>
     <hr />
     <p><strong>Estimated annual capacity value:</strong> ${escapeHtml(currencyFormatter.format(result.returnedCapacityValue))}</p>

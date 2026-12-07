@@ -101,13 +101,13 @@ type PlatformLogoStripProps = {
 
 export function PlatformLogoStrip({
   className,
-  marks = true,
+  marks = false,
   tone = "default",
 }: PlatformLogoStripProps) {
   return (
     <div className={cn("mt-4", className)}>
       <ul
-        aria-label="Supported AI environments"
+        aria-label="Example AI environments"
         className={cn(
           "grid grid-cols-2 gap-x-6 gap-y-3.5 text-[0.8125rem] leading-none font-medium tracking-[-0.01em] sm:flex sm:flex-wrap sm:gap-x-7",
           tone === "inverse" ? "text-on-ink" : "text-ink"

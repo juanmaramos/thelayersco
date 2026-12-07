@@ -10,6 +10,7 @@ type EstimateEmailInput = {
   hoursPerPersonPerWeek: number
   hoursReturned: string
   legalName: string
+  marketing: boolean
   people: number
   privacyUrl: string | null
   rerunUrl: string | null
@@ -28,6 +29,7 @@ export function buildEstimateEmail({
   hoursPerPersonPerWeek,
   hoursReturned,
   legalName,
+  marketing,
   people,
   privacyUrl,
   rerunUrl,
@@ -58,7 +60,9 @@ export function buildEstimateEmail({
     `Layers is operated by ${legalName}.`,
     address,
     ...(privacyUrl ? [`Privacy: ${privacyUrl}`] : []),
-    "To stop occasional workflow insights, reply with unsubscribe.",
+    ...(marketing
+      ? ["To stop occasional workflow insights, reply with unsubscribe."]
+      : []),
   ].join("\n")
 
   const resultHtml = `<!doctype html>
@@ -127,7 +131,7 @@ export function buildEstimateEmail({
               <td style="padding:24px 32px;background-color:#11161c;color:#aeb8c3;font-size:11px;line-height:18px;">
                 <p style="margin:0 0 12px;">This is a capacity estimate, not guaranteed cash or headcount savings. It excludes implementation and model costs.</p>
                 <p style="margin:0;">Layers is operated by ${escapeHtml(legalName)}. ${escapeHtml(address)}${privacyUrl ? ` · <a href="${escapeHtml(privacyUrl)}" style="color:#f4f7fa;text-decoration:underline;">Privacy</a>` : ""}</p>
-                <p style="margin:12px 0 0;">To stop occasional workflow insights, reply with “unsubscribe.”</p>
+                ${marketing ? `<p style="margin:12px 0 0;">To stop occasional workflow insights, reply with “unsubscribe.”</p>` : ""}
               </td>
             </tr>
           </table>
