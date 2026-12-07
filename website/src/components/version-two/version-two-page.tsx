@@ -162,7 +162,7 @@ const engagementSteps = [
     number: "03",
     title: "See how it holds up",
     description:
-      "Once it is running, we watch the agreed measure and fix what breaks. Your team then takes over.",
+      "Once it is running, we watch the agreed measure and flag what needs attention. Your team then takes over.",
     decision: "Is it worth expanding?",
   },
 ] as const
@@ -201,7 +201,7 @@ const faqItems = [
   {
     question: "How do you work with IT, security, and compliance?",
     answer:
-      "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, controls, and risk review before production. We agree access, permissions, and logging with your IT team before anything connects.",
+      "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, permissions, logging, controls, and risk review before anything connects or goes to production.",
   },
 ] as const
 
@@ -422,7 +422,7 @@ export function VersionTwoPage({
           <div className="atlas-section">
             <SectionHead
               label="What you get"
-              lead="Everything your team needs to run the new workflow without us."
+              lead="After a pilot, the production phase delivers what your team needs to run the new workflow without us."
               title="Working systems your team can take over."
             />
             <div className="mt-12 grid gap-12 md:grid-cols-12 md:gap-6 lg:mt-16">

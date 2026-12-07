@@ -133,6 +133,7 @@ export async function POST(request: Request) {
     hoursPerPersonPerWeek,
     hoursReturned: numberFormatter.format(result.returnedHours),
     legalName: legalEntity.legalName,
+    marketing,
     people,
     privacyUrl,
     rerunUrl,

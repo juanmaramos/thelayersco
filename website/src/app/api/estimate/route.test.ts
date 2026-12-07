@@ -99,9 +99,12 @@ describe("POST /api/estimate", () => {
     expect(response.status).toBe(200)
     const internalBody = JSON.parse(String(fetchMock.mock.calls[1][1].body))
     expect(internalBody.text).toContain("Marketing preference accepted: no")
+    const recipientBody = JSON.parse(String(fetchMock.mock.calls[0][1].body))
+    expect(recipientBody.text).not.toContain("occasional workflow insights")
+    expect(recipientBody.html).not.toContain("occasional workflow insights")
   })
 
-  it("does not send when the required preference is unchecked", async () => {
+  it("does not send without a request for the estimate", async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal("fetch", fetchMock)
 

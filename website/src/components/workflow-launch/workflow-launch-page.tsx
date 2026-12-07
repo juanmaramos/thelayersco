@@ -108,7 +108,7 @@ const faqItems = [
   {
     question: "Do we need to replace our existing tools?",
     answer:
-      "No, not by default. We build inside the tools your team has approved and connect only the files, systems, and actions the workflow needs. We recommend a new application only when the existing environment cannot run the work reliably.",
+      "No, not by default. The pilot tests a working version inside the tools your team has approved. We recommend a new application only when the existing environment cannot run the work reliably.",
   },
   {
     question: "How long does a pilot take?",
@@ -123,7 +123,7 @@ const faqItems = [
   {
     question: "When does this need a full application?",
     answer:
-      "We recommend a dedicated application when several teams share a queue, the workflow must preserve state between runs, permissions are complex, or external users need access. Otherwise, a skill or plugin is the faster first build.",
+      "We recommend a dedicated application when several teams share a queue, the workflow must preserve state between runs, permissions are complex, or external users need access. Otherwise, a skill or plugin is usually the simpler first option.",
   },
   {
     question: "Are we tied to one model?",
@@ -133,7 +133,7 @@ const faqItems = [
   {
     question: "Who owns the work we produce?",
     answer:
-      "Ownership of client-specific work is set out in the agreement before we start, and our default is that you own it. Third-party platforms and open-source components remain governed by their existing terms and licenses.",
+      "Ownership of client-specific work is set out in the agreement before we start. Third-party platforms and open-source components remain governed by their existing terms and licenses.",
   },
   {
     question: "How do you work with IT, security, and compliance?",
@@ -248,8 +248,8 @@ export function WorkflowLaunchPage({
                 </p>
                 <p className="text-lg leading-[1.45] font-medium tracking-[-0.01em] text-ink md:col-span-4 md:border-l md:border-line md:pl-6">
                   The mapping is brief and practical. It shows what should change,
-                  what must stay under human control, and the fastest reliable way
-                  to put the new flow into use.
+                  what must stay under human control, and what a production
+                  version would need.
                 </p>
               </div>
             </div>
@@ -447,7 +447,7 @@ export function WorkflowLaunchPage({
               </h2>
               <p className="mt-6 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
                 A few representative inputs and outputs are enough to see
-                whether the right first build is a skill, a plugin, or dedicated
+                whether the right first option is a skill, a plugin, or dedicated
                 software.
               </p>
               <p className="mt-10 border-t border-line pt-5 text-sm leading-[1.5] font-medium text-ink-soft">
@@ -458,7 +458,7 @@ export function WorkflowLaunchPage({
               <WorkflowForm
                 contactEmail={contactEmail}
                 formEndpoint={formEndpoint}
-                initialPracticeInterest="people-workforce"
+                initialPracticeInterest="general"
                 schedulingUrl={schedulingUrl}
               />
             </div>
