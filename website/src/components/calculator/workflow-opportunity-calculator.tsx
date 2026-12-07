@@ -232,7 +232,7 @@ export function WorkflowOpportunityCalculator({
         <div>
           <p className="operational-label text-muted-foreground">Current workflow</p>
           <h3 className="mt-4 max-w-[18ch] font-editorial text-[1.75rem] leading-[1.15] font-normal tracking-[-0.01em]">
-            Starts with example figures. Replace them with yours.
+            These are example figures. Change them to match your team.
           </h3>
         </div>
 
@@ -328,8 +328,8 @@ export function WorkflowOpportunityCalculator({
               ))}
             </ToggleGroup>
             <FieldDescription>
-              Pick a scenario to explore. These are illustrations, not
-              benchmarks or forecasts.
+              Pick a scenario. These are examples, not benchmarks or
+              forecasts.
             </FieldDescription>
           </FieldSet>
         </FieldGroup>
@@ -345,7 +345,7 @@ export function WorkflowOpportunityCalculator({
             {currencyFormatter.format(result.returnedCapacityValue)}
           </output>
           <p className="mt-7 max-w-[38ch] text-lg leading-8 text-muted-foreground">
-            {wholeNumberFormatter.format(result.returnedHours)} hours could move from repeat handling to higher-value work each year.
+            {wholeNumberFormatter.format(result.returnedHours)} hours a year of repeat work could be freed up.
           </p>
 
           <dl className="mt-10 grid gap-x-6 tabular-nums sm:grid-cols-3">
@@ -356,13 +356,13 @@ export function WorkflowOpportunityCalculator({
               </dd>
             </div>
             <div className="border-t border-line-strong py-4">
-              <dt className="text-xs leading-5 text-muted-foreground">Hours returned</dt>
+              <dt className="text-xs leading-5 text-muted-foreground">Hours freed up</dt>
               <dd className="mt-2 text-xl font-medium text-foreground">
                 {wholeNumberFormatter.format(result.returnedHours)}
               </dd>
             </div>
             <div className="border-t border-line-strong py-4">
-              <dt className="text-xs leading-5 text-muted-foreground">Working weeks returned</dt>
+              <dt className="text-xs leading-5 text-muted-foreground">Working weeks freed up</dt>
               <dd className="mt-2 text-xl font-medium text-foreground">
                 {wholeNumberFormatter.format(result.returnedHours / HOURS_PER_WORKWEEK)}
               </dd>
@@ -402,7 +402,7 @@ export function WorkflowOpportunityCalculator({
                   </p>
                 </div>
                 <span className="text-xs text-muted-foreground">
-                  No paywall
+                  Free
                 </span>
               </div>
 
@@ -490,7 +490,7 @@ export function WorkflowOpportunityCalculator({
           ) : (
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-[34ch] text-sm leading-6 text-muted-foreground">
-                Keep the inputs, result, and calculation method for your review.
+                Get the inputs, result, and calculation method by email.
               </p>
               <Button
                 aria-controls={emailPanelId}

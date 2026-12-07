@@ -162,8 +162,8 @@ export async function POST(request: Request) {
     <p><strong>Recorded at:</strong> ${escapeHtml(consentTimestamp)}</p>
     <hr />
     <p><strong>Estimated annual capacity value:</strong> ${escapeHtml(currencyFormatter.format(result.returnedCapacityValue))}</p>
-    <p><strong>Hours returned:</strong> ${escapeHtml(numberFormatter.format(result.returnedHours))}</p>
-    <p><strong>Working weeks returned:</strong> ${escapeHtml(numberFormatter.format(result.returnedHours / HOURS_PER_WORKWEEK))}</p>
+    <p><strong>Hours freed up:</strong> ${escapeHtml(numberFormatter.format(result.returnedHours))}</p>
+    <p><strong>Working weeks freed up:</strong> ${escapeHtml(numberFormatter.format(result.returnedHours / HOURS_PER_WORKWEEK))}</p>
     <p><strong>Current workflow value:</strong> ${escapeHtml(currencyFormatter.format(result.currentAnnualEffortValue))}</p>
   `
 
