@@ -138,7 +138,7 @@ const faqItems = [
   {
     question: "How do you work with IT, security, and compliance?",
     answer:
-      "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, controls, and risk review before production. The scrutiny matches the risk.",
+      "The business owner remains accountable for the workflow. With your technical teams, we agree on the data boundary, access, controls, and risk review before production. The scrutiny matches the risk.",
   },
 ] as const
 
@@ -226,7 +226,7 @@ export function WorkflowLaunchPage({
               Run it in your approved AI environment. Examples include Claude,
               ChatGPT, Codex, Gemini, Microsoft Copilot, and internal assistants.
             </p>
-            <PlatformLogoStrip marks={false} />
+            <PlatformLogoStrip />
           </div>
         </div>
       </section>

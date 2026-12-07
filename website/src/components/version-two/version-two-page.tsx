@@ -24,17 +24,16 @@ const problemBlocks = [
   {
     name: "From individual productivity to team capacity",
     description:
-      "Move beyond isolated AI use and change how a whole process runs.",
+      "One person working faster does not fix a slow handoff. The process has to change.",
   },
   {
     name: "From prototypes to tested systems",
     description:
-      "Evaluate against your real cases, with integration and human review designed in.",
+      "A demo that handles easy examples is not ready for real cases, exceptions, and review.",
   },
   {
     name: "From experimentation to a measured result",
-    description:
-      "Agree a baseline first, then measure what actually improves.",
+    description: "Without a baseline, nobody can say what improved.",
   },
 ] as const
 
@@ -99,14 +98,9 @@ const deliverables = [
       "AI handles language and context. Software handles calculations and hard rules.",
   },
   {
-    name: "A clear before-and-after",
-    description:
-      "Pick two measures before we start, usually cycle time and error rate. We report the same ones after launch.",
-  },
-  {
     name: "Your team, ready to run it",
     description:
-      "We agree who will own it before we start, and hand over the tests and documentation they need to run it.",
+      "We agree on who will own it before we start, and hand over the tests and documentation they need.",
   },
 ] as const
 
@@ -114,55 +108,50 @@ const workflowPatterns = [
   {
     name: "Intake and case handling",
     description:
-      "Requests arrive through email, forms, and documents. We turn them into complete cases and send each one to the right owner. Everyone can see what is still open.",
-    layout: "md:col-span-7",
+      "Requests from email, forms, and documents become complete cases, sent to the right owner, with open items visible.",
   },
   {
     name: "Data preparation and reconciliation",
     description:
-      "We bring spreadsheet and system data into one place. Then we apply the business rules and send gaps back to the owner before anyone relies on the data.",
-    layout: "md:col-span-5",
+      "Spreadsheet and system data in one place, checked against your business rules. Gaps go back to the owner before anyone relies on the data.",
   },
   {
     name: "Document and evidence analysis",
     description:
       "We pull the relevant evidence from source material and send uncertain cases to the expert responsible.",
-    layout: "md:col-span-4",
   },
   {
     name: "Deliverable production and approval",
     description:
-      "We turn a repeatable method into a production flow for reports, assessments, proposals, or other client deliverables. An expert still reviews before anything goes out.",
-    layout: "md:col-span-4",
+      "A repeatable method becomes a production flow for reports, assessments, and proposals. An expert reviews before anything goes out.",
   },
   {
     name: "Reporting and monitoring",
     description:
-      "We collect updates and calculate the measures people use. When a change needs a decision, we flag it before the next review.",
-    layout: "md:col-span-4",
+      "Updates collected, measures calculated, and changes that need a decision flagged before the next review.",
   },
 ] as const
 
 const engagementSteps = [
   {
     number: "01",
-    title: "Measure and test",
+    title: "Measure and test on real cases",
     description:
-      "We record what happens today, then run the new flow on real examples.",
+      "We follow cases from request to decision and note every handoff, wait, and unwritten rule. Then we run the new flow on the same cases, exceptions included.",
     decision: "Did it improve the result without lowering quality?",
   },
   {
     number: "02",
     title: "Make it ready for production",
     description:
-      "We connect the systems and handle exceptions. Human review stays where the work needs it.",
+      "We connect the systems and policies you already have. Human review stays where the work needs it.",
     decision: "Can your team use it safely in the real environment?",
   },
   {
     number: "03",
     title: "See how it holds up",
     description:
-      "Once it is running, we watch the agreed measure and flag what needs attention. Your team then takes over.",
+      "The team that learned the workflow also builds it and sees it into use. We watch the agreed measures and flag what needs attention. Then your team takes over.",
     decision: "Is it worth expanding?",
   },
 ] as const
@@ -176,7 +165,7 @@ const faqItems = [
   {
     question: "What is a good first workflow?",
     answer:
-      "Look for work that is frequent and painful, has a known output and clear owner, includes representative examples, and can receive a quick human review.",
+      "Look for work that is frequent and painful, has a known output and clear owner, includes real cases to test on, and can receive a quick human review.",
   },
   {
     question: "Do we need to replace our existing platforms?",
@@ -191,17 +180,17 @@ const faqItems = [
   {
     question: "How do you prove the result?",
     answer:
-      "Before we build, we agree today's baseline and two or three measures that matter to you, such as cycle time, error rate, or expert hours. We use the same scorecard before and after launch.",
+      "Before we build, we agree on today's baseline and two or three measures that matter to you, such as cycle time, error rate, or expert hours. We use the same scorecard before and after launch.",
   },
   {
     question: "What happens before production?",
     answer:
-      "We measure the current process and test the new one on real examples. Production starts only when the result, quality bar, deployment path, and owner are clear.",
+      "We measure the current process and test the new one on real cases. Production starts only when the result, quality bar, deployment path, and owner are clear.",
   },
   {
     question: "How do you work with IT, security, and compliance?",
     answer:
-      "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, permissions, logging, controls, and risk review before anything connects or goes to production.",
+      "The business owner remains accountable for the workflow. With your technical teams, we agree on the data boundary, access, permissions, logging, controls, and risk review before anything connects or goes to production.",
   },
 ] as const
 
@@ -271,7 +260,7 @@ export function VersionTwoPage({
               <span className="font-semibold text-on-ink">
                 AI on top of a messy process is still a messy process.
               </span>{" "}
-              We work alongside the people who run one People, Workforce or client-delivery workflow. Together we redesign it, build the tested system that runs it in the AI tools your company already approves, and measure the result against today&apos;s baseline.
+              We work alongside the people who run one People, Workforce, or client-delivery workflow. Together we redesign it, build the tested system that runs it in the AI tools your company already approves, and measure the result against today&apos;s baseline.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <TrackedAnchor
@@ -327,7 +316,7 @@ export function VersionTwoPage({
           <div className="atlas-section">
             <SectionHead
               label="The problem"
-              lead="Many teams already have approved AI tools. Individual productivity helps, but changing a workflow takes a redesigned process, tested outputs, a clear owner, and a measured baseline."
+              lead="Many teams already have approved AI tools. Individual productivity helps, but it does not change how a whole process runs."
               title="Your teams already have AI. Now make it operational."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
@@ -351,7 +340,7 @@ export function VersionTwoPage({
           <div className="atlas-section">
             <SectionHead
               label="Who we help"
-              lead="We work with teams that depend on specialist knowledge, complex processes, and consistent delivery."
+              lead="Built for teams that depend on specialist knowledge, complex processes, and consistent delivery."
               title="For teams where expertise matters."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
@@ -383,35 +372,67 @@ export function VersionTwoPage({
         </div>
       </section>
 
-      <section className="section-anchor bg-canvas" id="problem">
+      <section className="section-anchor" id="patterns">
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="Built from real cases"
-              lead="We work directly with the people who run the process. Their cases show us where it breaks and what the new system has to handle."
-              title="We start with your hardest real cases."
+              label="Workflow examples"
+              lead="An intake queue and a monthly report look unrelated. Both break when information is missing or nobody owns the approval."
+              title="Different workflows, the same failure points."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
-              <ul className="md:col-span-9 md:col-start-4">
-                <li className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6">
-                  <h3 className="type-title md:col-span-3">Follow real cases</h3>
-                  <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
-                    We follow a case from request to decision and note every handoff, wait, and workaround. Many of the rules were never written down.
-                  </p>
-                </li>
-                <li className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6">
-                  <h3 className="type-title md:col-span-3">Build for the difficult cases</h3>
-                  <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
-                    We use the systems and policies already in place. Exceptions are part of the test from the beginning.
-                  </p>
-                </li>
-                <li className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6">
-                  <h3 className="type-title md:col-span-3">Carry it into use</h3>
-                  <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
-                    The team that learns the workflow also builds it and proves it in use. Handover includes the checks and documentation your team needs.
-                  </p>
-                </li>
-              </ul>
+              <div className="md:col-span-9 md:col-start-4">
+                <ul>
+                  {workflowPatterns.map((pattern) => (
+                    <li
+                      className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6"
+                      key={pattern.name}
+                    >
+                      <h3 className="type-title md:col-span-3">{pattern.name}</h3>
+                      <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
+                        {pattern.description}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-anchor bg-canvas" id="approach">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label="How we work"
+              lead="We work directly with the people who run the process. Before we build, we agree on two or three measures, such as cycle time and error rate, and report the same ones after launch."
+              title="Prove the result before you expand."
+            />
+            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
+              <ol className="md:col-span-9 md:col-start-4">
+                {engagementSteps.map((step) => (
+                  <li
+                    className="grid gap-y-4 border-t border-line py-7 first:border-ink md:grid-cols-9 md:gap-x-6"
+                    key={step.number}
+                  >
+                    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 md:col-span-5">
+                      <span className="pt-0.5 text-sm font-medium text-signal-strong tabular-nums">
+                        {step.number}
+                      </span>
+                      <div>
+                        <h3 className="type-title">{step.title}</h3>
+                        <p className="mt-2 max-w-[54ch] text-base leading-[1.6] text-muted-foreground">
+                          {step.description}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="pl-14 text-lg leading-[1.3] font-medium tracking-[-0.015em] text-ink md:col-span-4 md:border-l md:border-line md:pl-6 md:text-[1.375rem] md:leading-[1.25] md:tracking-[-0.02em]">
+                      {step.decision}
+                    </p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
@@ -449,75 +470,6 @@ export function VersionTwoPage({
         </div>
       </section>
 
-      <section className="section-anchor bg-canvas" id="patterns">
-        <div className="section-shell">
-          <div className="atlas-section">
-            <SectionHead
-              label="Where this applies"
-              lead="An intake queue and a monthly report look unrelated. Both break when information is missing or nobody owns the approval."
-              title="Different workflows, the same failure points."
-            />
-            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
-              <div className="md:col-span-9 md:col-start-4">
-                <ul>
-                  {workflowPatterns.map((pattern) => (
-                    <li
-                      className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6"
-                      key={pattern.name}
-                    >
-                      <h3 className="type-title md:col-span-3">{pattern.name}</h3>
-                      <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
-                        {pattern.description}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 border-t border-ink pt-6 text-base leading-[1.6] text-ink-soft">
-                  Good first candidates are frequent and painful, with a clear owner and real examples we can test on.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-anchor" id="approach">
-        <div className="section-shell">
-          <div className="atlas-section">
-            <SectionHead
-              label="How we work"
-              lead="We measure today's baseline first, then the same measures after the change. The numbers decide what to build next."
-              title="Prove the result before you expand."
-            />
-            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
-              <ol className="md:col-span-9 md:col-start-4">
-                {engagementSteps.map((step) => (
-                  <li
-                    className="grid gap-y-4 border-t border-line py-7 first:border-ink md:grid-cols-9 md:gap-x-6"
-                    key={step.number}
-                  >
-                    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 md:col-span-5">
-                      <span className="pt-0.5 text-sm font-medium text-signal-strong tabular-nums">
-                        {step.number}
-                      </span>
-                      <div>
-                        <h3 className="type-title">{step.title}</h3>
-                        <p className="mt-2 max-w-[54ch] text-base leading-[1.6] text-muted-foreground">
-                          {step.description}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="pl-14 text-lg leading-[1.3] font-medium tracking-[-0.015em] text-ink md:col-span-4 md:border-l md:border-line md:pl-6 md:text-[1.375rem] md:leading-[1.25] md:tracking-[-0.02em]">
-                      {step.decision}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="section-anchor plate" data-theme="ink" id="build-options">
         <div className="section-shell py-16 lg:py-24">
           <div>
@@ -528,10 +480,10 @@ export function VersionTwoPage({
                   Start with one workflow.
                 </h2>
                 <p className="mt-6 max-w-[50ch] text-base leading-[1.6] text-on-ink-muted">
-                  You don&apos;t need a company-wide AI programme to find out
+                  You don&apos;t need a company-wide AI program to find out
                   whether a workflow is worth changing. A workflow pilot takes
                   one high-cost process, measures how it runs today, redesigns
-                  it, and tests a working version on your representative cases.
+                  it, and tests a working version on your real cases.
                 </p>
               </div>
               <p className="border-t border-on-ink pt-5 text-[clamp(1.375rem,2.3vw,2rem)] leading-[1.2] font-medium tracking-[-0.02em] text-on-ink md:col-span-5 md:col-start-8 md:row-span-2 md:self-end">
@@ -563,7 +515,7 @@ export function VersionTwoPage({
               <p className="operational-label text-on-ink-muted">
                 Run it in your approved AI environment
               </p>
-              <PlatformLogoStrip marks={false} tone="inverse" />
+              <PlatformLogoStrip tone="inverse" />
             </div>
           </div>
         </div>
@@ -621,6 +573,9 @@ export function VersionTwoPage({
               </h2>
               <p className="mt-6 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
                 Tell us how it runs today, who owns it, and what a better result looks like. A few real examples are enough to see where AI or software can help.
+              </p>
+              <p className="mt-4 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
+                We&apos;ll reply by email, and if it looks like a fit, the next step is a short conversation with nothing to prepare.
               </p>
               <p className="mt-10 border-t border-line pt-5 text-sm leading-[1.5] font-medium text-ink-soft">
                 One workflow. One baseline. One measurable result.

@@ -32,7 +32,6 @@ import {
   calculateWorkflowOpportunity,
   type CapacityReturnPercent,
   DEFAULT_CAPACITY_RETURN_PERCENT,
-  getCapacityReturnScenario,
   HOURS_PER_WORKWEEK,
   isCapacityReturnPercent,
   WORKING_WEEKS_PER_YEAR,
@@ -97,7 +96,6 @@ export function WorkflowOpportunityCalculator({
       }),
     [annualEmploymentCost, capacityReturnPercent, hoursPerPersonPerWeek, people]
   )
-  const selectedScenario = getCapacityReturnScenario(capacityReturnPercent)
 
   const currencyFormatter = useMemo(
     () =>
@@ -234,7 +232,7 @@ export function WorkflowOpportunityCalculator({
         <div>
           <p className="operational-label text-muted-foreground">Current workflow</p>
           <h3 className="mt-4 max-w-[18ch] font-editorial text-[1.75rem] leading-[1.15] font-normal tracking-[-0.01em]">
-            Use the work as it runs today.
+            Starts with example figures. Replace them with yours.
           </h3>
         </div>
 
@@ -330,8 +328,8 @@ export function WorkflowOpportunityCalculator({
               ))}
             </ToggleGroup>
             <FieldDescription>
-              Choose a scenario to explore the opportunity. These are not
-              Layers benchmarks, forecasts, or guaranteed results.
+              Pick a scenario to explore. These are illustrations, not
+              benchmarks or forecasts.
             </FieldDescription>
           </FieldSet>
         </FieldGroup>
@@ -375,10 +373,7 @@ export function WorkflowOpportunityCalculator({
         <div className="mt-14">
           <Separator className="bg-line" />
           <p className="mt-7 max-w-[48ch] text-sm leading-6 text-muted-foreground">
-            This estimates capacity, not guaranteed cash or headcount savings. It excludes implementation and model costs.
-          </p>
-          <p className="mt-3 max-w-[54ch] text-xs leading-5 text-muted-foreground">
-            This uses the {selectedScenario.label.toLowerCase()} scenario: {capacityReturnPercent}% of repeat effort returned for a suitable workflow redesigned end to end. We validate the real result against your workflow.
+            This estimates capacity, not a promised saving. It leaves out implementation and model costs. The real number comes from measuring your workflow.
           </p>
           <p className="mt-3 text-xs leading-5 text-muted-foreground">
             Method: {people} people × {hoursPerPersonPerWeek}/{HOURS_PER_WORKWEEK} of a workweek × {currencyFormatter.format(annualEmploymentCost)} annual cost × {capacityReturnPercent}% · Hours use {WORKING_WEEKS_PER_YEAR} working weeks

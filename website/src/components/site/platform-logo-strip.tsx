@@ -101,7 +101,7 @@ type PlatformLogoStripProps = {
 
 export function PlatformLogoStrip({
   className,
-  marks = false,
+  marks = true,
   tone = "default",
 }: PlatformLogoStripProps) {
   return (
