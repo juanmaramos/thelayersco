@@ -5,7 +5,6 @@ import {
   requestBodyIsTooLarge,
   sendEmail,
 } from "@/lib/server/email"
-import { attributionKeys, sanitizeAttribution } from "@/lib/attribution"
 import {
   normalizeWorkflowForm,
   validateWorkflowForm,
@@ -69,10 +68,6 @@ export async function POST(request: Request) {
   }
 
   const normalized = normalizeWorkflowForm(values)
-  const attribution = sanitizeAttribution(body.attribution)
-  const attributionEntries = attributionKeys.flatMap((key) =>
-    attribution[key] ? [[key, attribution[key]] as const] : []
-  )
   const organizationLabel = normalized.organization || "Not provided"
   const roleLabel = normalized.role || "Not provided"
   const subjectOrganization = normalized.organization
@@ -85,7 +80,6 @@ export async function POST(request: Request) {
     `Organization: ${organizationLabel}`,
     `Role: ${roleLabel}`,
     `Practice interest: ${normalized.practiceInterest}`,
-    ...attributionEntries.map(([key, value]) => `Source ${key}: ${value}`),
     "",
     "Workflow:",
     normalized.workflow,
@@ -96,12 +90,6 @@ export async function POST(request: Request) {
     <p><strong>Organization:</strong> ${escapeHtml(organizationLabel)}</p>
     <p><strong>Role:</strong> ${escapeHtml(roleLabel)}</p>
     <p><strong>Practice interest:</strong> ${escapeHtml(normalized.practiceInterest)}</p>
-    ${attributionEntries
-      .map(
-        ([key, value]) =>
-          `<p><strong>Source ${escapeHtml(key)}:</strong> ${escapeHtml(value)}</p>`
-      )
-      .join("")}
     <h2>Workflow</h2>
     <p>${escapeHtml(normalized.workflow).replaceAll("\n", "<br />")}</p>
   `

@@ -52,36 +52,6 @@ describe("POST /api/contact", () => {
     expect(resendBody.reply_to).toBe("operator@example.com")
   })
 
-  it("includes sanitized campaign attribution in the internal email", async () => {
-    vi.stubEnv("RESEND_API_KEY", "test-key")
-    vi.stubEnv("EMAIL_FROM", "Layers <hello@thelayersco.com>")
-    vi.stubEnv("CONTACT_TO_EMAIL", "owner@example.com")
-    const fetchMock = vi.fn().mockResolvedValue(deliveryResponse())
-    vi.stubGlobal("fetch", fetchMock)
-
-    const response = await POST(
-      request({
-        attribution: {
-          path: "/workflow-pilot",
-          utm_campaign: "people-cell-1",
-          utm_source: "apollo\ninjected",
-          unknown: "dropped",
-        },
-        email: "operator@example.com",
-        practiceInterest: "people-workforce",
-        workflow: "Prepare a recurring operating report.",
-        website: "",
-      })
-    )
-
-    expect(response.status).toBe(200)
-    const resendBody = JSON.parse(String(fetchMock.mock.calls[0][1].body))
-    expect(resendBody.text).toContain("Source path: /workflow-pilot")
-    expect(resendBody.text).toContain("Source utm_campaign: people-cell-1")
-    expect(resendBody.text).toContain("Source utm_source: apollo injected")
-    expect(resendBody.text).not.toContain("unknown")
-  })
-
   it("rejects a request from another origin", async () => {
     const response = await POST(
       new Request("https://thelayersco.com/api/contact", {

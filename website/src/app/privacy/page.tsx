@@ -155,13 +155,8 @@ export default function PrivacyPage() {
           <li>your name and work email address;</li>
           <li>your organization and role;</li>
           <li>the workflow, business problem, or desired result you describe;</li>
-          <li>calculator inputs, the resulting estimate, and your email preference;</li>
-          <li>messages and other information you send us; and</li>
-          <li>
-            the page you sent an inquiry from and any campaign tags (utm
-            parameters) in the link you followed, so we can tell which message
-            or page led to it.
-          </li>
+          <li>calculator inputs, the resulting estimate, and your email preference; and</li>
+          <li>messages and other information you send us.</li>
         </ul>
         <p>
           <strong>Information collected automatically.</strong> Our hosting and
