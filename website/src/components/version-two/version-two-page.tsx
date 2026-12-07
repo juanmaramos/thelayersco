@@ -205,13 +205,10 @@ const faqItems = [
   },
 ] as const
 
-export type VersionTwoHeroBackground = "solid" | "still-life" | "colorflow"
-
 type VersionTwoPageProps = {
   contactEmail: string | null
   estimateEndpoint: string | null
   formEndpoint: string | null
-  heroBackground?: VersionTwoHeroBackground
   schedulingUrl: string | null
 }
 

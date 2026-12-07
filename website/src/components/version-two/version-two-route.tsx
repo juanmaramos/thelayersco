@@ -1,18 +1,9 @@
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
-import {
-  VersionTwoPage,
-  type VersionTwoHeroBackground,
-} from "@/components/version-two/version-two-page"
+import { VersionTwoPage } from "@/components/version-two/version-two-page"
 import { siteConfig } from "@/lib/site-config"
 
-type VersionTwoRouteProps = {
-  heroBackground?: VersionTwoHeroBackground
-}
-
-export function VersionTwoRoute({
-  heroBackground = "colorflow",
-}: VersionTwoRouteProps) {
+export function VersionTwoRoute() {
   return (
     <>
       <a
@@ -28,7 +19,6 @@ export function VersionTwoRoute({
         contactEmail={siteConfig.contactEmail}
         estimateEndpoint={siteConfig.estimateEndpoint}
         formEndpoint={siteConfig.formEndpoint}
-        heroBackground={heroBackground}
         schedulingUrl={siteConfig.schedulingUrl}
       />
       <SiteFooter
