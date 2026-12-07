@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site-config"
 
 const title = "Workflow pilot — One workflow, tested on your real cases"
 const description =
-  "A 4–6 week pilot that turns one repeatable workstream into a working AI skill or plugin, tested on your real cases and ending in a clear go or no-go for production."
+  "Typically 4–6 weeks, depending on scope, data and approvals. A pilot baselines one workflow, tests a redesigned version on your representative cases, and ends with a go or no-go and a scoped plan for production."
 const canonicalUrl = siteConfig.canonicalUrl
   ? new URL("/workflow-pilot", siteConfig.canonicalUrl).toString()
   : undefined

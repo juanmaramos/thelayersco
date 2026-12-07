@@ -42,6 +42,7 @@ describe("POST /api/estimate", () => {
         currency: "USD",
         email: "operator@example.com",
         hoursPerPersonPerWeek: 10,
+        marketing: true,
         name: "Ada",
         people: 6,
         website: "",
@@ -71,6 +72,33 @@ describe("POST /api/estimate", () => {
     expect(recipientBodies[1].text).toContain(
       "Marketing preference accepted: yes"
     )
+  })
+
+  it("records no marketing preference when the optional box is unticked", async () => {
+    vi.stubEnv("RESEND_API_KEY", "test-key")
+    vi.stubEnv("EMAIL_FROM", "Layers <hello@thelayersco.com>")
+    vi.stubEnv("CONTACT_TO_EMAIL", "owner@example.com")
+    vi.stubEnv("NEXT_PUBLIC_CANONICAL_URL", "https://thelayersco.com")
+    const fetchMock = vi.fn().mockResolvedValue(deliveryResponse())
+    vi.stubGlobal("fetch", fetchMock)
+
+    const response = await POST(
+      request({
+        annualEmploymentCost: 100_000,
+        capacityReturnPercent: 50,
+        consent: true,
+        currency: "USD",
+        email: "operator@example.com",
+        hoursPerPersonPerWeek: 10,
+        name: "Ada",
+        people: 6,
+        website: "",
+      })
+    )
+
+    expect(response.status).toBe(200)
+    const internalBody = JSON.parse(String(fetchMock.mock.calls[1][1].body))
+    expect(internalBody.text).toContain("Marketing preference accepted: no")
   })
 
   it("does not send when the required preference is unchecked", async () => {

@@ -2,6 +2,7 @@ import { WorkflowOpportunityCalculator } from "@/components/calculator/workflow-
 import { WorkflowForm } from "@/components/forms/workflow-form"
 import { DitherPrint } from "@/components/illustrations/prints/dither-print"
 import { PlatformLogoStrip } from "@/components/site/platform-logo-strip"
+import { PracticeInterestLink } from "@/components/site/practice-interest-link"
 import { TrackedAnchor } from "@/components/site/tracked-anchor"
 import {
   Accordion,
@@ -12,11 +13,60 @@ import {
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-// Approved team-experience line (LayerOS decision, 3 December 2026). Not on the
-// live site; switching it on is Juanma's call.
+// Held: prior-employment proof line. Do not enable until the founder, employer,
+// IP and confidentiality check is recorded (LayerOS
+// company/decisions/2026-12-07-website-direction-and-pilot-naming.md).
 const SHOW_TEAM_PROOF_LINE = false
 const teamProofLine =
   "Our team has built the connectors that put millions of records and proprietary methodology to work for global insurance, human-capital and consulting organisations across the US and Europe, opening new analytics and new products for market."
+
+const problemBlocks = [
+  {
+    name: "From individual productivity to team capacity",
+    description:
+      "Move beyond isolated AI use and change how a whole process runs.",
+  },
+  {
+    name: "From prototypes to tested systems",
+    description:
+      "Evaluate against your real cases, with integration and human review designed in.",
+  },
+  {
+    name: "From experimentation to a measured result",
+    description:
+      "Agree a baseline first, then measure what actually improves.",
+  },
+] as const
+
+const practices = [
+  {
+    name: "People and Workforce operations",
+    description:
+      "Reduce the preparation and coordination load on HR and workforce teams, with people staying in control of every material decision.",
+    examples:
+      "Employee-service case preparation, workforce-data preparation, policy lookup with cited sources.",
+    interest: "people-workforce",
+    cta: "Discuss a People and Workforce workflow",
+  },
+  {
+    name: "Professional-services delivery",
+    description:
+      "Accelerate research, analysis, and client deliverables without taking expert judgment out of the loop.",
+    examples:
+      "Evidence and research assembly, methodology-to-deliverable production, recurring reporting and quality review.",
+    interest: "professional-services",
+    cta: "Discuss a delivery workflow",
+  },
+] as const
+
+const pilotScope = [
+  "A baseline of how the workflow performs today",
+  "A redesigned workflow",
+  "A working version tested on representative cases",
+  "A human-review and exception model",
+  "A deployment and security path",
+  "Production scope, a recommendation, and a go or no-go",
+] as const
 
 const outcomes = [
   {
@@ -56,7 +106,7 @@ const deliverables = [
   {
     name: "Your team, ready to run it",
     description:
-      "Someone on your team owns it after handover, with the tests and documentation to run it.",
+      "We agree who will own it before we start, and hand over the tests and documentation they need to run it.",
   },
 ] as const
 
@@ -117,27 +167,6 @@ const engagementSteps = [
   },
 ] as const
 
-const homepageBuildOptions = [
-  {
-    number: "01",
-    title: "Skill",
-    description:
-      "Package the methodology, templates, examples, and review points inside an approved AI workspace.",
-  },
-  {
-    number: "02",
-    title: "Plugin",
-    description:
-      "Connect files, systems, and actions, with deterministic checks around exact work.",
-  },
-  {
-    number: "03",
-    title: "Application",
-    description:
-      "Add dedicated software only when shared state, queues, or permissions require it.",
-  },
-] as const
-
 const faqItems = [
   {
     question: "What do you mean by an AI workflow?",
@@ -172,7 +201,7 @@ const faqItems = [
   {
     question: "How do you work with IT, security, and compliance?",
     answer:
-      "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, controls, and risk review before production. Connectors use your existing sign-in, get only the permissions they need, and log every call.",
+      "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, controls, and risk review before production. We agree access, permissions, and logging with your IT team before anything connects.",
   },
 ] as const
 
@@ -300,29 +329,57 @@ export function VersionTwoPage({
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="How it fits"
-              title="We redesign your workflow with your team. You run it where it works best."
+              label="The problem"
+              lead="Many teams already have approved AI tools. Individual productivity helps, but changing a workflow takes a redesigned process, tested outputs, a clear owner, and a measured baseline."
+              title="Your teams already have AI. Now make it operational."
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 md:col-span-9 md:col-start-4 md:grid-cols-3">
-                <li className="border-t border-line-strong pt-5">
-                  <h3 className="type-title">Redesign it with the people who do it.</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                    We work with the process owner and the people who handle the cases every day.
-                  </p>
-                </li>
-                <li className="border-t border-line-strong pt-5">
-                  <h3 className="type-title">You run it in your approved AI platform.</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                    A workflow pilot turns the first workstream into a tested working version for Claude, ChatGPT, Codex, Gemini, Microsoft Copilot, or your internal assistant.
-                  </p>
-                </li>
-                <li className="border-t border-line-strong pt-5">
-                  <h3 className="type-title">Connect only what it needs.</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                    We link the systems the workflow touches through your existing sign-in, with only the permissions it needs and every call logged.
-                  </p>
-                </li>
+                {problemBlocks.map((block) => (
+                  <li className="border-t border-line-strong pt-5" key={block.name}>
+                    <h3 className="type-title">{block.name}</h3>
+                    <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
+                      {block.description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-anchor bg-canvas" id="who-we-help">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label="Who we help"
+              lead="We work with teams that depend on specialist knowledge, complex processes, and consistent delivery."
+              title="For teams where expertise matters."
+            />
+            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
+              <ul className="md:col-span-9 md:col-start-4">
+                {practices.map((practice) => (
+                  <li
+                    className="grid gap-4 border-t border-line py-7 first:border-ink md:grid-cols-9 md:gap-6"
+                    key={practice.name}
+                  >
+                    <h3 className="type-title md:col-span-3">{practice.name}</h3>
+                    <div className="md:col-span-6">
+                      <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground">
+                        {practice.description}
+                      </p>
+                      <p className="mt-3 max-w-[58ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
+                        {practice.examples}
+                      </p>
+                      <div className="mt-5">
+                        <PracticeInterestLink interest={practice.interest}>
+                          {practice.cta}
+                        </PracticeInterestLink>
+                      </div>
+                    </div>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -471,17 +528,19 @@ export function VersionTwoPage({
               <div className="md:col-span-7 md:pr-8">
                 <p className="side-label text-on-ink-muted">Workflow pilot</p>
                 <h2 className="mt-5 max-w-[17ch] type-chapter">
-                  Turn one repeatable workstream into a working AI skill or plugin.
+                  Start with one workflow.
                 </h2>
                 <p className="mt-6 max-w-[50ch] text-base leading-[1.6] text-on-ink-muted">
-                  We map how the workflow runs today, remove the steps nobody
-                  needs, and build the smallest reliable version inside the AI
-                  environment your team already uses.
+                  You don&apos;t need a company-wide AI programme to find out
+                  whether a workflow is worth changing. A workflow pilot takes
+                  one high-cost process, measures how it runs today, redesigns
+                  it, and tests a working version on your representative cases.
                 </p>
               </div>
               <p className="border-t border-on-ink pt-5 text-[clamp(1.375rem,2.3vw,2rem)] leading-[1.2] font-medium tracking-[-0.02em] text-on-ink md:col-span-5 md:col-start-8 md:row-span-2 md:self-end">
-                A workflow pilot takes 4–6 weeks on your real cases and ends
-                with a clear go or <span className="whitespace-nowrap">no-go</span> for production.
+                Typically 4–6 weeks, depending on scope, data, and approvals. It
+                ends with a go or <span className="whitespace-nowrap">no-go</span>{" "}
+                and a scoped plan for production.
               </p>
               <div className="md:col-span-7">
                 <TrackedAnchor
@@ -496,13 +555,10 @@ export function VersionTwoPage({
                 </TrackedAnchor>
               </div>
             </div>
-            <ul className="mt-14 grid gap-x-6 gap-y-8 border-t border-ink-line pt-8 md:grid-cols-3 lg:mt-16">
-              {homepageBuildOptions.map((option) => (
-                <li key={option.number}>
-                  <h3 className="type-title">{option.title}</h3>
-                  <p className="mt-1.5 text-[0.9375rem] leading-[1.6] text-on-ink-muted">
-                    {option.description}
-                  </p>
+            <ul className="mt-14 grid gap-x-6 gap-y-3 border-t border-ink-line pt-8 text-[0.9375rem] leading-[1.6] text-on-ink-muted md:grid-cols-2 lg:mt-16">
+              {pilotScope.map((item) => (
+                <li className="border-b border-ink-line pb-3" key={item}>
+                  {item}
                 </li>
               ))}
             </ul>
@@ -510,7 +566,7 @@ export function VersionTwoPage({
               <p className="operational-label text-on-ink-muted">
                 Run it in your approved AI environment
               </p>
-              <PlatformLogoStrip tone="inverse" />
+              <PlatformLogoStrip marks={false} tone="inverse" />
             </div>
           </div>
         </div>
@@ -564,7 +620,7 @@ export function VersionTwoPage({
             <div className="md:col-span-5 md:pr-8">
               <p className="side-label">Get in touch</p>
               <h2 className="mt-5 max-w-[14ch] type-chapter">
-                Show us the workflow you want to fix.
+                Where is manual work limiting your team&apos;s capacity?
               </h2>
               <p className="mt-6 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
                 Tell us how it runs today, who owns it, and what a better result looks like. A few real examples are enough to see where AI or software can help.

@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { trackLandingEvent } from "@/lib/analytics"
+import { readAttribution } from "@/lib/attribution"
 import {
   normalizeWorkflowForm,
   validateWorkflowForm,
@@ -140,6 +141,10 @@ export function WorkflowForm({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             ...normalizeWorkflowForm(values),
+            attribution: readAttribution(
+              window.location.pathname,
+              window.location.search
+            ),
             website: websiteRef.current?.value ?? "",
           }),
         })

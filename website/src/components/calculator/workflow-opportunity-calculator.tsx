@@ -73,7 +73,7 @@ export function WorkflowOpportunityCalculator({
   const [capacityReturnPercent, setCapacityReturnPercent] =
     useState<CapacityReturnPercent>(DEFAULT_CAPACITY_RETURN_PERCENT)
   const [showEmailForm, setShowEmailForm] = useState(false)
-  const [emailConsent, setEmailConsent] = useState(true)
+  const [marketingOptIn, setMarketingOptIn] = useState(false)
   const [emailStatus, setEmailStatus] = useState<string | null>(null)
   const [isEmailSending, setIsEmailSending] = useState(false)
   const [emailSent, setEmailSent] = useState(false)
@@ -165,18 +165,13 @@ export function WorkflowOpportunityCalculator({
     trackLandingEvent("cta_click", { location: "calculator_email_reveal" })
   }, [])
 
-  const handleEmailConsentChange = useCallback((checked: boolean) => {
-    setEmailConsent(checked)
-    setEmailStatus(null)
+  const handleMarketingOptInChange = useCallback((checked: boolean) => {
+    setMarketingOptIn(checked)
   }, [])
 
   const handleEmailSubmit = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault()
-
-      if (!emailConsent) {
-        return
-      }
 
       if (!emailEndpoint) {
         setEmailStatus(
@@ -198,7 +193,8 @@ export function WorkflowOpportunityCalculator({
             name: String(formData.get("name") ?? ""),
             email: String(formData.get("email") ?? ""),
             website: String(formData.get("website") ?? ""),
-            consent: emailConsent,
+            consent: true,
+            marketing: marketingOptIn,
             currency,
             people,
             hoursPerPersonPerWeek,
@@ -225,8 +221,8 @@ export function WorkflowOpportunityCalculator({
       annualEmploymentCost,
       capacityReturnPercent,
       currency,
-      emailConsent,
       emailEndpoint,
+      marketingOptIn,
       hoursPerPersonPerWeek,
       people,
     ]
@@ -443,21 +439,21 @@ export function WorkflowOpportunityCalculator({
 
               <Field className="mt-6" orientation="horizontal">
                 <Checkbox
-                  checked={emailConsent}
+                  checked={marketingOptIn}
                   id={estimateConsentId}
-                  onCheckedChange={handleEmailConsentChange}
+                  onCheckedChange={handleMarketingOptInChange}
                 />
                 <FieldLabel
                   className="max-w-[58ch] text-sm leading-6"
                   htmlFor={estimateConsentId}
                 >
-                  Email my estimate and occasional workflow insights. Unsubscribe anytime.
+                  Optional: also send me occasional workflow insights. Unsubscribe anytime.
                 </FieldLabel>
               </Field>
 
               <p className="mt-4 max-w-[58ch] text-xs leading-5 text-muted-foreground">
-                We use these details to send the estimate and record your email
-                preference. See our {" "}
+                We use these details to send the estimate and, only if you tick
+                the box, occasional workflow insights. See our {" "}
                 <a
                   className="font-semibold underline underline-offset-4"
                   href="/privacy"
@@ -478,7 +474,7 @@ export function WorkflowOpportunityCalculator({
 
               <Button
                 className="mt-7 w-full sm:w-fit"
-                disabled={!emailConsent || isEmailSending || emailSent}
+                disabled={isEmailSending || emailSent}
                 size="cta"
                 type="submit"
               >
