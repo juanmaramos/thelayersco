@@ -144,7 +144,7 @@ const engagementSteps = [
     number: "02",
     title: "Make it ready for production",
     description:
-      "We connect the systems and policies you already have. Human review stays where the work needs it.",
+      "We connect the systems you already use and build in your policies. Human review stays where the work needs it.",
     decision: "Can your team use it safely in the real environment?",
   },
   {

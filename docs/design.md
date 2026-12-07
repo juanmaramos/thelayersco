@@ -260,7 +260,7 @@ There is no second kind of picture: no interface mock-ups and no sample document
 
 A text-led page on a 12-column grid. The homepage hero is the only place where type and picture overlap. After it, every section repeats one pattern: cobalt rule, side label at left, large heading and content at right. Rhythm comes from full-bleed cobalt bands separated by paper sections: on the homepage the hero, the pilot band and the footer; on an inner page one band and the footer. Columns of equal items are divided by vertical rules; rows by hairlines. Empty space is left empty.
 
-**Homepage order:** hero and outcomes, how it fits, built from real cases, what you get, where this applies, how we work, workflow pilot band, estimate, questions, get in touch.
+**Homepage order:** hero and outcomes, the problem, who we help, workflow examples, how we work, what you get, workflow pilot band, estimate, questions, get in touch.
 
 **Workflow-pilot page order:** paper hero, process before platform, build options band, before and after, good first workstreams, what we deliver, the four pilot steps, questions, discuss.
 

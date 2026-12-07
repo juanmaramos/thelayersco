@@ -305,9 +305,9 @@ export function WorkflowOpportunityCalculator({
           </Field>
 
           <FieldSet>
-            <FieldLegend variant="label">Illustrative capacity scenarios</FieldLegend>
+            <FieldLegend variant="label">How much of the repeat work is freed up (illustrative)</FieldLegend>
             <ToggleGroup
-              aria-label="Illustrative capacity scenario"
+              aria-label="Share of repeat work freed up, illustrative scenario"
               className="w-full"
               onValueChange={handleCapacityReturnChange}
               spacing={1}
@@ -373,7 +373,7 @@ export function WorkflowOpportunityCalculator({
         <div className="mt-14">
           <Separator className="bg-line" />
           <p className="mt-7 max-w-[48ch] text-sm leading-6 text-muted-foreground">
-            This estimates capacity, not a promised saving. It leaves out implementation and model costs. The real number comes from measuring your workflow.
+            This is an illustration based on the figures you entered. The real number comes from measuring your workflow.
           </p>
           <p className="mt-3 text-xs leading-5 text-muted-foreground">
             Method: {people} people × {hoursPerPersonPerWeek}/{HOURS_PER_WORKWEEK} of a workweek × {currencyFormatter.format(annualEmploymentCost)} annual cost × {capacityReturnPercent}% · Hours use {WORKING_WEEKS_PER_YEAR} working weeks

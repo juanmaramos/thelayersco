@@ -48,14 +48,14 @@ export function buildEstimateEmail({
     `Current workflow value: ${currentWorkflowValue}`,
     "",
     `Inputs: ${people} people × ${hoursPerPersonPerWeek} hours per person each week × ${annualEmploymentCost} annual employment cost.`,
-    `Illustrative capacity scenario: ${capacityAssumption}.`,
-    `Method: ${workingWeeksPerYear} working weeks for a suitable recurring workflow redesigned end to end.`,
+    `Illustrative scenario: ${capacityAssumption}.`,
+    `Method: ${workingWeeksPerYear} working weeks a year.`,
     "",
-    "This estimate shows where to look. The next step is to map the workflow, test the assumptions, and decide whether a skill, plugin, or application is the smallest reliable solution.",
+    "This estimate shows where to look. The next step is to look at one workflow together and see what a better result could be.",
     ...(talkUrl ? ["", `Discuss one workflow: ${talkUrl}`] : []),
     ...(rerunUrl ? [`Run another estimate: ${rerunUrl}`] : []),
     "",
-    "This is a capacity estimate, not guaranteed cash or headcount savings. It excludes implementation and model costs.",
+    "This is an illustration based on the figures you entered. The real number comes from measuring your workflow.",
     "",
     `Layers is operated by ${legalName}.`,
     address,
@@ -122,14 +122,14 @@ export function buildEstimateEmail({
             <tr>
               <td style="padding:32px;background-color:#e5ecff;border-top:1px solid #c8d2dc;">
                 <p style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:34px;letter-spacing:-0.6px;">Turn the number into a workflow decision.</p>
-                <p style="margin:0 0 24px;color:#293039;font-size:15px;line-height:24px;">We can map the work, test the assumptions, and identify whether a skill, plugin, or application is the smallest reliable solution.</p>
+                <p style="margin:0 0 24px;color:#293039;font-size:15px;line-height:24px;">We can look at the work together and see what a better result could be.</p>
                 ${talkUrl ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td bgcolor="#11161c" style="background-color:#11161c;"><a href="${escapeHtml(talkUrl)}" style="display:inline-block;padding:14px 20px;color:#f4f7fa;font-size:15px;line-height:20px;font-weight:700;text-decoration:none;">Discuss one workflow&nbsp;&nbsp;→</a></td></tr></table>` : ""}
                 ${rerunUrl ? `<p style="margin:20px 0 0;font-size:13px;line-height:20px;"><a href="${escapeHtml(rerunUrl)}" style="color:#11161c;text-decoration:underline;">Run another estimate</a></p>` : ""}
               </td>
             </tr>
             <tr>
               <td style="padding:24px 32px;background-color:#11161c;color:#aeb8c3;font-size:11px;line-height:18px;">
-                <p style="margin:0 0 12px;">This is a capacity estimate, not guaranteed cash or headcount savings. It excludes implementation and model costs.</p>
+                <p style="margin:0 0 12px;">This is an illustration based on the figures you entered. The real number comes from measuring your workflow.</p>
                 <p style="margin:0;">Layers is operated by ${escapeHtml(legalName)}. ${escapeHtml(address)}${privacyUrl ? ` · <a href="${escapeHtml(privacyUrl)}" style="color:#f4f7fa;text-decoration:underline;">Privacy</a>` : ""}</p>
                 ${marketing ? `<p style="margin:12px 0 0;">To stop occasional workflow insights, reply with “unsubscribe.”</p>` : ""}
               </td>

@@ -122,7 +122,7 @@ export async function POST(request: Request) {
   const { html: resultHtml, text: resultText } = buildEstimateEmail({
     address,
     annualEmploymentCost: currencyFormatter.format(annualEmploymentCost),
-    capacityAssumption: `${capacityReturnScenario.label} (${capacityReturnPercent}% of repeat effort returned)`,
+    capacityAssumption: `${capacityReturnScenario.label} (${capacityReturnPercent}% of the repeat work freed up)`,
     currentWorkflowValue: currencyFormatter.format(
       result.currentAnnualEffortValue
     ),
