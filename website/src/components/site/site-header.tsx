@@ -18,9 +18,9 @@ import { cn } from "@/lib/utils"
 
 const defaultNavItems = [
   { label: "Workflow pilot", href: "/workflow-pilot" },
-  { label: "What we build", href: "/#deliverable" },
   { label: "Workflow examples", href: "/#patterns" },
   { label: "How we work", href: "/#approach" },
+  { label: "What you get", href: "/#deliverable" },
 ]
 
 type SiteHeaderProps = {

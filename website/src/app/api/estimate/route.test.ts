@@ -59,7 +59,7 @@ describe("POST /api/estimate", () => {
       "owner@example.com",
     ])
     expect(recipientBodies[0].text).toContain("$75,000")
-    expect(recipientBodies[0].text).toContain("Planning (50%")
+    expect(recipientBodies[0].text).toContain("Middle (50%")
     expect(recipientBodies[0].text).toContain("Discuss one workflow")
     expect(recipientBodies[0].html).toContain(
       "Turn the number into a workflow decision."

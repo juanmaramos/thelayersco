@@ -391,5 +391,5 @@ This block is a reading aid. The values that ship are in `design-system/handover
 
 ## Direction changes
 
-- **4 December 2026 — One Ink becomes canonical.** Approved by deployment. Cobalt on mist paper, one family, square and flat, dithered prints, no mock-ups. Decision table and Statement replace the last interface mock-ups. The workflow-pilot page follows the same system. Platform row carried one-colour vendor marks at the owner's request; as of 7 December 2026 it shows product names only until brand permissions are obtained.
+- **4 December 2026 — One Ink becomes canonical.** Approved by deployment. Cobalt on mist paper, one family, square and flat, dithered prints, no mock-ups. Decision table and Statement replace the last interface mock-ups. The workflow-pilot page follows the same system. Platform row carries one-colour vendor marks at the owner's request. Brand permissions have not been requested; see `website/ASSET-LICENSES.md`.
 - **Retired:** Operational Casefile (inline SVG casefiles, serif display, mono operational labels, ochre and green states) and, before it, Operational Blueprint. Their components were deleted on 7 December 2026; their rules no longer apply.

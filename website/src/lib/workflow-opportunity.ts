@@ -1,9 +1,9 @@
 export const WORKING_WEEKS_PER_YEAR = 46
 export const HOURS_PER_WORKWEEK = 40
 export const CAPACITY_RETURN_SCENARIOS = [
-  { label: "Cautious", percent: 35 },
-  { label: "Planning", percent: 50 },
-  { label: "Stretch", percent: 65 },
+  { label: "Low", percent: 35 },
+  { label: "Middle", percent: 50 },
+  { label: "High", percent: 65 },
 ] as const
 
 export type CapacityReturnPercent =
