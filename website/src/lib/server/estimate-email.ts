@@ -17,6 +17,7 @@ type EstimateEmailInput = {
   hoursReturned: string
   legalName: string
   locale: Locale
+  marketing: boolean
   people: number
   privacyUrl: string | null
   rerunUrl: string | null
@@ -36,6 +37,7 @@ export function buildEstimateEmail({
   hoursReturned,
   legalName,
   locale,
+  marketing,
   people,
   privacyUrl,
   rerunUrl,
@@ -84,7 +86,7 @@ export function buildEstimateEmail({
     t("operatedBy", { legalName }),
     address,
     ...(privacyUrl ? [`${t("privacy")}: ${privacyUrl}`] : []),
-    t("unsubscribeText"),
+    ...(marketing ? [t("unsubscribeText")] : []),
   ].join("\n")
 
   const resultHtml = `<!doctype html>
@@ -153,7 +155,7 @@ export function buildEstimateEmail({
               <td style="padding:24px 32px;background-color:#11161c;color:#aeb8c3;font-size:11px;line-height:18px;">
                 <p style="margin:0 0 12px;">${escapeHtml(t("disclaimer"))}</p>
                 <p style="margin:0;">${escapeHtml(t("operatedBy", { legalName }))} ${escapeHtml(address)}${privacyUrl ? ` · <a href="${escapeHtml(privacyUrl)}" style="color:#f4f7fa;text-decoration:underline;">${escapeHtml(t("privacy"))}</a>` : ""}</p>
-                <p style="margin:12px 0 0;">${escapeHtml(t("unsubscribeHtml"))}</p>
+                ${marketing ? `<p style="margin:12px 0 0;">${escapeHtml(t("unsubscribeHtml"))}</p>` : ""}
               </td>
             </tr>
           </table>

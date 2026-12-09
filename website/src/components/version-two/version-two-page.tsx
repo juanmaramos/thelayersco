@@ -4,6 +4,7 @@ import { WorkflowOpportunityCalculator } from "@/components/calculator/workflow-
 import { WorkflowForm } from "@/components/forms/workflow-form"
 import { DitherPrint } from "@/components/illustrations/prints/dither-print"
 import { PlatformLogoStrip } from "@/components/site/platform-logo-strip"
+import { PracticeInterestLink } from "@/components/site/practice-interest-link"
 import { TrackedAnchor } from "@/components/site/tracked-anchor"
 import {
   Accordion,
@@ -14,13 +15,22 @@ import {
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-// Approved team-experience line (LayerOS decision, 3 December 2026). Not on the
-// live site; switching it on is Juanma's call. Copy lives in home.teamProof.
+// Held: prior-employment proof line. Do not enable until the founder, employer,
+// IP and confidentiality check is recorded (LayerOS
+// company/decisions/2026-12-07-website-direction-and-pilot-naming.md).
+// Copy lives in home.teamProof.
 const SHOW_TEAM_PROOF_LINE = false
+
+const problemKeys = ["process", "tested", "baseline"] as const
+
+const practices = [
+  { key: "people", interest: "people-workforce" },
+  { key: "services", interest: "professional-services" },
+] as const
 
 const outcomeKeys = ["lessWaiting", "judgment", "room", "effort"] as const
 
-const deliverableKeys = ["method", "roles", "beforeAfter", "team"] as const
+const deliverableKeys = ["method", "roles", "team"] as const
 
 const patternKeys = [
   "intake",
@@ -36,10 +46,13 @@ const engagementSteps = [
   { key: "holdsUp", number: "03" },
 ] as const
 
-const buildOptions = [
-  { key: "skill", number: "01" },
-  { key: "plugin", number: "02" },
-  { key: "application", number: "03" },
+const pilotScopeKeys = [
+  "baseline",
+  "redesign",
+  "tested",
+  "review",
+  "deployment",
+  "production",
 ] as const
 
 const faqKeys = [
@@ -52,13 +65,10 @@ const faqKeys = [
   "itSecurity",
 ] as const
 
-export type VersionTwoHeroBackground = "solid" | "still-life" | "colorflow"
-
 type VersionTwoPageProps = {
   contactEmail: string | null
   estimateEndpoint: string | null
   formEndpoint: string | null
-  heroBackground?: VersionTwoHeroBackground
   schedulingUrl: string | null
 }
 
@@ -179,64 +189,132 @@ export function VersionTwoPage({
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label={t("fit.label")}
-              title={t("fit.title")}
+              label={t("problem.label")}
+              lead={t("problem.lead")}
+              title={t("problem.title")}
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 md:col-span-9 md:col-start-4 md:grid-cols-3">
-                <li className="border-t border-line-strong pt-5">
-                  <h3 className="type-title">{t("fit.redesign.title")}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                    {t("fit.redesign.description")}
-                  </p>
-                </li>
-                <li className="border-t border-line-strong pt-5">
-                  <h3 className="type-title">{t("fit.platform.title")}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                    {t("fit.platform.description")}
-                  </p>
-                </li>
-                <li className="border-t border-line-strong pt-5">
-                  <h3 className="type-title">{t("fit.connect.title")}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                    {t("fit.connect.description")}
-                  </p>
-                </li>
+                {problemKeys.map((key) => (
+                  <li className="border-t border-line-strong pt-5" key={key}>
+                    <h3 className="type-title">
+                      {t(`problem.${key}.name` as const)}
+                    </h3>
+                    <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
+                      {t(`problem.${key}.description` as const)}
+                    </p>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section-anchor bg-canvas" id="problem">
+      <section className="section-anchor bg-canvas" id="who-we-help">
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label={t("problem.label")}
-              lead={t("problem.lead")}
-              title={t("problem.title")}
+              label={t("practices.label")}
+              lead={t("practices.lead")}
+              title={t("practices.title")}
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ul className="md:col-span-9 md:col-start-4">
-                <li className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6">
-                  <h3 className="type-title md:col-span-3">{t("problem.follow.title")}</h3>
-                  <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
-                    {t("problem.follow.description")}
-                  </p>
-                </li>
-                <li className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6">
-                  <h3 className="type-title md:col-span-3">{t("problem.difficult.title")}</h3>
-                  <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
-                    {t("problem.difficult.description")}
-                  </p>
-                </li>
-                <li className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6">
-                  <h3 className="type-title md:col-span-3">{t("problem.carry.title")}</h3>
-                  <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
-                    {t("problem.carry.description")}
-                  </p>
-                </li>
+                {practices.map((practice) => (
+                  <li
+                    className="grid gap-4 border-t border-line py-7 first:border-ink md:grid-cols-9 md:gap-6"
+                    key={practice.key}
+                  >
+                    <h3 className="type-title md:col-span-3">
+                      {t(`practices.${practice.key}.name` as const)}
+                    </h3>
+                    <div className="md:col-span-6">
+                      <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground">
+                        {t(`practices.${practice.key}.description` as const)}
+                      </p>
+                      <p className="mt-3 max-w-[58ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
+                        {t(`practices.${practice.key}.examples` as const)}
+                      </p>
+                      <div className="mt-5">
+                        <PracticeInterestLink interest={practice.interest}>
+                          {t(`practices.${practice.key}.cta` as const)}
+                        </PracticeInterestLink>
+                      </div>
+                    </div>
+                  </li>
+                ))}
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-anchor" id="patterns">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label={t("patterns.label")}
+              lead={t("patterns.lead")}
+              title={t("patterns.title")}
+            />
+            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
+              <div className="md:col-span-9 md:col-start-4">
+                <ul>
+                  {patternKeys.map((key) => (
+                    <li
+                      className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6"
+                      key={key}
+                    >
+                      <h3 className="type-title md:col-span-3">
+                        {t(`patterns.${key}.name` as const)}
+                      </h3>
+                      <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
+                        {t(`patterns.${key}.description` as const)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-anchor bg-canvas" id="approach">
+        <div className="section-shell">
+          <div className="atlas-section">
+            <SectionHead
+              label={t("approach.label")}
+              lead={t("approach.lead")}
+              title={t("approach.title")}
+            />
+            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
+              <ol className="md:col-span-9 md:col-start-4">
+                {engagementSteps.map((step) => (
+                  <li
+                    className="grid gap-y-4 border-t border-line py-7 first:border-ink md:grid-cols-9 md:gap-x-6"
+                    key={step.number}
+                  >
+                    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 md:col-span-5">
+                      <span className="pt-0.5 text-sm font-medium text-signal-strong tabular-nums">
+                        {step.number}
+                      </span>
+                      <div>
+                        <h3 className="type-title">
+                          {t(`approach.${step.key}.title` as const)}
+                        </h3>
+                        <p className="mt-2 max-w-[54ch] text-base leading-[1.6] text-muted-foreground">
+                          {t(`approach.${step.key}.description` as const)}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="pl-14 text-lg leading-[1.3] font-medium tracking-[-0.015em] text-ink md:col-span-4 md:border-l md:border-line md:pl-6 md:text-[1.375rem] md:leading-[1.25] md:tracking-[-0.02em]">
+                      {t(`approach.${step.key}.decision` as const)}
+                    </p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
@@ -276,79 +354,6 @@ export function VersionTwoPage({
         </div>
       </section>
 
-      <section className="section-anchor bg-canvas" id="patterns">
-        <div className="section-shell">
-          <div className="atlas-section">
-            <SectionHead
-              label={t("patterns.label")}
-              lead={t("patterns.lead")}
-              title={t("patterns.title")}
-            />
-            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
-              <div className="md:col-span-9 md:col-start-4">
-                <ul>
-                  {patternKeys.map((key) => (
-                    <li
-                      className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6"
-                      key={key}
-                    >
-                      <h3 className="type-title md:col-span-3">
-                        {t(`patterns.${key}.name` as const)}
-                      </h3>
-                      <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
-                        {t(`patterns.${key}.description` as const)}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 border-t border-ink pt-6 text-base leading-[1.6] text-ink-soft">
-                  {t("patterns.closing")}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-anchor" id="approach">
-        <div className="section-shell">
-          <div className="atlas-section">
-            <SectionHead
-              label={t("approach.label")}
-              lead={t("approach.lead")}
-              title={t("approach.title")}
-            />
-            <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
-              <ol className="md:col-span-9 md:col-start-4">
-                {engagementSteps.map((step) => (
-                  <li
-                    className="grid gap-y-4 border-t border-line py-7 first:border-ink md:grid-cols-9 md:gap-x-6"
-                    key={step.number}
-                  >
-                    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 md:col-span-5">
-                      <span className="pt-0.5 text-sm font-medium text-signal-strong tabular-nums">
-                        {step.number}
-                      </span>
-                      <div>
-                        <h3 className="type-title">
-                          {t(`approach.${step.key}.title` as const)}
-                        </h3>
-                        <p className="mt-2 max-w-[54ch] text-base leading-[1.6] text-muted-foreground">
-                          {t(`approach.${step.key}.description` as const)}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="pl-14 text-lg leading-[1.3] font-medium tracking-[-0.015em] text-ink md:col-span-4 md:border-l md:border-line md:pl-6 md:text-[1.375rem] md:leading-[1.25] md:tracking-[-0.02em]">
-                      {t(`approach.${step.key}.decision` as const)}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="section-anchor plate" data-theme="ink" id="build-options">
         <div className="section-shell py-16 lg:py-24">
           <div>
@@ -382,15 +387,10 @@ export function VersionTwoPage({
                 </TrackedAnchor>
               </div>
             </div>
-            <ul className="mt-14 grid gap-x-6 gap-y-8 border-t border-ink-line pt-8 md:grid-cols-3 lg:mt-16">
-              {buildOptions.map((option) => (
-                <li key={option.number}>
-                  <h3 className="type-title">
-                    {t(`pilot.${option.key}.title` as const)}
-                  </h3>
-                  <p className="mt-1.5 text-[0.9375rem] leading-[1.6] text-on-ink-muted">
-                    {t(`pilot.${option.key}.description` as const)}
-                  </p>
+            <ul className="mt-14 grid gap-x-6 gap-y-3 border-t border-ink-line pt-8 text-[0.9375rem] leading-[1.6] text-on-ink-muted md:grid-cols-2 lg:mt-16">
+              {pilotScopeKeys.map((key) => (
+                <li className="border-b border-ink-line pb-3" key={key}>
+                  {t(`pilot.scope.${key}` as const)}
                 </li>
               ))}
             </ul>
@@ -458,6 +458,9 @@ export function VersionTwoPage({
               </h2>
               <p className="mt-6 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
                 {t("discuss.lead")}
+              </p>
+              <p className="mt-4 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
+                {t("discuss.reply")}
               </p>
               <p className="mt-10 border-t border-line pt-5 text-sm leading-[1.5] font-medium text-ink-soft">
                 {t("discuss.closing")}

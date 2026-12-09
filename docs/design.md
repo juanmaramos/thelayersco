@@ -260,9 +260,9 @@ There is no second kind of picture: no interface mock-ups and no sample document
 
 A text-led page on a 12-column grid. The homepage hero is the only place where type and picture overlap. After it, every section repeats one pattern: cobalt rule, side label at left, large heading and content at right. Rhythm comes from full-bleed cobalt bands separated by paper sections: on the homepage the hero, the pilot band and the footer; on an inner page one band and the footer. Columns of equal items are divided by vertical rules; rows by hairlines. Empty space is left empty.
 
-**Homepage order:** hero and outcomes, how it fits, built from real cases, what you get, where this applies, how we work, workflow pilot band, estimate, questions, get in touch.
+**Homepage order:** hero and outcomes, the problem, who we help, workflow examples, how we work, what you get, workflow pilot band, estimate, questions, get in touch.
 
-**Workflow-pilot page order:** paper hero, process before platform, build options band, before and after, good first workstreams, what we deliver, the four pilot steps, questions, discuss.
+**Workflow-pilot page order:** paper hero, process before platform, build options band, before and after, good first workflows, what we deliver, the four pilot steps, questions, discuss.
 
 **Talent page order:** paper hero, roles we help with (two groups, Technical and Business and operations, each under a small h3 label), how it works with a short enquiry form (no email address or mailto on the page); no cobalt band, print or animation. Reached from the footer only; `src/lib/talent.ts` holds the privacy, other-roles and indexing switches.
 
@@ -289,7 +289,7 @@ Do not add a long measurement lesson, duplicate step lists, an exhaustive servic
 ## Code
 
 - Framework-standard folders under `website/src/`: `app/` routes and global styles; `components/ui/` shadcn primitives only; `components/site/` header, footer and shared rows; `components/version-two/` the homepage; `components/workflow-launch/` the workflow-pilot page; `components/illustrations/prints/` the print component; `components/forms/` and `components/calculator/`; `lib/` configuration, analytics, validation.
-- `components/sections/`, `components/illustrations/casefile-illustrations.tsx`, `editorial-system-objects.tsx` and `operational-figures.tsx` belong to the retired direction and are not routed. Do not build on them.
+- The retired `components/sections/` and earlier illustration files have been deleted. `/v2`, `/v2/colorflow` and `/v2/still-life` redirect to `/`.
 - Server Components by default; client components only for interaction.
 - Do not make a generic `Card`. Extract a component only when meaning, behaviour and visual contract repeat.
 - When a token changes, change `design-system/handover/tokens.css` and this file together.
@@ -393,5 +393,5 @@ This block is a reading aid. The values that ship are in `design-system/handover
 
 ## Direction changes
 
-- **4 December 2026 — One Ink becomes canonical.** Approved by deployment. Cobalt on mist paper, one family, square and flat, dithered prints, no mock-ups. Decision table and Statement replace the last interface mock-ups. The workflow-pilot page follows the same system. Platform row carries one-colour vendor marks at the owner's request.
-- **Retired:** Operational Casefile (inline SVG casefiles, serif display, mono operational labels, ochre and green states) and, before it, Operational Blueprint. Their components remain in the repository unrouted; their rules no longer apply.
+- **4 December 2026 — One Ink becomes canonical.** Approved by deployment. Cobalt on mist paper, one family, square and flat, dithered prints, no mock-ups. Decision table and Statement replace the last interface mock-ups. The workflow-pilot page follows the same system. Platform row carries one-colour vendor marks at the owner's request. Brand permissions have not been requested; see `website/ASSET-LICENSES.md`.
+- **Retired:** Operational Casefile (inline SVG casefiles, serif display, mono operational labels, ochre and green states) and, before it, Operational Blueprint. Their components were deleted on 7 December 2026; their rules no longer apply.

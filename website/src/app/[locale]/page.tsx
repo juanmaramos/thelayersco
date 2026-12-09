@@ -10,5 +10,5 @@ export default async function Home({ params }: HomeProps) {
   const { locale: localeParam } = await params
   requireLocale(localeParam)
 
-  return <VersionTwoRoute heroBackground="solid" />
+  return <VersionTwoRoute />
 }

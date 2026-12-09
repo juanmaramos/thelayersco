@@ -42,6 +42,7 @@ describe("POST /api/estimate", () => {
         currency: "USD",
         email: "operator@example.com",
         hoursPerPersonPerWeek: 10,
+        marketing: true,
         name: "Ada",
         people: 6,
         website: "",
@@ -58,10 +59,10 @@ describe("POST /api/estimate", () => {
       "owner@example.com",
     ])
     expect(recipientBodies[0].text).toContain("$75,000")
-    expect(recipientBodies[0].text).toContain("Planning (50%")
+    expect(recipientBodies[0].text).toContain("Middle (50%")
     expect(recipientBodies[0].text).toContain("Discuss one workflow")
     expect(recipientBodies[0].html).toContain(
-      "Turn the number into a workflow decision."
+      "Want to check this against a real workflow?"
     )
     expect(recipientBodies[0].html).toContain(
       "utm_content=primary_cta#discuss"
@@ -73,7 +74,37 @@ describe("POST /api/estimate", () => {
     )
   })
 
-  it("does not send when the required preference is unchecked", async () => {
+  it("records no marketing preference when the optional box is unticked", async () => {
+    vi.stubEnv("RESEND_API_KEY", "test-key")
+    vi.stubEnv("EMAIL_FROM", "Layers <hello@thelayersco.com>")
+    vi.stubEnv("CONTACT_TO_EMAIL", "owner@example.com")
+    vi.stubEnv("NEXT_PUBLIC_CANONICAL_URL", "https://thelayersco.com")
+    const fetchMock = vi.fn().mockResolvedValue(deliveryResponse())
+    vi.stubGlobal("fetch", fetchMock)
+
+    const response = await POST(
+      request({
+        annualEmploymentCost: 100_000,
+        capacityReturnPercent: 50,
+        consent: true,
+        currency: "USD",
+        email: "operator@example.com",
+        hoursPerPersonPerWeek: 10,
+        name: "Ada",
+        people: 6,
+        website: "",
+      })
+    )
+
+    expect(response.status).toBe(200)
+    const internalBody = JSON.parse(String(fetchMock.mock.calls[1][1].body))
+    expect(internalBody.text).toContain("Marketing preference accepted: no")
+    const recipientBody = JSON.parse(String(fetchMock.mock.calls[0][1].body))
+    expect(recipientBody.text).not.toContain("occasional workflow insights")
+    expect(recipientBody.html).not.toContain("occasional workflow insights")
+  })
+
+  it("does not send without a request for the estimate", async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal("fetch", fetchMock)
 
@@ -135,6 +166,7 @@ describe("POST /api/estimate", () => {
         email: "operador@example.com",
         hoursPerPersonPerWeek: 10,
         locale: "es",
+        marketing: true,
         name: "Ada",
         people: 6,
         website: "",
@@ -150,15 +182,15 @@ describe("POST /api/estimate", () => {
       "Tu estimación de oportunidad de flujo de trabajo de Layers"
     )
     expect(recipient.text).toContain("Hola Ada,")
-    expect(recipient.text).toContain("Planificación (50% del esfuerzo")
+    expect(recipient.text).toContain("Media (50% del trabajo")
     expect(recipient.text).toContain("responde con «baja»")
     expect(recipient.text).toContain("https://thelayersco.com/es?utm_source")
     expect(recipient.text).toContain("https://thelayersco.com/es/privacy")
     expect(recipient.html).toContain('<html lang="es">')
     expect(recipient.html).toContain(
-      "Convierte la cifra en una decisión sobre el flujo de trabajo."
+      "¿Quieres comprobarlo con un flujo de trabajo real?"
     )
-    expect(recipient.html).not.toContain("Turn the number")
+    expect(recipient.html).not.toContain("Want to check this")
   })
 
   it("keeps the English email when Spanish is off, even if es is requested", async () => {

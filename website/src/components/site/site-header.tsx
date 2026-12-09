@@ -37,9 +37,9 @@ export function SiteHeader({
   const navItems = useMemo(
     () => [
       { label: t("nav.pilot"), href: "/workflow-pilot" },
-      { label: t("nav.build"), href: "/#deliverable" },
       { label: t("nav.examples"), href: "/#patterns" },
       { label: t("nav.howWeWork"), href: "/#approach" },
+      { label: t("nav.build"), href: "/#deliverable" },
     ],
     [t]
   )

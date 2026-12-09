@@ -36,7 +36,6 @@ import {
   calculateWorkflowOpportunity,
   type CapacityReturnPercent,
   DEFAULT_CAPACITY_RETURN_PERCENT,
-  getCapacityReturnScenario,
   HOURS_PER_WORKWEEK,
   isCapacityReturnPercent,
   WORKING_WEEKS_PER_YEAR,
@@ -81,7 +80,7 @@ export function WorkflowOpportunityCalculator({
   const [capacityReturnPercent, setCapacityReturnPercent] =
     useState<CapacityReturnPercent>(DEFAULT_CAPACITY_RETURN_PERCENT)
   const [showEmailForm, setShowEmailForm] = useState(false)
-  const [emailConsent, setEmailConsent] = useState(true)
+  const [marketingOptIn, setMarketingOptIn] = useState(false)
   const [emailStatus, setEmailStatus] = useState<string | null>(null)
   const [isEmailSending, setIsEmailSending] = useState(false)
   const [emailSent, setEmailSent] = useState(false)
@@ -105,7 +104,6 @@ export function WorkflowOpportunityCalculator({
       }),
     [annualEmploymentCost, capacityReturnPercent, hoursPerPersonPerWeek, people]
   )
-  const selectedScenario = getCapacityReturnScenario(capacityReturnPercent)
 
   const currencyFormatter = useMemo(
     () =>
@@ -173,18 +171,13 @@ export function WorkflowOpportunityCalculator({
     trackLandingEvent("cta_click", { location: "calculator_email_reveal" })
   }, [])
 
-  const handleEmailConsentChange = useCallback((checked: boolean) => {
-    setEmailConsent(checked)
-    setEmailStatus(null)
+  const handleMarketingOptInChange = useCallback((checked: boolean) => {
+    setMarketingOptIn(checked)
   }, [])
 
   const handleEmailSubmit = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault()
-
-      if (!emailConsent) {
-        return
-      }
 
       if (!emailEndpoint) {
         setEmailStatus(t("emailNotConnected"))
@@ -204,7 +197,8 @@ export function WorkflowOpportunityCalculator({
             name: String(formData.get("name") ?? ""),
             email: String(formData.get("email") ?? ""),
             website: String(formData.get("website") ?? ""),
-            consent: emailConsent,
+            consent: true,
+            marketing: marketingOptIn,
             currency,
             people,
             hoursPerPersonPerWeek,
@@ -232,8 +226,8 @@ export function WorkflowOpportunityCalculator({
       annualEmploymentCost,
       capacityReturnPercent,
       currency,
-      emailConsent,
       emailEndpoint,
+      marketingOptIn,
       hoursPerPersonPerWeek,
       locale,
       people,
@@ -391,12 +385,6 @@ export function WorkflowOpportunityCalculator({
           <p className="mt-7 max-w-[48ch] text-sm leading-6 text-muted-foreground">
             {t("disclaimer")}
           </p>
-          <p className="mt-3 max-w-[54ch] text-xs leading-5 text-muted-foreground">
-            {t("scenarioNote", {
-              scenario: t(`scenarios.${selectedScenario.key}.inline` as const),
-              percent: capacityReturnPercent,
-            })}
-          </p>
           <p className="mt-3 text-xs leading-5 text-muted-foreground">
             {t("method", {
               people,
@@ -430,9 +418,6 @@ export function WorkflowOpportunityCalculator({
                     {t("copyBody")}
                   </p>
                 </div>
-                <span className="text-xs text-muted-foreground">
-                  {t("noPaywall")}
-                </span>
               </div>
 
               <FieldGroup className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -464,9 +449,9 @@ export function WorkflowOpportunityCalculator({
 
               <Field className="mt-6" orientation="horizontal">
                 <Checkbox
-                  checked={emailConsent}
+                  checked={marketingOptIn}
                   id={estimateConsentId}
-                  onCheckedChange={handleEmailConsentChange}
+                  onCheckedChange={handleMarketingOptInChange}
                 />
                 <FieldLabel
                   className="max-w-[58ch] text-sm leading-6"
@@ -500,7 +485,7 @@ export function WorkflowOpportunityCalculator({
 
               <Button
                 className="mt-7 w-full sm:w-fit"
-                disabled={!emailConsent || isEmailSending || emailSent}
+                disabled={isEmailSending || emailSent}
                 size="cta"
                 type="submit"
               >

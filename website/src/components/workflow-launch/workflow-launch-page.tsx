@@ -20,6 +20,8 @@ const buildOptions = [
 ] as const
 
 const workstreamKeys = [
+  "employeeService",
+  "workforceData",
   "analysis",
   "research",
   "proposals",
@@ -28,21 +30,21 @@ const workstreamKeys = [
 
 const deliverableKeys = [
   "documented",
-  "package",
-  "sourceCode",
-  "connections",
+  "baseline",
+  "redesigned",
   "testCases",
   "humanReview",
-  "decisionLog",
-  "releaseHistory",
-  "documentation",
+  "deployment",
+  "errorAnalysis",
+  "productionScope",
+  "decision",
 ] as const
 
 const launchSteps = [
-  { key: "frame", number: "01" },
-  { key: "discover", number: "02" },
-  { key: "build", number: "03" },
-  { key: "prove", number: "04" },
+  { key: "pick", number: "01" },
+  { key: "follow", number: "02" },
+  { key: "redesign", number: "03" },
+  { key: "decide", number: "04" },
 ] as const
 
 const faqKeys = [
@@ -230,7 +232,7 @@ export function WorkflowLaunchPage({
         </div>
       </section>
 
-      <section className="section-anchor bg-canvas" id="workstreams">
+      <section className="section-anchor bg-canvas" id="good-first-workflows">
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
@@ -370,7 +372,7 @@ export function WorkflowLaunchPage({
               <WorkflowForm
                 contactEmail={contactEmail}
                 formEndpoint={formEndpoint}
-                initialPracticeInterest="professional-services"
+                initialPracticeInterest="general"
                 schedulingUrl={schedulingUrl}
               />
             </div>
