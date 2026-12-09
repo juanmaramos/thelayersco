@@ -93,7 +93,7 @@ export function WorkflowLaunchPage({
   formEndpoint,
   schedulingUrl,
 }: WorkflowLaunchPageProps) {
-  const t = useTranslations("pilot")
+  const t = useTranslations("workflowPilot")
   const nowrap = (chunks: React.ReactNode) => (
     <span className="whitespace-nowrap">{chunks}</span>
   )

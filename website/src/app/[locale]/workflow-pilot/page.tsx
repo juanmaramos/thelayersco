@@ -18,7 +18,7 @@ export async function generateMetadata({
   params,
 }: WorkflowPilotProps): Promise<Metadata> {
   const locale = requireLocale((await params).locale)
-  const t = await getTranslations({ locale, namespace: "meta.pilot" })
+  const t = await getTranslations({ locale, namespace: "metadata.pilot" })
   const title = t("title")
   const description = t("description")
   const path = "/workflow-pilot"

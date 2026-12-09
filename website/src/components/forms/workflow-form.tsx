@@ -55,7 +55,7 @@ export function WorkflowForm({
   initialPracticeInterest = "general",
   schedulingUrl,
 }: WorkflowFormProps) {
-  const t = useTranslations("form")
+  const t = useTranslations("forms")
   const tCommon = useTranslations("common")
   const locale = useLocale()
   const [values, setValues] = useState<WorkflowFormValues>(() => ({

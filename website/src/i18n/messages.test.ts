@@ -75,8 +75,8 @@ describe("message catalogs", () => {
   it("keeps skill and plugin in English in the Spanish copy", () => {
     expect(esFlat["home.pilot.skill.title"]).toBe("Skill")
     expect(esFlat["home.pilot.plugin.title"]).toBe("Plugin")
-    expect(esFlat["pilot.build.skill.name"]).toBe("Skill")
-    expect(esFlat["pilot.build.plugin.name"]).toBe("Plugin")
+    expect(esFlat["workflowPilot.build.skill.name"]).toBe("Skill")
+    expect(esFlat["workflowPilot.build.plugin.name"]).toBe("Plugin")
   })
 
   it("addresses the reader as tú, never usted", () => {

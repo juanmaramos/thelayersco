@@ -55,18 +55,18 @@ describe("validateWorkflowForm with translated messages", () => {
     expect(
       validateWorkflowForm(
         { ...validValues, email: " ", workflow: " " },
-        es.form.errors
+        es.forms.errors
       )
     ).toEqual({
-      email: es.form.errors.emailRequired,
-      workflow: es.form.errors.workflowRequired,
+      email: es.forms.errors.emailRequired,
+      workflow: es.forms.errors.workflowRequired,
     })
     expect(
       validateWorkflowForm(
         { ...validValues, email: "not-an-email" },
-        es.form.errors
+        es.forms.errors
       )
-    ).toEqual({ email: es.form.errors.emailInvalid })
+    ).toEqual({ email: es.forms.errors.emailInvalid })
   })
 })
 

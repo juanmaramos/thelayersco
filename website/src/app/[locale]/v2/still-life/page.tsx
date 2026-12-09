@@ -1,16 +1,26 @@
 import type { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 
 import { requireLocale } from "@/i18n/server"
 import { VersionTwoRoute } from "@/components/version-two/version-two-route"
 import { siteConfig } from "@/lib/site-config"
 
-export const metadata: Metadata = {
-  title: `${siteConfig.companyName} — Archived still-life comparison`,
-  description: "Archived visual comparison route for the stale still-life direction.",
-  robots: {
-    index: false,
-    follow: false,
-  },
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const locale = requireLocale((await params).locale)
+  const t = await getTranslations({ locale, namespace: "metadata.stillLife" })
+
+  return {
+    title: t("title", { company: siteConfig.companyName }),
+    description: t("description"),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  }
 }
 
 export default async function VersionTwoStillLife({

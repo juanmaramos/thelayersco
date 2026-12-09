@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 import { enabledLocales, openGraphLocales, type Locale } from "./config"
-import { alt as socialImageAlt } from "@/app/opengraph-image"
 import { buildLanguageAlternates, localizedUrl } from "./href"
+import { catalogs } from "./messages"
 
 /**
  * Canonical URL plus hreflang alternates for an unprefixed internal `path`.
@@ -39,20 +39,26 @@ export function openGraphLocale(locale: Locale): { locale?: string } {
 }
 
 /**
- * The social images are file-based routes at the app root (/opengraph-image,
- * /twitter-image). Pages under [locale] define their own openGraph/twitter
- * fields, which replace the inherited file images, so the images are named
- * explicitly. The artwork is English-only, so its alt text is too.
+ * The English social images are file-based routes at the app root
+ * (/opengraph-image, /twitter-image). Pages under [locale] define their own
+ * openGraph/twitter fields, which replace the inherited file images, so the
+ * images are named explicitly. Other languages get an image with translated
+ * text from /social-image/<locale>.
  */
-export function socialImages(kind: "openGraph" | "twitter") {
-  const route = kind === "openGraph" ? "/opengraph-image" : "/twitter-image"
+export function socialImages(kind: "openGraph" | "twitter", locale: Locale) {
+  const url =
+    locale === "en"
+      ? kind === "openGraph"
+        ? "/opengraph-image"
+        : "/twitter-image"
+      : `/social-image/${locale}`
 
   return [
     {
-      url: route,
+      url,
       width: 1200,
       height: 630,
-      alt: socialImageAlt,
+      alt: catalogs[locale].social.alt,
       type: "image/png",
     },
   ]

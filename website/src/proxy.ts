@@ -6,8 +6,8 @@ export const proxy = createMiddleware(routing)
 
 export const config = {
   // Skip API routes, Next internals, files with an extension and the
-  // extensionless metadata image routes (icons and social images).
+  // extensionless metadata image routes (icons and social images, including /social-image/<locale>).
   matcher: [
-    "/((?!api|_next|_vercel|icon|apple-icon|opengraph-image|twitter-image|.*\\..*).*)",
+    "/((?!api|_next|_vercel|icon|apple-icon|opengraph-image|twitter-image|social-image|.*\\..*).*)",
   ],
 }

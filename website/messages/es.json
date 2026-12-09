@@ -1,5 +1,5 @@
 {
-  "meta": {
+  "metadata": {
     "home": {
       "title": "{company} — Convierte los flujos de trabajo manuales en sistemas en producción",
       "description": "Layers rediseña flujos de trabajo empresariales recurrentes y construye sistemas con IA que los equipos pueden controlar y medir."
@@ -7,6 +7,10 @@
     "pilot": {
       "title": "Piloto de flujo de trabajo — Un flujo de trabajo, probado con tus casos reales",
       "description": "Un piloto de 4–6 semanas que convierte una línea de trabajo repetible en una skill o un plugin de IA que funcione, probado con tus casos reales y que termina con un go o no-go claro para producción."
+    },
+    "stillLife": {
+      "title": "{company} — Comparación archivada de naturaleza muerta",
+      "description": "Ruta archivada de comparación visual para la dirección de naturaleza muerta descartada."
     }
   },
   "common": {
@@ -247,7 +251,7 @@
       "closing": "Un flujo de trabajo. Una situación de partida. Un resultado medible."
     }
   },
-  "pilot": {
+  "workflowPilot": {
     "hero": {
       "label": "Piloto de flujo de trabajo de Layers",
       "title": "Convierte una línea de trabajo repetible en una skill o un plugin de IA que funcione.",
@@ -382,7 +386,7 @@
       "closing": "Empieza por el trabajo. Después decide qué construir."
     }
   },
-  "form": {
+  "forms": {
     "errors": {
       "emailRequired": "Introduce tu correo electrónico de trabajo.",
       "emailInvalid": "Introduce un correo electrónico de trabajo válido.",
@@ -500,5 +504,13 @@
       "unsubscribeText": "Para dejar de recibir ideas ocasionales sobre flujos de trabajo, responde con «baja».",
       "unsubscribeHtml": "Para dejar de recibir ideas ocasionales sobre flujos de trabajo, responde con «baja»."
     }
+  },
+  "social": {
+    "alt": "Layers — Convierte los flujos de trabajo manuales en sistemas en producción",
+    "title": "Convierte los flujos de trabajo manuales en sistemas en producción.",
+    "tagline": "Transformación e implementación de flujos de trabajo."
+  },
+  "notFound": {
+    "title": "No se ha encontrado esta página."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "meta": {
+  "metadata": {
     "home": {
       "title": "{company} — Turn manual workflows into production systems",
       "description": "Layers redesigns recurring business workflows and builds AI-enabled systems that teams can control and measure."
@@ -7,6 +7,10 @@
     "pilot": {
       "title": "Workflow pilot — One workflow, tested on your real cases",
       "description": "A 4–6 week pilot that turns one repeatable workstream into a working AI skill or plugin, tested on your real cases and ending in a clear go or no-go for production."
+    },
+    "stillLife": {
+      "title": "{company} — Archived still-life comparison",
+      "description": "Archived visual comparison route for the stale still-life direction."
     }
   },
   "common": {
@@ -247,7 +251,7 @@
       "closing": "One workflow. One baseline. One measurable result."
     }
   },
-  "pilot": {
+  "workflowPilot": {
     "hero": {
       "label": "Workflow pilot by Layers",
       "title": "Turn one repeatable workstream into a working AI skill or plugin.",
@@ -382,7 +386,7 @@
       "closing": "Start with the work. Then decide what to build."
     }
   },
-  "form": {
+  "forms": {
     "errors": {
       "emailRequired": "Enter your work email.",
       "emailInvalid": "Enter a valid work email.",
@@ -500,5 +504,13 @@
       "unsubscribeText": "To stop occasional workflow insights, reply with unsubscribe.",
       "unsubscribeHtml": "To stop occasional workflow insights, reply with “unsubscribe.”"
     }
+  },
+  "social": {
+    "alt": "Layers — Turn manual workflows into production systems",
+    "title": "Turn manual workflows into production systems.",
+    "tagline": "Workflow transformation and implementation."
+  },
+  "notFound": {
+    "title": "This page could not be found."
   }
 }

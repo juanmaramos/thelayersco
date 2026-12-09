@@ -33,7 +33,7 @@ export async function generateMetadata({
     return {}
   }
 
-  const t = await getTranslations({ locale, namespace: "meta.home" })
+  const t = await getTranslations({ locale, namespace: "metadata.home" })
   const title = t("title", { company: siteConfig.companyName })
   const description = t("description")
 
@@ -48,14 +48,14 @@ export async function generateMetadata({
       siteName: siteConfig.companyName,
       type: "website",
       url: pageUrl(siteConfig.canonicalUrl, "/", locale),
-      images: socialImages("openGraph"),
+      images: socialImages("openGraph", locale),
       ...openGraphLocale(locale),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: socialImages("twitter"),
+      images: socialImages("twitter", locale),
     },
     robots: siteConfig.releaseReady
       ? { index: true, follow: true }
