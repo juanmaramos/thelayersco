@@ -15,7 +15,7 @@ function releaseEnv(flag: string) {
 }
 
 describe("sitemap", () => {
-  it("lists the four English URLs, unchanged and without alternates, while Spanish is off", async () => {
+  it("lists the five English URLs, unchanged and without alternates, while Spanish is off", async () => {
     releaseEnv("")
     const { default: sitemap } = await import("./sitemap")
 
@@ -24,6 +24,7 @@ describe("sitemap", () => {
       "https://thelayersco.com/workflow-pilot",
       "https://thelayersco.com/privacy",
       "https://thelayersco.com/terms",
+      "https://thelayersco.com/talent",
     ])
     expect(sitemap().some((entry) => "alternates" in entry)).toBe(false)
   })
@@ -40,6 +41,8 @@ describe("sitemap", () => {
       "https://thelayersco.com/es/workflow-pilot",
       "https://thelayersco.com/privacy",
       "https://thelayersco.com/terms",
+      "https://thelayersco.com/talent",
+      "https://thelayersco.com/es/talent",
     ])
     expect(entries[1].alternates?.languages).toEqual({
       en: "https://thelayersco.com/",
