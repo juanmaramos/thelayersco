@@ -72,6 +72,8 @@ const emailDeliveryReady = Boolean(
 )
 const formEndpoint =
   configuredFormEndpoint ?? (emailDeliveryReady ? "/api/contact" : null)
+// The Talent enquiry form always posts to this site's own route.
+const talentEndpoint = emailDeliveryReady ? "/api/talent" : null
 const estimateEndpoint =
   configuredEstimateEndpoint ?? (emailDeliveryReady ? "/api/estimate" : null)
 const analyticsReady = Boolean(
@@ -84,6 +86,7 @@ export const siteConfig = {
   contactEmail: readValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   formEndpoint,
   estimateEndpoint,
+  talentEndpoint,
   privacyUrl: configuredPrivacyUrl ?? "/privacy",
   termsUrl: configuredTermsUrl ?? "/terms",
   schedulingUrl: readUrl(process.env.NEXT_PUBLIC_SCHEDULING_URL),

@@ -4,7 +4,6 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { TalentPage } from "@/components/talent/talent-page"
 import { siteConfig } from "@/lib/site-config"
-import { talentContactHref } from "@/lib/talent"
 
 export function TalentRoute() {
   const t = useTranslations("footer")
@@ -21,13 +20,13 @@ export function TalentRoute() {
       </a>
       <SiteHeader
         companyName={siteConfig.companyName}
-        ctaHref={talentContactHref(tTalent("contactSubject"))}
+        ctaHref="#enquiry"
         ctaLabel={tTalent("cta")}
       />
       <TalentPage />
       <SiteFooter
         companyName={siteConfig.companyName}
-        contactEmail={siteConfig.contactEmail}
+        contactEmail={null}
         navigationLinks={[
           { label: t("home"), href: "/" },
           { label: t("faq"), href: "/#faq" },

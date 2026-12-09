@@ -420,7 +420,13 @@
       "three": "Tú decides a quién contratar."
     },
     "cta": "Cuéntanos qué puesto buscas",
-    "contactSubject": "Consulta sobre un puesto",
+    "form": {
+      "email": "Correo electrónico profesional",
+      "company": "Empresa",
+      "role": "El puesto que necesitas cubrir",
+      "roleRequired": "Describe el puesto que necesitas cubrir.",
+      "success": "Gracias. Te responderemos por correo."
+    },
     "smallPrint": "Cómo tratamos tus datos: <link>thelayersco.com/privacy#talent</link>"
   },
   "forms": {

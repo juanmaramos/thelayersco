@@ -420,7 +420,13 @@
       "three": "You decide who to hire."
     },
     "cta": "Tell us about a role",
-    "contactSubject": "Role enquiry",
+    "form": {
+      "email": "Work email",
+      "company": "Company",
+      "role": "The role you need to fill",
+      "roleRequired": "Describe the role you need to fill.",
+      "success": "Thanks. We will reply by email."
+    },
     "smallPrint": "How we handle your data: <link>thelayersco.com/privacy#talent</link>"
   },
   "forms": {

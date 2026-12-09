@@ -30,6 +30,8 @@ export const defaultWorkflowFormMessages: WorkflowFormMessages = {
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+export const isValidEmail = (value: string) => emailPattern.test(value.trim())
+
 export function validateWorkflowForm(
   values: WorkflowFormValues,
   messages: WorkflowFormMessages = defaultWorkflowFormMessages

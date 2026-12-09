@@ -1,11 +1,9 @@
 import { useLocale, useTranslations } from "next-intl"
 
-import { TrackedAnchor } from "@/components/site/tracked-anchor"
-import { buttonVariants } from "@/components/ui/button"
+import { TalentForm } from "@/components/talent/talent-form"
 import { localizeHref } from "@/i18n/href"
 import { siteConfig } from "@/lib/site-config"
-import { talentConfig, talentContactHref } from "@/lib/talent"
-import { cn } from "@/lib/utils"
+import { talentConfig } from "@/lib/talent"
 
 const roleGroups = [
   {
@@ -123,26 +121,11 @@ export function TalentPage() {
                   ))}
                 </ol>
 
-                <div className="mt-10 flex flex-col gap-3 border-t border-ink pt-6 sm:flex-row sm:items-center sm:gap-6">
-                  <TrackedAnchor
-                    className={cn(
-                      buttonVariants({ size: "cta" }),
-                      "w-full sm:w-auto"
-                    )}
-                    eventName="cta_click"
-                    eventProperties={{ location: "talent_page" }}
-                    href={talentContactHref(t("contactSubject"))}
-                  >
-                    {t("cta")}
-                  </TrackedAnchor>
-                  {talentConfig.contactUrlOverride === null ? (
-                    <a
-                      className={buttonVariants({ size: "text", variant: "link" })}
-                      href={`mailto:${talentConfig.contactEmail}`}
-                    >
-                      {talentConfig.contactEmail}
-                    </a>
-                  ) : null}
+                <div
+                  className="mt-10 scroll-mt-24 border-t border-ink pt-6"
+                  id="enquiry"
+                >
+                  <TalentForm endpoint={siteConfig.talentEndpoint} />
                 </div>
 
                 {showSmallPrint ? (

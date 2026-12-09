@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest"
 import en from "../../messages/en.json"
 import es from "../../messages/es.json"
 import sitemap from "@/app/sitemap"
-import { talentConfig, talentContactHref } from "@/lib/talent"
+import { talentConfig } from "@/lib/talent"
+import { validateTalentForm } from "@/lib/talent-form"
 
 const source = (path: string) =>
   readFileSync(join(process.cwd(), path), "utf8")
@@ -42,7 +43,7 @@ const talentStrings = (talent: (typeof catalogs)["en"]["talent"]) => [
   talent.howHeading,
   ...Object.values(talent.steps),
   talent.cta,
-  talent.contactSubject,
+  ...Object.values(talent.form),
   talent.smallPrint,
 ]
 
@@ -75,10 +76,33 @@ describe("talent page catalog", () => {
 })
 
 describe("talent config", () => {
-  it("builds a mailto link to the talent mailbox with the subject", () => {
-    expect(talentContactHref("x")).toMatch(
-      /^mailto:talent@thelayersco\.com\?subject=/
+  it("puts no email address or mailto link in the catalogs or the page", () => {
+    for (const catalog of [en, es]) {
+      const text = talentStrings(catalog.talent).join("\n")
+      expect(text).not.toMatch(/[@＠]/)
+    }
+
+    for (const path of [
+      "src/components/talent/talent-page.tsx",
+      "src/components/talent/talent-route.tsx",
+      "src/components/talent/talent-form.tsx",
+      "src/lib/talent.ts",
+    ]) {
+      expect(source(path)).not.toMatch(/mailto:|[@＠]thelayersco/)
+    }
+  })
+
+  it("keeps the site email out of the talent page footer", () => {
+    expect(source("src/components/talent/talent-route.tsx")).toContain(
+      "contactEmail={null}"
     )
+  })
+
+  it("jumps the header button to the enquiry form", () => {
+    expect(source("src/components/talent/talent-route.tsx")).toContain(
+      'ctaHref="#enquiry"'
+    )
+    expect(source("src/components/talent/talent-page.tsx")).toContain('id="enquiry"')
   })
 
   it("only shows a privacy link once the privacy page has a #talent section", () => {
@@ -102,5 +126,28 @@ describe("talent config", () => {
       expect(sitemap().some((entry) => entry.url.includes("/talent"))).toBe(false)
       expect(source("src/app/[locale]/talent/page.tsx")).toContain("index: false")
     }
+  })
+})
+
+describe("talent form validation", () => {
+  const messages = {
+    emailRequired: "email required",
+    emailInvalid: "email invalid",
+    roleRequired: "role required",
+  }
+
+  it("requires a valid work email and a role, and treats the company as optional", () => {
+    expect(
+      validateTalentForm({ email: "", company: "", role: "" }, messages)
+    ).toEqual({ email: "email required", role: "role required" })
+    expect(
+      validateTalentForm({ email: "nope", company: "", role: "A role" }, messages)
+    ).toEqual({ email: "email invalid" })
+    expect(
+      validateTalentForm(
+        { email: "a@example.com", company: "", role: "A role" },
+        messages
+      )
+    ).toEqual({})
   })
 })
