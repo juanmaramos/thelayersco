@@ -393,10 +393,26 @@
     "body": "A workflow only improves if someone owns it. Once a system is in production, someone has to run it, check it and keep improving it. We help you find those people.",
     "rolesHeading": "Roles we help with",
     "roles": {
-      "workflow": "Workflow and operations owners",
-      "automation": "Automation and AI engineers",
-      "data": "Data and evaluation roles",
-      "peopleOps": "People-operations and HR-technology roles"
+      "technical": {
+        "label": "Technical",
+        "items": {
+          "ai": "AI and machine-learning engineers",
+          "automation": "Automation and integration engineers",
+          "data": "Data engineers, analysts and evaluation roles",
+          "software": "Software, platform and security engineers"
+        }
+      },
+      "business": {
+        "label": "Business and operations",
+        "items": {
+          "workflow": "Workflow and operations owners",
+          "peopleOps": "People-operations and HR-technology roles",
+          "product": "Product and project managers",
+          "finance": "Finance and revenue-operations analysts",
+          "customer": "Customer success and support leads",
+          "risk": "Risk, compliance and AI-governance roles"
+        }
+      }
     },
     "otherRolesNote": "We also take on other roles when a client asks.",
     "howHeading": "How it works",

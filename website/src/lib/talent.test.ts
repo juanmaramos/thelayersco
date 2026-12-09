@@ -34,7 +34,10 @@ const talentStrings = (talent: (typeof catalogs)["en"]["talent"]) => [
   talent.headline,
   talent.body,
   talent.rolesHeading,
-  ...Object.values(talent.roles),
+  talent.roles.technical.label,
+  ...Object.values(talent.roles.technical.items),
+  talent.roles.business.label,
+  ...Object.values(talent.roles.business.items),
   talent.otherRolesNote,
   talent.howHeading,
   ...Object.values(talent.steps),
@@ -44,10 +47,12 @@ const talentStrings = (talent: (typeof catalogs)["en"]["talent"]) => [
 ]
 
 describe("talent page catalog", () => {
-  it("has the same keys in English and Spanish, with four roles and three steps", () => {
+  it("has the same keys in English and Spanish, with four technical roles, six business roles and three steps", () => {
     expect(Object.keys(es.talent).sort()).toEqual(Object.keys(en.talent).sort())
-    expect(Object.keys(en.talent.roles)).toHaveLength(4)
-    expect(Object.keys(es.talent.roles)).toHaveLength(4)
+    for (const catalog of [en, es]) {
+      expect(Object.keys(catalog.talent.roles.technical.items)).toHaveLength(4)
+      expect(Object.keys(catalog.talent.roles.business.items)).toHaveLength(6)
+    }
     expect(Object.keys(en.talent.steps)).toHaveLength(3)
     expect(Object.keys(es.talent.steps)).toHaveLength(3)
   })

@@ -7,7 +7,28 @@ import { siteConfig } from "@/lib/site-config"
 import { talentConfig, talentContactHref } from "@/lib/talent"
 import { cn } from "@/lib/utils"
 
-const roleKeys = ["workflow", "automation", "data", "peopleOps"] as const
+const roleGroups = [
+  {
+    label: "roles.technical.label",
+    items: [
+      "roles.technical.items.ai",
+      "roles.technical.items.automation",
+      "roles.technical.items.data",
+      "roles.technical.items.software",
+    ],
+  },
+  {
+    label: "roles.business.label",
+    items: [
+      "roles.business.items.workflow",
+      "roles.business.items.peopleOps",
+      "roles.business.items.product",
+      "roles.business.items.finance",
+      "roles.business.items.customer",
+      "roles.business.items.risk",
+    ],
+  },
+] as const
 
 const stepKeys = [
   { key: "one", number: "01" },
@@ -45,16 +66,25 @@ export function TalentPage() {
                 {t("rolesHeading")}
               </h2>
               <div className="md:col-span-9">
-                <ul>
-                  {roleKeys.map((key) => (
-                    <li
-                      className="border-t border-line py-4 type-title first:border-t-0 first:pt-0"
-                      key={key}
-                    >
-                      {t(`roles.${key}` as const)}
-                    </li>
+                <div className="flex flex-col gap-10">
+                  {roleGroups.map((group) => (
+                    <div key={group.label}>
+                      <h3 className="side-label mb-4">
+                        {t(group.label)}
+                      </h3>
+                      <ul>
+                        {group.items.map((item) => (
+                          <li
+                            className="border-t border-line py-4 type-title first:border-t-0 first:pt-0"
+                            key={item}
+                          >
+                            {t(item)}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </ul>
+                </div>
                 {talentConfig.showOtherRolesNote ? (
                   <p className="mt-6 max-w-[58ch] text-base leading-[1.6] text-muted-foreground">
                     {t("otherRolesNote")}

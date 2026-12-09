@@ -393,10 +393,26 @@
     "body": "Un proceso solo mejora si alguien se hace cargo de él. Cuando un sistema ya está en producción, alguien tiene que manejarlo, revisarlo y seguir mejorándolo. Te ayudamos a encontrar a esas personas.",
     "rolesHeading": "Perfiles con los que te ayudamos",
     "roles": {
-      "workflow": "Responsables de procesos y operaciones",
-      "automation": "Ingenieros de automatización y de IA",
-      "data": "Perfiles de datos y evaluación",
-      "peopleOps": "Perfiles de operaciones de personas y tecnología de RR. HH."
+      "technical": {
+        "label": "Técnicos",
+        "items": {
+          "ai": "Ingenieros de IA y de aprendizaje automático",
+          "automation": "Ingenieros de automatización e integración",
+          "data": "Perfiles de datos: ingenieros, analistas y evaluación",
+          "software": "Ingenieros de software, plataforma y seguridad"
+        }
+      },
+      "business": {
+        "label": "Negocio y operaciones",
+        "items": {
+          "workflow": "Responsables de procesos y operaciones",
+          "peopleOps": "Perfiles de operaciones de personas y tecnología de RR. HH.",
+          "product": "Responsables de producto y de proyectos",
+          "finance": "Analistas de finanzas y de operaciones de ingresos",
+          "customer": "Responsables de éxito de cliente y soporte",
+          "risk": "Perfiles de riesgos, cumplimiento y gobierno de la IA"
+        }
+      }
     },
     "otherRolesNote": "También buscamos otros perfiles si un cliente nos lo pide.",
     "howHeading": "Cómo trabajamos",
