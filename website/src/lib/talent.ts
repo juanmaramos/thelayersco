@@ -5,6 +5,6 @@ export const talentConfig = {
   // small-print link stays off until it does. Do not set this before then.
   privacyHref: null as string | null,
   showOtherRolesNote: false,
-  // Noindex, no sitemap entry until Juan approves the page for search.
-  indexable: false,
+  // Indexed and listed in the sitemap (Juan, 9 December 2026).
+  indexable: true,
 } as const
