@@ -1,3 +1,8 @@
+import { defaultLocale } from "@/i18n/config"
+import {
+  getApiTranslator,
+  resolveRequestLocale,
+} from "@/lib/server/locale"
 import {
   escapeHtml,
   getEmailDeliveryConfig,
@@ -25,12 +30,15 @@ function readString(value: unknown, maxLength: number) {
 }
 
 export async function POST(request: Request) {
+  // Until the body is read, the page language comes from the Referer.
+  let t = getApiTranslator(resolveRequestLocale(request))
+
   if (!isSameOriginRequest(request)) {
-    return Response.json({ error: "Request origin was not accepted." }, { status: 403 })
+    return Response.json({ error: t("originRejected") }, { status: 403 })
   }
 
   if (requestBodyIsTooLarge(request)) {
-    return Response.json({ error: "Request is too large." }, { status: 413 })
+    return Response.json({ error: t("tooLarge") }, { status: 413 })
   }
 
   let body: Record<string, unknown>
@@ -38,8 +46,11 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as Record<string, unknown>
   } catch {
-    return Response.json({ error: "Request body is invalid." }, { status: 400 })
+    return Response.json({ error: t("invalidBody") }, { status: 400 })
   }
+
+  const locale = resolveRequestLocale(request, body.locale)
+  t = getApiTranslator(locale)
 
   if (readString(body.website, 200)) {
     return Response.json({ ok: true })
@@ -58,13 +69,13 @@ export async function POST(request: Request) {
   const errors = validateWorkflowForm(values)
 
   if (Object.keys(errors).length > 0) {
-    return Response.json({ error: "Check the required fields." }, { status: 400 })
+    return Response.json({ error: t("checkRequiredFields") }, { status: 400 })
   }
 
   const config = getEmailDeliveryConfig()
 
   if (!config) {
-    return Response.json({ error: "Email delivery is not configured." }, { status: 503 })
+    return Response.json({ error: t("emailNotConfigured") }, { status: 503 })
   }
 
   const normalized = normalizeWorkflowForm(values)
@@ -80,6 +91,7 @@ export async function POST(request: Request) {
     `Organization: ${organizationLabel}`,
     `Role: ${roleLabel}`,
     `Practice interest: ${normalized.practiceInterest}`,
+    ...(locale === defaultLocale ? [] : [`Page language: ${locale}`]),
     "",
     "Workflow:",
     normalized.workflow,
@@ -90,6 +102,7 @@ export async function POST(request: Request) {
     <p><strong>Organization:</strong> ${escapeHtml(organizationLabel)}</p>
     <p><strong>Role:</strong> ${escapeHtml(roleLabel)}</p>
     <p><strong>Practice interest:</strong> ${escapeHtml(normalized.practiceInterest)}</p>
+    ${locale === defaultLocale ? "" : `<p><strong>Page language:</strong> ${escapeHtml(locale)}</p>`}
     <h2>Workflow</h2>
     <p>${escapeHtml(normalized.workflow).replaceAll("\n", "<br />")}</p>
   `
@@ -103,7 +116,7 @@ export async function POST(request: Request) {
       to: config.internalRecipient,
     })
   } catch {
-    return Response.json({ error: "Email could not be delivered." }, { status: 502 })
+    return Response.json({ error: t("emailNotDelivered") }, { status: 502 })
   }
 
   return Response.json({ ok: true })

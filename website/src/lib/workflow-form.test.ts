@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 
+import es from "../../messages/es.json"
 import {
   normalizeWorkflowForm,
   validateWorkflowForm,
@@ -46,6 +47,26 @@ describe("validateWorkflowForm", () => {
     expect(
       validateWorkflowForm({ ...validValues, email: "not-an-email" })
     ).toEqual({ email: "Enter a valid work email." })
+  })
+})
+
+describe("validateWorkflowForm with translated messages", () => {
+  it("returns the Spanish messages when given the Spanish catalog", () => {
+    expect(
+      validateWorkflowForm(
+        { ...validValues, email: " ", workflow: " " },
+        es.forms.errors
+      )
+    ).toEqual({
+      email: es.forms.errors.emailRequired,
+      workflow: es.forms.errors.workflowRequired,
+    })
+    expect(
+      validateWorkflowForm(
+        { ...validValues, email: "not-an-email" },
+        es.forms.errors
+      )
+    ).toEqual({ email: es.forms.errors.emailInvalid })
   })
 })
 

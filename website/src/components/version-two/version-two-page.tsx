@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl"
+
 import { WorkflowOpportunityCalculator } from "@/components/calculator/workflow-opportunity-calculator"
 import { WorkflowForm } from "@/components/forms/workflow-form"
 import { DitherPrint } from "@/components/illustrations/prints/dither-print"
@@ -16,182 +18,51 @@ import { cn } from "@/lib/utils"
 // Held: prior-employment proof line. Do not enable until the founder, employer,
 // IP and confidentiality check is recorded (LayerOS
 // company/decisions/2026-12-07-website-direction-and-pilot-naming.md).
+// Copy lives in home.teamProof.
 const SHOW_TEAM_PROOF_LINE = false
-const teamProofLine =
-  "Our team has built the connectors that put millions of records and proprietary methodology to work for global insurance, human-capital and consulting organisations across the US and Europe, opening new analytics and new products for market."
 
-const problemBlocks = [
-  {
-    name: "The whole team's process",
-    description:
-      "One person working faster does not fix a slow handoff. The process has to change.",
-  },
-  {
-    name: "Tested on real cases",
-    description:
-      "A demo that handles easy examples is not ready for real cases, exceptions, and review.",
-  },
-  {
-    name: "Measured against a baseline",
-    description: "Without a baseline, nobody can say what improved.",
-  },
-] as const
+const problemKeys = ["process", "tested", "baseline"] as const
 
 const practices = [
-  {
-    name: "People and Workforce operations",
-    description:
-      "Cut the preparation and coordination work for HR and workforce teams. People still make every material decision.",
-    examples:
-      "Employee-service case preparation, workforce-data preparation, policy lookup with cited sources.",
-    interest: "people-workforce",
-    cta: "Discuss a People and Workforce workflow",
-  },
-  {
-    name: "Professional-services delivery",
-    description:
-      "Speed up research, analysis, and client deliverables. Experts still make the judgment calls.",
-    examples:
-      "Evidence and research assembly, methodology-to-deliverable production, recurring reporting and quality review.",
-    interest: "professional-services",
-    cta: "Discuss a delivery workflow",
-  },
+  { key: "people", interest: "people-workforce" },
+  { key: "services", interest: "professional-services" },
 ] as const
 
-const pilotScope = [
-  "A baseline of how the workflow performs today",
-  "A redesigned workflow",
-  "A working version tested on representative cases",
-  "A human-review and exception model",
-  "A deployment and security path",
-  "Production scope, a recommendation, and a go or no-go",
-] as const
+const outcomeKeys = ["lessWaiting", "judgment", "room", "effort"] as const
 
-const outcomes = [
-  {
-    name: "Less waiting",
-    description: "Move work through review and approval sooner.",
-  },
-  {
-    name: "More time for judgment",
-    description: "Take preparation and repeat handling off experts' plates.",
-  },
-  {
-    name: "Room for more work",
-    description: "Increase output without adding more manual coordination.",
-  },
-  {
-    name: "Lower effort per case",
-    description: "Reduce the work behind each completed case or deliverable.",
-  },
-] as const
+const deliverableKeys = ["method", "roles", "team"] as const
 
-const deliverables = [
-  {
-    name: "Your method, written down so the system can follow it",
-    description:
-      "Only the information this workflow needs, with an owner who keeps it current.",
-  },
-  {
-    name: "AI and software, each with a role",
-    description:
-      "AI handles language and context. Software handles calculations and hard rules.",
-  },
-  {
-    name: "Your team, ready to run it",
-    description:
-      "We agree on who will own it before we start, and hand over the tests and documentation they need.",
-  },
-] as const
-
-const workflowPatterns = [
-  {
-    name: "Intake and case handling",
-    description:
-      "Requests from email, forms, and documents become complete cases, sent to the right owner, with open items visible.",
-  },
-  {
-    name: "Data preparation and reconciliation",
-    description:
-      "Spreadsheet and system data in one place, checked against your business rules. Gaps go back to the owner before anyone relies on the data.",
-  },
-  {
-    name: "Document and evidence analysis",
-    description:
-      "We pull the relevant evidence from source material and send uncertain cases to the expert responsible.",
-  },
-  {
-    name: "Deliverable production and approval",
-    description:
-      "A repeatable method becomes a production flow for reports, assessments, and proposals. An expert reviews before anything goes out.",
-  },
-  {
-    name: "Reporting and monitoring",
-    description:
-      "Updates collected, measures calculated, and changes that need a decision flagged before the next review.",
-  },
+const patternKeys = [
+  "intake",
+  "data",
+  "documents",
+  "production",
+  "reporting",
 ] as const
 
 const engagementSteps = [
-  {
-    number: "01",
-    title: "Measure and test on real cases",
-    description:
-      "We follow cases from request to decision and note every handoff, wait, and unwritten rule. Then we run the new flow on the same cases, exceptions included.",
-    decision: "Did it improve the result without lowering quality?",
-  },
-  {
-    number: "02",
-    title: "Make it ready for production",
-    description:
-      "We connect the systems you already use and build in your policies. Human review stays where the work needs it.",
-    decision: "Can your team use it safely in the real environment?",
-  },
-  {
-    number: "03",
-    title: "See how it holds up",
-    description:
-      "The team that learned the workflow also builds it and sees it into use. We watch the agreed measures and flag what needs attention. Then your team takes over.",
-    decision: "Is it worth expanding?",
-  },
+  { key: "measure", number: "01" },
+  { key: "production", number: "02" },
+  { key: "holdsUp", number: "03" },
 ] as const
 
-const faqItems = [
-  {
-    question: "What do you mean by an AI workflow?",
-    answer:
-      "AI is one part of the workflow. It prepares work that depends on language or context, while software handles calculations, permissions, and hard rules. People still make consequential decisions.",
-  },
-  {
-    question: "What is a good first workflow?",
-    answer:
-      "Look for work that is frequent and painful, has a known output and clear owner, includes real cases to test on, and can receive a quick human review.",
-  },
-  {
-    question: "Do we need to replace our existing platforms?",
-    answer:
-      "Usually not. Run the workflow in your approved AI environment, and connect only what it needs. Important instructions, tests, decision rules, and data boundaries stay documented so they can move where the target environment supports them.",
-  },
-  {
-    question: "What remains under human control?",
-    answer:
-      "People remain responsible for employment, legal, financial, regulated, and commercial decisions. The system can prepare evidence or draft the work, but the accountable person makes the call.",
-  },
-  {
-    question: "How do you prove the result?",
-    answer:
-      "Before we build, we agree on today's baseline and two or three measures that matter to you, such as cycle time, error rate, or expert hours. We use the same scorecard before and after launch.",
-  },
-  {
-    question: "What happens before production?",
-    answer:
-      "We measure the current process and test the new one on real cases. Production starts only when the result, quality bar, deployment path, and owner are clear.",
-  },
-  {
-    question: "How do you work with IT, security, and compliance?",
-    answer:
-      "The business owner remains accountable for the workflow. With your technical teams, we agree on the data boundary, access, permissions, logging, controls, and risk review before anything connects or goes to production.",
-  },
+const pilotScopeKeys = [
+  "baseline",
+  "redesign",
+  "tested",
+  "review",
+  "deployment",
+  "production",
+] as const
+
+const faqKeys = [
+  "aiWorkflow",
+  "firstWorkflow",
+  "platforms",
+  "humanControl",
+  "proof",
+  "beforeProduction",
+  "itSecurity",
 ] as const
 
 type VersionTwoPageProps = {
@@ -231,6 +102,8 @@ export function VersionTwoPage({
   formEndpoint,
   schedulingUrl,
 }: VersionTwoPageProps) {
+  const t = useTranslations("home")
+
   return (
     <main id="main-content">
       <section className="section-anchor" id="top">
@@ -254,13 +127,14 @@ export function VersionTwoPage({
           </div>
           <div className="section-shell relative flex flex-col justify-end pt-4 pb-12 md:pt-16 lg:min-h-[47.5rem] lg:pt-20 lg:pb-[4.5rem]">
             <h1 className="max-w-[11ch] type-display">
-              Turn manual workflows into production systems.
+              {t("hero.title")}
             </h1>
             <p className="mt-8 max-w-[44ch] text-lg leading-[1.6] text-on-ink-muted">
-              <span className="font-semibold text-on-ink">
-                AI on top of a messy process is still a messy process.
-              </span>{" "}
-              We take one HR, workforce, or client-delivery workflow and work with the people who run it. We redesign it, build and test the system that runs it in AI tools your company has already approved, and measure the result against today&apos;s baseline.
+              {t.rich("hero.lead", {
+                strong: (chunks) => (
+                  <span className="font-semibold text-on-ink">{chunks}</span>
+                ),
+              })}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <TrackedAnchor
@@ -271,7 +145,7 @@ export function VersionTwoPage({
                 eventProperties={{ location: "hero" }}
                 href="#discuss"
               >
-                Discuss one workflow
+                {t("hero.ctaPrimary")}
               </TrackedAnchor>
               <TrackedAnchor
                 className={cn(
@@ -282,7 +156,7 @@ export function VersionTwoPage({
                 eventProperties={{ location: "hero_secondary" }}
                 href="#deliverable"
               >
-                See what you get
+                {t("hero.ctaSecondary")}
               </TrackedAnchor>
             </div>
           </div>
@@ -290,14 +164,14 @@ export function VersionTwoPage({
 
         <div className="section-shell pb-20 lg:pb-28">
           <dl className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-0">
-            {outcomes.map((outcome) => (
+            {outcomeKeys.map((key) => (
               <div
                 className="border-t border-ink pt-4 pb-8 lg:border-t-0 lg:border-l lg:pt-5 lg:pr-6 lg:pb-10 lg:pl-5 lg:first:border-l-0 lg:first:pl-0"
-                key={outcome.name}
+                key={key}
               >
-                <dt className="type-title">{outcome.name}</dt>
+                <dt className="type-title">{t(`outcomes.${key}.name` as const)}</dt>
                 <dd className="mt-1.5 text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                  {outcome.description}
+                  {t(`outcomes.${key}.description` as const)}
                 </dd>
               </div>
             ))}
@@ -305,7 +179,7 @@ export function VersionTwoPage({
 
           {SHOW_TEAM_PROOF_LINE ? (
             <p className="mt-14 max-w-[62ch] border-t border-line pt-8 text-lg leading-[1.6] text-ink-soft">
-              {teamProofLine}
+              {t("teamProof")}
             </p>
           ) : null}
         </div>
@@ -315,17 +189,19 @@ export function VersionTwoPage({
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="The problem"
-              lead="Many teams already have approved AI tools. Individual productivity helps, but it does not change how a whole process runs."
-              title="Your teams already have AI. Now use it on a whole process."
+              label={t("problem.label")}
+              lead={t("problem.lead")}
+              title={t("problem.title")}
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 md:col-span-9 md:col-start-4 md:grid-cols-3">
-                {problemBlocks.map((block) => (
-                  <li className="border-t border-line-strong pt-5" key={block.name}>
-                    <h3 className="type-title">{block.name}</h3>
+                {problemKeys.map((key) => (
+                  <li className="border-t border-line-strong pt-5" key={key}>
+                    <h3 className="type-title">
+                      {t(`problem.${key}.name` as const)}
+                    </h3>
                     <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                      {block.description}
+                      {t(`problem.${key}.description` as const)}
                     </p>
                   </li>
                 ))}
@@ -339,28 +215,30 @@ export function VersionTwoPage({
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="Who we help"
-              lead="We work with teams whose output depends on expert judgment."
-              title="For HR, workforce, and client-delivery teams."
+              label={t("practices.label")}
+              lead={t("practices.lead")}
+              title={t("practices.title")}
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ul className="md:col-span-9 md:col-start-4">
                 {practices.map((practice) => (
                   <li
                     className="grid gap-4 border-t border-line py-7 first:border-ink md:grid-cols-9 md:gap-6"
-                    key={practice.name}
+                    key={practice.key}
                   >
-                    <h3 className="type-title md:col-span-3">{practice.name}</h3>
+                    <h3 className="type-title md:col-span-3">
+                      {t(`practices.${practice.key}.name` as const)}
+                    </h3>
                     <div className="md:col-span-6">
                       <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground">
-                        {practice.description}
+                        {t(`practices.${practice.key}.description` as const)}
                       </p>
                       <p className="mt-3 max-w-[58ch] text-[0.9375rem] leading-[1.6] text-muted-foreground">
-                        {practice.examples}
+                        {t(`practices.${practice.key}.examples` as const)}
                       </p>
                       <div className="mt-5">
                         <PracticeInterestLink interest={practice.interest}>
-                          {practice.cta}
+                          {t(`practices.${practice.key}.cta` as const)}
                         </PracticeInterestLink>
                       </div>
                     </div>
@@ -376,21 +254,23 @@ export function VersionTwoPage({
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="Workflow examples"
-              lead="An intake queue and a monthly report look unrelated. Both break when information is missing or nobody owns the approval."
-              title="Different workflows, the same failure points."
+              label={t("patterns.label")}
+              lead={t("patterns.lead")}
+              title={t("patterns.title")}
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <div className="md:col-span-9 md:col-start-4">
                 <ul>
-                  {workflowPatterns.map((pattern) => (
+                  {patternKeys.map((key) => (
                     <li
                       className="grid gap-2 border-t border-line py-6 md:grid-cols-9 md:gap-6"
-                      key={pattern.name}
+                      key={key}
                     >
-                      <h3 className="type-title md:col-span-3">{pattern.name}</h3>
+                      <h3 className="type-title md:col-span-3">
+                        {t(`patterns.${key}.name` as const)}
+                      </h3>
                       <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground md:col-span-6">
-                        {pattern.description}
+                        {t(`patterns.${key}.description` as const)}
                       </p>
                     </li>
                   ))}
@@ -405,9 +285,9 @@ export function VersionTwoPage({
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="How we work"
-              lead="We work directly with the people who run the process. Before we build, we agree on two or three measures, such as cycle time and error rate, and report the same ones after launch."
-              title="Prove the result before you expand."
+              label={t("approach.label")}
+              lead={t("approach.lead")}
+              title={t("approach.title")}
             />
             <div className="mt-12 grid md:grid-cols-12 md:gap-6 lg:mt-16">
               <ol className="md:col-span-9 md:col-start-4">
@@ -421,14 +301,16 @@ export function VersionTwoPage({
                         {step.number}
                       </span>
                       <div>
-                        <h3 className="type-title">{step.title}</h3>
+                        <h3 className="type-title">
+                          {t(`approach.${step.key}.title` as const)}
+                        </h3>
                         <p className="mt-2 max-w-[54ch] text-base leading-[1.6] text-muted-foreground">
-                          {step.description}
+                          {t(`approach.${step.key}.description` as const)}
                         </p>
                       </div>
                     </div>
                     <p className="pl-14 text-lg leading-[1.3] font-medium tracking-[-0.015em] text-ink md:col-span-4 md:border-l md:border-line md:pl-6 md:text-[1.375rem] md:leading-[1.25] md:tracking-[-0.02em]">
-                      {step.decision}
+                      {t(`approach.${step.key}.decision` as const)}
                     </p>
                   </li>
                 ))}
@@ -442,9 +324,9 @@ export function VersionTwoPage({
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="What you get"
-              lead="After a pilot, the production phase delivers what your team needs to run the new workflow without us."
-              title="Working systems your team can take over."
+              label={t("deliverable.label")}
+              lead={t("deliverable.lead")}
+              title={t("deliverable.title")}
             />
             <div className="mt-12 grid gap-12 md:grid-cols-12 md:gap-6 lg:mt-16">
               <div className="min-w-0 md:col-span-5 md:self-start">
@@ -453,14 +335,16 @@ export function VersionTwoPage({
                 </div>
               </div>
               <ul className="md:col-span-7 md:pl-6">
-                {deliverables.map((item) => (
+                {deliverableKeys.map((key) => (
                   <li
                     className="border-t border-line py-6 first:border-ink"
-                    key={item.name}
+                    key={key}
                   >
-                    <h3 className="max-w-[34ch] type-title">{item.name}</h3>
+                    <h3 className="max-w-[34ch] type-title">
+                      {t(`deliverable.${key}.name` as const)}
+                    </h3>
                     <p className="mt-2 max-w-[56ch] text-base leading-[1.6] text-muted-foreground">
-                      {item.description}
+                      {t(`deliverable.${key}.description` as const)}
                     </p>
                   </li>
                 ))}
@@ -475,21 +359,20 @@ export function VersionTwoPage({
           <div>
             <div className="grid gap-x-6 gap-y-8 md:grid-cols-12">
               <div className="md:col-span-7 md:pr-8">
-                <p className="side-label text-on-ink-muted">Workflow pilot</p>
+                <p className="side-label text-on-ink-muted">{t("pilot.label")}</p>
                 <h2 className="mt-5 max-w-[17ch] type-chapter">
-                  Start with one workflow.
+                  {t("pilot.title")}
                 </h2>
                 <p className="mt-6 max-w-[50ch] text-base leading-[1.6] text-on-ink-muted">
-                  You don&apos;t need a company-wide AI program to find out
-                  whether a workflow is worth changing. A workflow pilot takes
-                  one high-cost process, measures how it runs today, redesigns
-                  it, and tests a working version on your real cases.
+                  {t("pilot.body")}
                 </p>
               </div>
               <p className="border-t border-on-ink pt-5 text-[clamp(1.375rem,2.3vw,2rem)] leading-[1.2] font-medium tracking-[-0.02em] text-on-ink md:col-span-5 md:col-start-8 md:row-span-2 md:self-end">
-                Typically 4–6 weeks, depending on scope, data, and approvals. It
-                ends with a go or <span className="whitespace-nowrap">no-go</span>{" "}
-                and a scoped plan for production.
+                {t.rich("pilot.statement", {
+                  nowrap: (chunks) => (
+                    <span className="whitespace-nowrap">{chunks}</span>
+                  ),
+                })}
               </p>
               <div className="md:col-span-7">
                 <TrackedAnchor
@@ -500,20 +383,20 @@ export function VersionTwoPage({
                   eventProperties={{ location: "homepage_workflow_launch" }}
                   href="/workflow-pilot"
                 >
-                  How a workflow pilot works
+                  {t("pilot.cta")}
                 </TrackedAnchor>
               </div>
             </div>
             <ul className="mt-14 grid gap-x-6 gap-y-3 border-t border-ink-line pt-8 text-[0.9375rem] leading-[1.6] text-on-ink-muted md:grid-cols-2 lg:mt-16">
-              {pilotScope.map((item) => (
-                <li className="border-b border-ink-line pb-3" key={item}>
-                  {item}
+              {pilotScopeKeys.map((key) => (
+                <li className="border-b border-ink-line pb-3" key={key}>
+                  {t(`pilot.scope.${key}` as const)}
                 </li>
               ))}
             </ul>
             <div className="mt-10 border-t border-ink-line pt-6">
               <p className="operational-label text-on-ink-muted">
-                Run it in your approved AI environment
+                {t("pilot.environment")}
               </p>
               <PlatformLogoStrip tone="inverse" />
             </div>
@@ -525,13 +408,13 @@ export function VersionTwoPage({
         <div className="section-shell">
           <div className="atlas-section">
             <SectionHead
-              label="Workflow opportunity estimate"
-              lead="Enter three figures for how the work runs today. You get a rough yearly figure."
-              title="Estimate what one workflow could free up."
+              label={t("estimate.label")}
+              lead={t("estimate.lead")}
+              title={t("estimate.title")}
             />
             <div className="grid md:grid-cols-12 md:gap-6">
               <p className="mt-4 operational-label text-muted-foreground md:col-span-9 md:col-start-4">
-                No contact details required
+                {t("estimate.note")}
               </p>
             </div>
             <div className="mt-12 border-t border-ink bg-surface-raised lg:mt-16">
@@ -544,15 +427,17 @@ export function VersionTwoPage({
       <section className="section-anchor" id="faq">
         <div className="section-shell">
           <div className="atlas-section">
-            <SectionHead label="Before we start" title="Common questions." />
+            <SectionHead label={t("faq.label")} title={t("faq.title")} />
             <div className="mt-10 grid md:grid-cols-12 md:gap-6">
               <div className="border-t border-line-strong md:col-span-9 md:col-start-4">
                 <Accordion>
-                  {faqItems.map((item, index) => (
-                    <AccordionItem key={item.question} value={`v2-faq-${index + 1}`}>
-                      <AccordionTrigger>{item.question}</AccordionTrigger>
+                  {faqKeys.map((key, index) => (
+                    <AccordionItem key={key} value={`v2-faq-${index + 1}`}>
+                      <AccordionTrigger>
+                        {t(`faq.${key}.question` as const)}
+                      </AccordionTrigger>
                       <AccordionContent>
-                        <p>{item.answer}</p>
+                        <p>{t(`faq.${key}.answer` as const)}</p>
                       </AccordionContent>
                     </AccordionItem>
                   ))}
@@ -567,18 +452,18 @@ export function VersionTwoPage({
         <div className="section-shell">
           <div className="atlas-section grid gap-12 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-5 md:pr-8">
-              <p className="side-label">Get in touch</p>
+              <p className="side-label">{t("discuss.label")}</p>
               <h2 className="mt-5 max-w-[14ch] type-chapter">
-                Which manual workflow is slowing your team down?
+                {t("discuss.title")}
               </h2>
               <p className="mt-6 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
-                Tell us how it runs today, who owns it, and what a better result looks like. A few real examples are enough to see where AI or software can help.
+                {t("discuss.lead")}
               </p>
               <p className="mt-4 max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
-                We&apos;ll reply by email, and if it looks like a fit, the next step is a short conversation with nothing to prepare.
+                {t("discuss.reply")}
               </p>
               <p className="mt-10 border-t border-line pt-5 text-sm leading-[1.5] font-medium text-ink-soft">
-                We start with one workflow and measure it against today&apos;s baseline.
+                {t("discuss.closing")}
               </p>
             </div>
             <div className="border-t border-ink bg-surface-raised md:col-span-7">

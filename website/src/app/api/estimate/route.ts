@@ -1,4 +1,14 @@
+import {
+  defaultLocale,
+  formattingTags,
+} from "@/i18n/config"
+import { localizeHref } from "@/i18n/href"
 import { legalEntity } from "@/lib/legal"
+import {
+  getApiTranslator,
+  getEstimateEmailTranslator,
+  resolveRequestLocale,
+} from "@/lib/server/locale"
 import { buildEstimateEmail } from "@/lib/server/estimate-email"
 import {
   escapeHtml,
@@ -30,12 +40,15 @@ function readNumber(value: unknown) {
 }
 
 export async function POST(request: Request) {
+  // Until the body is read, the page language comes from the Referer.
+  let t = getApiTranslator(resolveRequestLocale(request))
+
   if (!isSameOriginRequest(request)) {
-    return Response.json({ error: "Request origin was not accepted." }, { status: 403 })
+    return Response.json({ error: t("originRejected") }, { status: 403 })
   }
 
   if (requestBodyIsTooLarge(request)) {
-    return Response.json({ error: "Request is too large." }, { status: 413 })
+    return Response.json({ error: t("tooLarge") }, { status: 413 })
   }
 
   let body: Record<string, unknown>
@@ -43,8 +56,11 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as Record<string, unknown>
   } catch {
-    return Response.json({ error: "Request body is invalid." }, { status: 400 })
+    return Response.json({ error: t("invalidBody") }, { status: 400 })
   }
+
+  const locale = resolveRequestLocale(request, body.locale)
+  t = getApiTranslator(locale)
 
   if (readString(body.website, 200)) {
     return Response.json({ ok: true })
@@ -75,13 +91,13 @@ export async function POST(request: Request) {
     !isCapacityReturnPercent(capacityReturnPercent) ||
     !consent
   ) {
-    return Response.json({ error: "Check the estimate and email fields." }, { status: 400 })
+    return Response.json({ error: t("checkEstimateFields") }, { status: 400 })
   }
 
   const config = getEmailDeliveryConfig()
 
   if (!config) {
-    return Response.json({ error: "Email delivery is not configured." }, { status: 503 })
+    return Response.json({ error: t("emailNotConfigured") }, { status: 503 })
   }
 
   const result = calculateWorkflowOpportunity({
@@ -93,28 +109,37 @@ export async function POST(request: Request) {
   const capacityReturnScenario = getCapacityReturnScenario(
     capacityReturnPercent
   )
-  const currencyFormatter = new Intl.NumberFormat("en", {
+  const emailT = getEstimateEmailTranslator(locale)
+  const currencyFormatter = new Intl.NumberFormat(formattingTags[locale], {
     currency,
     maximumFractionDigits: 0,
     style: "currency",
   })
-  const numberFormatter = new Intl.NumberFormat("en", {
+  const numberFormatter = new Intl.NumberFormat(formattingTags[locale], {
     maximumFractionDigits: 0,
   })
-  const greeting = name ? `Hi ${name},` : "Hello,"
+  const greeting = name
+    ? emailT("greetingNamed", { name })
+    : emailT("greetingAnonymous")
   const canonicalUrl = process.env.NEXT_PUBLIC_CANONICAL_URL ?? null
   const privacyUrl = canonicalUrl
-    ? new URL("/privacy", canonicalUrl).toString()
+    ? new URL(localizeHref("/privacy", locale), canonicalUrl).toString()
     : null
   const talkUrl = canonicalUrl
     ? new URL(
-        "/?utm_source=estimate_email&utm_medium=email&utm_campaign=workflow_estimate&utm_content=primary_cta#discuss",
+        localizeHref(
+          "/?utm_source=estimate_email&utm_medium=email&utm_campaign=workflow_estimate&utm_content=primary_cta#discuss",
+          locale
+        ),
         canonicalUrl
       ).toString()
     : null
   const rerunUrl = canonicalUrl
     ? new URL(
-        "/?utm_source=estimate_email&utm_medium=email&utm_campaign=workflow_estimate&utm_content=rerun_estimate#estimate",
+        localizeHref(
+          "/?utm_source=estimate_email&utm_medium=email&utm_campaign=workflow_estimate&utm_content=rerun_estimate#estimate",
+          locale
+        ),
         canonicalUrl
       ).toString()
     : null
@@ -122,7 +147,10 @@ export async function POST(request: Request) {
   const { html: resultHtml, text: resultText } = buildEstimateEmail({
     address,
     annualEmploymentCost: currencyFormatter.format(annualEmploymentCost),
-    capacityAssumption: `${capacityReturnScenario.label} (${capacityReturnPercent}% of the repeat work freed up)`,
+    capacityScenario: {
+      key: capacityReturnScenario.key,
+      percent: capacityReturnPercent,
+    },
     currentWorkflowValue: currencyFormatter.format(
       result.currentAnnualEffortValue
     ),
@@ -133,6 +161,7 @@ export async function POST(request: Request) {
     hoursPerPersonPerWeek,
     hoursReturned: numberFormatter.format(result.returnedHours),
     legalName: legalEntity.legalName,
+    locale,
     marketing,
     people,
     privacyUrl,
@@ -151,6 +180,7 @@ export async function POST(request: Request) {
     `Email: ${email}`,
     `Marketing preference accepted: ${marketing ? "yes" : "no"}`,
     `Recorded at: ${consentTimestamp}`,
+    ...(locale === defaultLocale ? [] : [`Page language: ${locale}`]),
     "",
     resultText,
   ].join("\n")
@@ -160,6 +190,7 @@ export async function POST(request: Request) {
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <p><strong>Marketing preference accepted:</strong> ${marketing ? "yes" : "no"}</p>
     <p><strong>Recorded at:</strong> ${escapeHtml(consentTimestamp)}</p>
+    ${locale === defaultLocale ? "" : `<p><strong>Page language:</strong> ${escapeHtml(locale)}</p>`}
     <hr />
     <p><strong>Estimated annual capacity value:</strong> ${escapeHtml(currencyFormatter.format(result.returnedCapacityValue))}</p>
     <p><strong>Hours freed up:</strong> ${escapeHtml(numberFormatter.format(result.returnedHours))}</p>
@@ -171,7 +202,7 @@ export async function POST(request: Request) {
     await Promise.all([
       sendEmail(config, {
         html: resultHtml,
-        subject: "Your Layers workflow opportunity estimate",
+        subject: emailT("subject"),
         text: resultText,
         to: email,
       }),
@@ -184,7 +215,7 @@ export async function POST(request: Request) {
       }),
     ])
   } catch {
-    return Response.json({ error: "Email could not be delivered." }, { status: 502 })
+    return Response.json({ error: t("emailNotDelivered") }, { status: 502 })
   }
 
   return Response.json({ ok: true })

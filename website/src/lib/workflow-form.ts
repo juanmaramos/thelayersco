@@ -15,21 +15,37 @@ export type WorkflowFormErrors = Partial<
   Record<"email" | "workflow", string>
 >
 
+export type WorkflowFormMessages = {
+  emailRequired: string
+  emailInvalid: string
+  workflowRequired: string
+}
+
+// English fallback; callers pass the catalog messages for the page language.
+export const defaultWorkflowFormMessages: WorkflowFormMessages = {
+  emailRequired: "Enter your work email.",
+  emailInvalid: "Enter a valid work email.",
+  workflowRequired: "Describe the workflow you want to discuss.",
+}
+
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+export const isValidEmail = (value: string) => emailPattern.test(value.trim())
+
 export function validateWorkflowForm(
-  values: WorkflowFormValues
+  values: WorkflowFormValues,
+  messages: WorkflowFormMessages = defaultWorkflowFormMessages
 ): WorkflowFormErrors {
   const errors: WorkflowFormErrors = {}
 
   if (!values.email.trim()) {
-    errors.email = "Enter your work email."
+    errors.email = messages.emailRequired
   } else if (!emailPattern.test(values.email.trim())) {
-    errors.email = "Enter a valid work email."
+    errors.email = messages.emailInvalid
   }
 
   if (!values.workflow.trim()) {
-    errors.workflow = "Describe the workflow you want to discuss."
+    errors.workflow = messages.workflowRequired
   }
 
   return errors

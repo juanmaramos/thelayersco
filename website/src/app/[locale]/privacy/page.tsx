@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import {
   LegalContactDetails,
   LegalPageShell,
   LegalSection,
 } from "@/components/site/legal-page-shell"
+import { Link } from "@/i18n/navigation"
+import { requireLocale } from "@/i18n/server"
 import { legalEntity } from "@/lib/legal"
 import { siteConfig } from "@/lib/site-config"
 
@@ -50,7 +51,14 @@ const summary = [
   },
 ] as const
 
-export default function PrivacyPage() {
+export default async function PrivacyPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale: localeParam } = await params
+  requireLocale(localeParam)
+
   return (
     <LegalPageShell
       effectiveDate={legalEntity.privacyEffectiveDate}

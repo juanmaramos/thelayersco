@@ -72,6 +72,8 @@ const emailDeliveryReady = Boolean(
 )
 const formEndpoint =
   configuredFormEndpoint ?? (emailDeliveryReady ? "/api/contact" : null)
+// The Talent enquiry form always posts to this site's own route.
+const talentEndpoint = emailDeliveryReady ? "/api/talent" : null
 const estimateEndpoint =
   configuredEstimateEndpoint ?? (emailDeliveryReady ? "/api/estimate" : null)
 const analyticsReady = Boolean(
@@ -81,10 +83,10 @@ const analyticsReady = Boolean(
 export const siteConfig = {
   companyName: configuredCompanyName ?? "Layers",
   companyNameIsFallback: configuredCompanyName === null,
-  publicLocation: "Working from Miami, Madrid and Dubai.",
   contactEmail: readValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   formEndpoint,
   estimateEndpoint,
+  talentEndpoint,
   privacyUrl: configuredPrivacyUrl ?? "/privacy",
   termsUrl: configuredTermsUrl ?? "/terms",
   schedulingUrl: readUrl(process.env.NEXT_PUBLIC_SCHEDULING_URL),
@@ -101,6 +103,3 @@ export const siteConfig = {
       estimateEndpoint
   ),
 } as const
-
-export const siteDescription =
-  "Layers redesigns recurring business workflows and builds AI-enabled systems that teams can control and measure."

@@ -10,6 +10,8 @@ import {
   type FormEvent,
 } from "react"
 
+import { useLocale, useTranslations } from "next-intl"
+
 import { TrackedAnchor } from "@/components/site/tracked-anchor"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
@@ -22,6 +24,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
+import { localizeHref } from "@/i18n/href"
 import { trackLandingEvent } from "@/lib/analytics"
 import {
   normalizeWorkflowForm,
@@ -52,6 +55,9 @@ export function WorkflowForm({
   initialPracticeInterest = "general",
   schedulingUrl,
 }: WorkflowFormProps) {
+  const t = useTranslations("forms")
+  const tCommon = useTranslations("common")
+  const locale = useLocale()
   const [values, setValues] = useState<WorkflowFormValues>(() => ({
     ...initialValues,
     practiceInterest: initialPracticeInterest,
@@ -109,7 +115,11 @@ export function WorkflowForm({
   const handleSubmit = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault()
-      const nextErrors = validateWorkflowForm(values)
+      const nextErrors = validateWorkflowForm(values, {
+        emailRequired: t("errors.emailRequired"),
+        emailInvalid: t("errors.emailInvalid"),
+        workflowRequired: t("errors.workflowRequired"),
+      })
 
       if (Object.keys(nextErrors).length > 0) {
         setErrors(nextErrors)
@@ -124,9 +134,7 @@ export function WorkflowForm({
       }
 
       if (!formEndpoint) {
-        setSubmitError(
-          "This preview form is not connected, so nothing was sent."
-        )
+        setSubmitError(t("notConnected"))
         trackLandingEvent("submit_failure", { reason: "not_configured" })
         return
       }
@@ -141,6 +149,7 @@ export function WorkflowForm({
           body: JSON.stringify({
             ...normalizeWorkflowForm(values),
             website: websiteRef.current?.value ?? "",
+            locale,
           }),
         })
 
@@ -153,15 +162,13 @@ export function WorkflowForm({
           practiceInterest: values.practiceInterest,
         })
       } catch {
-        setSubmitError(
-          "We couldn’t send your details. Check them and try again."
-        )
+        setSubmitError(t("submitFailed"))
         trackLandingEvent("submit_failure", { reason: "request_failed" })
       } finally {
         setIsSubmitting(false)
       }
     },
-    [emailId, formEndpoint, values, workflowId]
+    [emailId, formEndpoint, locale, t, values, workflowId]
   )
 
   if (isComplete) {
@@ -172,9 +179,7 @@ export function WorkflowForm({
         role="status"
       >
         <p className="max-w-[52ch] text-xl leading-8 font-semibold">
-          Thanks. We have the details. {schedulingUrl
-            ? "Choose a time. We’ll review them before we meet."
-            : "We’ll review them and get back to you."}
+          {schedulingUrl ? t("thanksScheduled") : t("thanksUnscheduled")}
         </p>
         {schedulingUrl ? (
           <TrackedAnchor
@@ -182,7 +187,7 @@ export function WorkflowForm({
             eventName="scheduling_click"
             href={schedulingUrl}
           >
-            Schedule a conversation
+            {t("scheduleCta")}
           </TrackedAnchor>
         ) : null}
       </div>
@@ -217,15 +222,21 @@ export function WorkflowForm({
           className="border border-dashed border-line-strong bg-surface-muted p-4 text-sm leading-6 text-muted-foreground"
           id={statusId}
         >
-          Preview only: this form is not connected yet, so it cannot send your
-          details.
+          {t("previewOnly")}
           {contactEmail ? (
             <>
-              {" "}You can instead email{" "}
-              <a className="font-semibold underline underline-offset-4" href={`mailto:${contactEmail}`}>
-                {contactEmail}
-              </a>
-              .
+              {" "}
+              {t.rich("emailInstead", {
+                email: contactEmail,
+                link: (chunks) => (
+                  <a
+                    className="font-semibold underline underline-offset-4"
+                    href={`mailto:${contactEmail}`}
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
             </>
           ) : null}
         </p>
@@ -233,7 +244,7 @@ export function WorkflowForm({
 
       <FieldGroup className="grid gap-6 sm:grid-cols-2">
         <Field className="sm:col-span-2" data-invalid={Boolean(errors.email) || undefined}>
-          <FieldLabel htmlFor={emailId}>Work email</FieldLabel>
+          <FieldLabel htmlFor={emailId}>{t("email")}</FieldLabel>
           <Input
             aria-describedby={errors.email ? emailErrorId : undefined}
             aria-invalid={Boolean(errors.email)}
@@ -250,10 +261,9 @@ export function WorkflowForm({
         </Field>
 
         <Field className="sm:col-span-2" data-invalid={Boolean(errors.workflow) || undefined}>
-          <FieldLabel htmlFor={workflowId}>Workflow</FieldLabel>
+          <FieldLabel htmlFor={workflowId}>{t("workflow")}</FieldLabel>
           <FieldDescription id={workflowDescriptionId}>
-            What keeps repeating, and where do people lose time? Tell us what a
-            good result looks like.
+            {t("workflowHint")}
           </FieldDescription>
           <Textarea
             aria-describedby={
@@ -272,7 +282,7 @@ export function WorkflowForm({
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="organization">Organization <span className="font-normal text-muted-foreground">(optional)</span></FieldLabel>
+          <FieldLabel htmlFor="organization">{t("organization")} <span className="font-normal text-muted-foreground">{t("optional")}</span></FieldLabel>
           <Input
             autoComplete="organization"
             id="organization"
@@ -283,7 +293,7 @@ export function WorkflowForm({
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="role">Role <span className="font-normal text-muted-foreground">(optional)</span></FieldLabel>
+          <FieldLabel htmlFor="role">{t("role")} <span className="font-normal text-muted-foreground">{t("optional")}</span></FieldLabel>
           <Input
             autoComplete="organization-title"
             id="role"
@@ -301,15 +311,16 @@ export function WorkflowForm({
       ) : null}
 
       <p className="max-w-[58ch] text-xs leading-5 text-muted-foreground">
-        By sending this form, you authorize us to review your details and
-        respond to your inquiry. See our {" "}
-        <a
-          className="font-semibold text-foreground underline underline-offset-4 py-[15px]"
-          href="/privacy"
-        >
-          Privacy Notice
-        </a>
-        .
+        {t.rich("consent", {
+          link: (chunks) => (
+            <a
+              className="font-semibold text-foreground underline underline-offset-4 py-[15px]"
+              href={localizeHref("/privacy", locale)}
+            >
+              {chunks}
+            </a>
+          ),
+        })}
       </p>
 
       <Button
@@ -321,11 +332,11 @@ export function WorkflowForm({
         {isSubmitting ? (
           <>
             <Spinner data-icon="inline-start" />
-            Sending…
+            {tCommon("sending")}
           </>
         ) : (
           <>
-            Send the details
+            {t("submit")}
           </>
         )}
       </Button>

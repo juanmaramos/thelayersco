@@ -1,0 +1,551 @@
+{
+  "metadata": {
+    "home": {
+      "title": "{company} — Convierte los flujos de trabajo manuales en sistemas en producción",
+      "description": "Layers rediseña flujos de trabajo empresariales recurrentes y construye sistemas con IA que los equipos pueden controlar y medir."
+    },
+    "pilot": {
+      "title": "Piloto de flujo de trabajo — Un flujo de trabajo, probado con tus casos reales",
+      "description": "Normalmente de 4 a 6 semanas. Un piloto fija la situación de partida de un flujo de trabajo, prueba una versión rediseñada con tus casos reales y termina con un go o no-go y un plan acotado para producción."
+    }
+  },
+  "common": {
+    "skipToContent": "Saltar al contenido",
+    "privacyNotice": "Aviso de privacidad",
+    "loading": "Cargando",
+    "close": "Cerrar",
+    "sending": "Enviando…"
+  },
+  "header": {
+    "nav": {
+      "pilot": "Piloto de flujo de trabajo",
+      "build": "Qué obtienes",
+      "examples": "Ejemplos de flujos de trabajo",
+      "howWeWork": "Cómo trabajamos"
+    },
+    "cta": "Hablemos de un flujo de trabajo",
+    "openNavigation": "Abrir navegación",
+    "navigationTitle": "Navegación",
+    "primaryNavigation": "Navegación principal",
+    "mobileNavigation": "Navegación móvil"
+  },
+  "footer": {
+    "description": "Rediseñamos flujos de trabajo lentos y manuales y construimos los sistemas que los ejecutan.",
+    "location": "Trabajando desde Miami, Madrid y Dubái.",
+    "navigation": "Navegación del pie de página",
+    "home": "Inicio",
+    "faq": "Preguntas frecuentes",
+    "workflowPilot": "Piloto de flujo de trabajo",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "copyright": "© {year} - The Layers Co.",
+    "language": "Idioma",
+    "talentLink": "AI-native talent"
+  },
+  "languages": {
+    "en": {
+      "name": "English"
+    },
+    "es": {
+      "name": "Español"
+    }
+  },
+  "platforms": {
+    "ariaLabel": "Entornos de IA de ejemplo",
+    "internalAssistant": "Tu asistente interno",
+    "trademarks": "Los nombres de producto y las marcas pertenecen a sus propietarios."
+  },
+  "home": {
+    "teamProof": "Nuestro equipo ha construido los conectores que ponen millones de registros y metodología propia al servicio de organizaciones globales de seguros, capital humano y consultoría en EE. UU. y Europa, abriendo nuevas analíticas y nuevos productos para el mercado.",
+    "hero": {
+      "title": "Convierte los flujos de trabajo manuales en sistemas en producción.",
+      "lead": "<strong>La IA sobre un proceso desordenado sigue siendo un proceso desordenado.</strong> Tomamos un flujo de trabajo de RR. HH., de personal o de entrega a clientes y trabajamos con las personas que lo llevan. Lo rediseñamos, construimos y probamos el sistema que lo ejecuta con herramientas de IA que tu empresa ya tiene aprobadas, y medimos el resultado frente a la situación de partida actual.",
+      "ctaPrimary": "Hablemos de un flujo de trabajo",
+      "ctaSecondary": "Mira qué obtienes"
+    },
+    "outcomes": {
+      "lessWaiting": {
+        "name": "Menos esperas",
+        "description": "Haz que el trabajo avance antes por la revisión y la aprobación."
+      },
+      "judgment": {
+        "name": "Más tiempo para el criterio",
+        "description": "Libera a los expertos de la preparación y de la gestión repetitiva."
+      },
+      "room": {
+        "name": "Capacidad para más trabajo",
+        "description": "Aumenta la producción sin añadir más coordinación manual."
+      },
+      "effort": {
+        "name": "Menos esfuerzo por caso",
+        "description": "Reduce el trabajo que hay detrás de cada caso o entregable completado."
+      }
+    },
+    "problem": {
+      "label": "El problema",
+      "lead": "Muchos equipos ya tienen herramientas de IA aprobadas. La productividad individual ayuda, pero no cambia cómo funciona un proceso completo.",
+      "title": "Tus equipos ya tienen IA. Ahora úsala en un proceso completo.",
+      "process": {
+        "name": "El proceso de todo el equipo",
+        "description": "Que una persona trabaje más rápido no arregla un traspaso lento. Hay que cambiar el proceso."
+      },
+      "tested": {
+        "name": "Probado con casos reales",
+        "description": "Una demostración que resuelve ejemplos fáciles no está lista para casos reales, excepciones y revisión."
+      },
+      "baseline": {
+        "name": "Medido frente a una situación de partida",
+        "description": "Sin una situación de partida, nadie puede decir qué ha mejorado."
+      }
+    },
+    "practices": {
+      "label": "A quién ayudamos",
+      "lead": "Trabajamos con equipos cuyo resultado depende del criterio de los expertos.",
+      "title": "Para equipos de RR. HH., de personal y de entrega a clientes.",
+      "people": {
+        "name": "Operaciones de People y Workforce",
+        "description": "Reduce el trabajo de preparación y coordinación de los equipos de RR. HH. y de personal. Las personas siguen tomando todas las decisiones importantes.",
+        "examples": "Preparación de casos del servicio al empleado, preparación de datos de plantilla, consulta de políticas con fuentes citadas.",
+        "cta": "Hablemos de un flujo de trabajo de People y Workforce"
+      },
+      "services": {
+        "name": "Entrega de servicios profesionales",
+        "description": "Acelera la investigación, el análisis y los entregables para clientes. Los expertos siguen tomando las decisiones de criterio.",
+        "examples": "Reunión de evidencias e investigación, elaboración de entregables a partir de la metodología, informes recurrentes y revisión de calidad.",
+        "cta": "Hablemos de un flujo de trabajo de entrega"
+      }
+    },
+    "deliverable": {
+      "label": "Qué obtienes",
+      "lead": "Después de un piloto, la fase de producción entrega lo que tu equipo necesita para ejecutar el nuevo flujo de trabajo sin nosotros.",
+      "title": "Sistemas que funcionan y que tu equipo puede asumir.",
+      "method": {
+        "name": "Tu método, por escrito para que el sistema pueda seguirlo",
+        "description": "Solo la información que necesita este flujo de trabajo, con un responsable que la mantiene al día."
+      },
+      "roles": {
+        "name": "IA y software, cada uno con su función",
+        "description": "La IA se ocupa del lenguaje y del contexto. El software se ocupa de los cálculos y de las reglas estrictas."
+      },
+      "team": {
+        "name": "Tu equipo, preparado para ejecutarlo",
+        "description": "Acordamos quién será el responsable antes de empezar y entregamos las pruebas y la documentación que necesita."
+      }
+    },
+    "patterns": {
+      "label": "Ejemplos de flujos de trabajo",
+      "lead": "Una cola de entrada y un informe mensual parecen no tener relación. Ambos fallan cuando falta información o nadie es responsable de la aprobación.",
+      "title": "Flujos de trabajo distintos, los mismos puntos de fallo.",
+      "intake": {
+        "name": "Recepción y gestión de casos",
+        "description": "Las solicitudes que llegan por correo, formularios y documentos se convierten en casos completos, enviados al responsable adecuado, con los pendientes a la vista."
+      },
+      "data": {
+        "name": "Preparación y conciliación de datos",
+        "description": "Datos de hojas de cálculo y de sistemas en un solo lugar, comprobados con tus reglas de negocio. Las lagunas vuelven al responsable antes de que nadie dependa de los datos."
+      },
+      "documents": {
+        "name": "Análisis de documentos y evidencias",
+        "description": "Extraemos las evidencias relevantes del material de origen y enviamos los casos dudosos al experto responsable."
+      },
+      "production": {
+        "name": "Elaboración y aprobación de entregables",
+        "description": "Un método repetible se convierte en un flujo de producción de informes, evaluaciones y propuestas. Un experto revisa antes de que salga nada."
+      },
+      "reporting": {
+        "name": "Informes y seguimiento",
+        "description": "Se recopilan las actualizaciones, se calculan las medidas y se señalan los cambios que requieren una decisión antes de la siguiente revisión."
+      }
+    },
+    "approach": {
+      "label": "Cómo trabajamos",
+      "lead": "Trabajamos directamente con las personas que llevan el proceso. Antes de construir, acordamos dos o tres medidas, como el tiempo de ciclo y la tasa de error, y después del lanzamiento informamos de las mismas.",
+      "title": "Demuestra el resultado antes de ampliar.",
+      "measure": {
+        "title": "Medir y probar con casos reales",
+        "description": "Seguimos los casos desde la solicitud hasta la decisión y anotamos cada traspaso, cada espera y cada regla no escrita. Después ejecutamos el nuevo flujo con los mismos casos, excepciones incluidas.",
+        "decision": "¿Mejoró el resultado sin bajar la calidad?"
+      },
+      "production": {
+        "title": "Dejarlo listo para producción",
+        "description": "Conectamos los sistemas que ya usas e incorporamos tus políticas. La revisión humana se mantiene donde el trabajo la necesita.",
+        "decision": "¿Puede tu equipo usarlo con seguridad en el entorno real?"
+      },
+      "holdsUp": {
+        "title": "Ver cómo aguanta",
+        "description": "El equipo que aprendió el flujo de trabajo es también el que lo construye y lo acompaña hasta que se usa. Vigilamos las medidas acordadas y señalamos lo que requiere atención. Después tu equipo toma el relevo.",
+        "decision": "¿Merece la pena ampliarlo?"
+      }
+    },
+    "pilot": {
+      "label": "Piloto de flujo de trabajo",
+      "title": "Empieza por un flujo de trabajo.",
+      "body": "No hace falta un programa de IA para toda la empresa para saber si merece la pena cambiar un flujo de trabajo. Un piloto de flujo de trabajo toma un proceso de alto coste, mide cómo funciona hoy, lo rediseña y prueba una versión que funciona con tus casos reales.",
+      "statement": "Normalmente de 4 a 6 semanas, según el alcance, los datos y las aprobaciones. Termina con un go o <nowrap>no-go</nowrap> y un plan acotado para producción.",
+      "cta": "Cómo funciona un piloto de flujo de trabajo",
+      "scope": {
+        "baseline": "Una situación de partida de cómo funciona hoy el flujo de trabajo",
+        "redesign": "Un flujo de trabajo rediseñado",
+        "tested": "Una versión que funciona, probada con casos representativos",
+        "review": "Un modelo de revisión humana y de excepciones",
+        "deployment": "Una vía de despliegue y de seguridad",
+        "production": "El alcance de producción, una recomendación y un go o no-go"
+      },
+      "environment": "Ejecútalo en tu entorno de IA aprobado"
+    },
+    "estimate": {
+      "label": "Estimación de la oportunidad del flujo de trabajo",
+      "lead": "Introduce tres cifras sobre cómo funciona hoy el trabajo. Obtendrás una cifra anual aproximada.",
+      "title": "Calcula cuánto podría liberar un flujo de trabajo.",
+      "note": "No hace falta dejar datos de contacto"
+    },
+    "faq": {
+      "label": "Antes de empezar",
+      "title": "Preguntas frecuentes.",
+      "aiWorkflow": {
+        "question": "¿Qué entendéis por flujo de trabajo con IA?",
+        "answer": "La IA es una parte del flujo de trabajo. Prepara el trabajo que depende del lenguaje o del contexto, mientras que el software se encarga de los cálculos, los permisos y las reglas estrictas. Las decisiones importantes las siguen tomando las personas."
+      },
+      "firstWorkflow": {
+        "question": "¿Cuál es un buen primer flujo de trabajo?",
+        "answer": "Busca un trabajo frecuente y costoso, con un resultado conocido y un responsable claro, que incluya casos reales con los que probar y pueda recibir una revisión humana rápida."
+      },
+      "platforms": {
+        "question": "¿Tenemos que sustituir nuestras plataformas actuales?",
+        "answer": "Normalmente no. Ejecuta el flujo de trabajo en tu entorno de IA aprobado y conecta solo lo que necesite. Las instrucciones importantes, las pruebas, las reglas de decisión y los límites de los datos quedan documentados para que puedan trasladarse a donde el entorno de destino lo permita."
+      },
+      "humanControl": {
+        "question": "¿Qué sigue bajo control humano?",
+        "answer": "Las personas siguen siendo responsables de las decisiones laborales, legales, financieras, reguladas y comerciales. El sistema puede preparar evidencias o redactar el trabajo, pero la decisión la toma la persona responsable."
+      },
+      "proof": {
+        "question": "¿Cómo demostráis el resultado?",
+        "answer": "Antes de construir, acordamos la situación de partida actual y dos o tres medidas que te importan, como el tiempo de ciclo, la tasa de error o las horas de los expertos. Usamos el mismo cuadro de indicadores antes y después del lanzamiento."
+      },
+      "beforeProduction": {
+        "question": "¿Qué ocurre antes de pasar a producción?",
+        "answer": "Medimos el proceso actual y probamos el nuevo con casos reales. La producción solo empieza cuando el resultado, el nivel de calidad, la vía de despliegue y el responsable están claros."
+      },
+      "itSecurity": {
+        "question": "¿Cómo trabajáis con TI, seguridad y cumplimiento?",
+        "answer": "El responsable de negocio sigue siendo el responsable del flujo de trabajo. Con tus equipos técnicos, acordamos el límite de los datos, el acceso, los permisos, el registro, los controles y la revisión de riesgos antes de conectar nada o pasar a producción."
+      }
+    },
+    "discuss": {
+      "label": "Ponte en contacto",
+      "title": "¿Qué flujo de trabajo manual está frenando a tu equipo?",
+      "lead": "Cuéntanos cómo funciona hoy, quién es el responsable y qué aspecto tendría un mejor resultado. Unos pocos ejemplos reales bastan para ver dónde pueden ayudar la IA o el software.",
+      "reply": "Te responderemos por correo y, si parece que encaja, el siguiente paso es una conversación breve sin nada que preparar.",
+      "closing": "Empezamos por un flujo de trabajo y lo medimos frente a la situación de partida actual."
+    }
+  },
+  "workflowPilot": {
+    "hero": {
+      "label": "Piloto de flujo de trabajo de Layers",
+      "title": "Empieza por un flujo de trabajo.",
+      "lead": "Medimos cómo funciona hoy un flujo de trabajo de alto coste, eliminamos los pasos innecesarios y definimos qué prepara la IA, qué comprueba el software y qué sigue en manos de tus expertos.",
+      "body": "Después probamos una versión que funciona con tus casos representativos, en el entorno de IA que tu equipo ya utiliza. Pasar a producción es una decisión aparte, que se toma con las pruebas en la mano.",
+      "statement": "Normalmente de 4 a 6 semanas, según el alcance, los datos y las aprobaciones. Un piloto termina con un go o <nowrap>no-go</nowrap> y un plan acotado para producción.",
+      "cta": "Hablemos de un flujo de trabajo",
+      "environments": "Ejecútalo en tu entorno de IA aprobado. Algunos ejemplos son Claude, ChatGPT, Codex, Gemini, Microsoft Copilot y los asistentes internos."
+    },
+    "process": {
+      "label": "Primero el proceso, después la plataforma",
+      "title": "Arregla el flujo antes de añadir IA.",
+      "body": "Los mapas de procesos rara vez muestran los hilos de correo, los arreglos en hojas de cálculo, las decisiones de criterio y las soluciones locales que mantienen la entrega en marcha. Trabajamos junto a un impulsor interno del proceso y las personas que lo llevan, siguiendo casos reales desde la solicitud hasta el resultado aprobado.",
+      "emphasis": "El análisis es breve y práctico. Muestra qué debería cambiar, qué debe seguir bajo control humano y qué necesitaría una versión de producción."
+    },
+    "build": {
+      "label": "Cómo elegimos qué construir",
+      "title": "El sistema más sencillo que pueda ejecutar el trabajo.",
+      "statement": "Algunos flujos de trabajo necesitan una aplicación nueva. Muchos no. El piloto te dice cuál es tu caso.",
+      "skill": {
+        "name": "Skill",
+        "description": "Empaqueta la metodología, las plantillas, los ejemplos y las reglas de revisión como una skill reutilizable dentro de un espacio de trabajo de IA aprobado."
+      },
+      "plugin": {
+        "name": "Plugin",
+        "description": "Conecta la skill con los archivos y sistemas aprobados que necesita. Los cálculos, los permisos y otros pasos exactos se ejecutan en software determinista."
+      },
+      "application": {
+        "name": "Aplicación",
+        "description": "Construye software específico solo cuando varios equipos necesiten colas compartidas, registros persistentes, permisos complejos o acceso externo."
+      }
+    },
+    "workflow": {
+      "label": "Un flujo de trabajo con herramientas conocidas",
+      "title": "El sistema prepara el trabajo. Los expertos toman las decisiones.",
+      "todayLabel": "Hoy",
+      "today": "Los analistas repiten los cálculos, rehacen los documentos, dan formato a las presentaciones y rastrean la última versión a lo largo de la revisión.",
+      "afterLabel": "El flujo de trabajo rediseñado",
+      "after": "El objetivo: el flujo de trabajo prepara el paquete, registra cada comprobación y lleva a los expertos solo las excepciones y las decisiones finales."
+    },
+    "workstreams": {
+      "label": "Buenos primeros flujos de trabajo",
+      "lead": "Un buen primer flujo de trabajo es frecuente y costoso, tiene un resultado conocido y un responsable claro, incluye ejemplos representativos y puede recibir una revisión humana rápida.",
+      "title": "Empieza donde los expertos rehacen siempre el mismo resultado.",
+      "employeeService": {
+        "name": "Preparación de casos del servicio al empleado",
+        "description": "Reunir el expediente del caso, citar la política pertinente y redactar la respuesta para que un asesor la revise y la envíe."
+      },
+      "workforceData": {
+        "name": "Preparación de datos de plantilla",
+        "description": "Conciliar los datos de hojas de cálculo y de sistemas, aplicar las reglas acordadas y devolver las lagunas al responsable de los datos."
+      },
+      "analysis": {
+        "name": "Del análisis al entregable para el cliente",
+        "description": "Verificar los cálculos, redactar el informe, elaborar la presentación y preparar las notas de revisión."
+      },
+      "research": {
+        "name": "De la investigación al dossier de evidencias",
+        "description": "Trabajar a partir de fuentes aprobadas, estructurar los hallazgos, conservar las citas y señalar las evidencias que faltan."
+      },
+      "proposals": {
+        "name": "Elaboración de propuestas y RFP",
+        "description": "Aplicar la metodología aprobada, montar la respuesta, comprobar los requisitos y enviar las decisiones comerciales al responsable."
+      },
+      "reporting": {
+        "name": "Informes recurrentes",
+        "description": "Conciliar los datos de entrada, calcular las medidas, redactar el comentario y señalar los cambios que requieren revisión."
+      }
+    },
+    "deliverables": {
+      "label": "Qué entrega el piloto",
+      "title": "Pruebas para decidir si llevarlo a producción.",
+      "documented": "El flujo de trabajo, el responsable y la medida de éxito documentados",
+      "baseline": "Una situación de partida de cómo funciona hoy el flujo de trabajo",
+      "redesigned": "Un flujo de trabajo rediseñado y una versión que funciona, probada con casos representativos",
+      "testCases": "Casos de prueba y criterios de aceptación para la fase de producción",
+      "humanReview": "Reglas de revisión humana y de escalado",
+      "deployment": "Una vía de despliegue, acceso y seguridad acordada con tus equipos técnicos",
+      "errorAnalysis": "Un análisis de errores y una recomendación sobre qué construir",
+      "productionScope": "El alcance de producción, las dependencias, las exclusiones y el precio",
+      "decision": "Una decisión de go o no-go"
+    },
+    "launch": {
+      "label": "Piloto de flujo de trabajo",
+      "lead": "Limitamos un piloto a un flujo de trabajo concreto, un responsable del proceso y un resultado medible, y lo probamos con casos reales antes de ampliar.",
+      "title": "Cómo funciona un piloto.",
+      "pick": {
+        "name": "Elegir el flujo de trabajo y la medida",
+        "description": "Elegir un flujo de trabajo, nombrar el resultado de negocio y registrar la medida actual."
+      },
+      "follow": {
+        "name": "Seguir casos reales",
+        "description": "Mapear las decisiones, las excepciones, los datos, las herramientas, los riesgos y el criterio que se esconden en los casos reales."
+      },
+      "redesign": {
+        "name": "Rediseñar y probar",
+        "description": "Rediseñar la secuencia y después probar una versión que funciona con casos representativos, con sus comprobaciones, permisos y puntos de revisión."
+      },
+      "decide": {
+        "name": "Decidir",
+        "description": "Medir el resultado frente a la situación de partida, acordar qué necesita una versión de producción y tomar la decisión de go o no-go."
+      }
+    },
+    "faq": {
+      "label": "Antes de empezar",
+      "title": "Preguntas que conviene resolver desde el principio.",
+      "replaceTools": {
+        "question": "¿Tenemos que sustituir nuestras herramientas actuales?",
+        "answer": "Normalmente no. El piloto prueba una versión que funciona dentro de las herramientas que tu equipo ha aprobado. Recomendamos una aplicación nueva solo cuando el entorno existente no puede ejecutar el trabajo de forma fiable."
+      },
+      "duration": {
+        "question": "¿Cuánto dura un piloto?",
+        "answer": "Normalmente de 4 a 6 semanas con tus casos reales, según el flujo de trabajo, los datos, las integraciones y las aprobaciones. Termina con un go o no-go y un plan acotado para producción."
+      },
+      "skillReliable": {
+        "question": "¿Es una skill lo bastante fiable para el trabajo real?",
+        "answer": "Puede serlo, cuando su papel está claramente acotado y probado. La skill lleva la metodología, los ejemplos, las plantillas y las instrucciones de revisión. El software determinista se encarga de los cálculos, la validación, los permisos y otras reglas estrictas. El piloto prueba ambos con casos representativos, y así averiguamos si está listo para producción."
+      },
+      "fullApplication": {
+        "question": "¿Cuándo hace falta una aplicación completa?",
+        "answer": "Recomendamos una aplicación específica cuando varios equipos comparten una cola, el flujo de trabajo debe conservar el estado entre ejecuciones, los permisos son complejos o hay usuarios externos que necesitan acceso. En los demás casos, una skill o un plugin suele ser la primera opción más sencilla."
+      },
+      "modelTie": {
+        "question": "¿Quedamos atados a un solo modelo?",
+        "answer": "No. Ejecútalo en tu entorno de IA aprobado. Las instrucciones importantes, las pruebas, las reglas de decisión y los límites de los datos quedan documentados para que puedan trasladarse a donde el entorno de destino lo permita."
+      },
+      "ownership": {
+        "question": "¿De quién es el trabajo que producimos?",
+        "answer": "La titularidad del trabajo específico del cliente se fija en el acuerdo antes de empezar. Las plataformas de terceros y los componentes de código abierto siguen rigiéndose por sus términos y licencias actuales."
+      },
+      "itSecurity": {
+        "question": "¿Cómo trabajáis con TI, seguridad y cumplimiento?",
+        "answer": "El responsable de negocio sigue siendo el responsable del flujo de trabajo. Con tus equipos técnicos, acordamos el límite de los datos, el acceso, los controles y la revisión de riesgos antes de pasar a producción. Los flujos de trabajo de mayor riesgo reciben más revisión."
+      }
+    },
+    "discuss": {
+      "label": "Hablemos de un flujo de trabajo",
+      "title": "Enséñanos lo que tu equipo rehace cada vez.",
+      "lead": "Unas pocas entradas y salidas representativas bastan para ver si la mejor primera opción es una skill, un plugin o software específico.",
+      "closing": "Primero miramos el trabajo; después te recomendamos qué construir."
+    }
+  },
+  "talent": {
+    "eyebrow": "Talent",
+    "headline": "Personas que se hagan cargo de los procesos que funcionan con IA.",
+    "body": "Un proceso solo mejora si alguien se hace cargo de él. Cuando un sistema ya está en producción, alguien tiene que manejarlo, revisarlo y seguir mejorándolo. Te ayudamos a encontrar a esas personas.",
+    "rolesHeading": "Perfiles con los que te ayudamos",
+    "roles": {
+      "technical": {
+        "label": "Técnicos",
+        "items": {
+          "ai": "Ingenieros de IA y de aprendizaje automático",
+          "automation": "Ingenieros de automatización e integración",
+          "data": "Perfiles de datos: ingenieros, analistas y evaluación",
+          "software": "Ingenieros de software, plataforma y seguridad"
+        }
+      },
+      "business": {
+        "label": "Negocio y operaciones",
+        "items": {
+          "workflow": "Responsables de procesos y operaciones",
+          "peopleOps": "Perfiles de operaciones de personas y tecnología de RR. HH.",
+          "product": "Responsables de producto y de proyectos",
+          "finance": "Analistas de finanzas y de operaciones de ingresos",
+          "customer": "Responsables de éxito de cliente y soporte",
+          "risk": "Perfiles de riesgos, cumplimiento y gobierno de la IA"
+        }
+      }
+    },
+    "otherRolesNote": "También buscamos otros perfiles si un cliente nos lo pide.",
+    "howHeading": "Cómo trabajamos",
+    "steps": {
+      "one": "Nos cuentas el puesto.",
+      "two": "Buscamos, entrevistamos y te presentamos una lista corta de personas que encajan.",
+      "three": "Tú decides a quién contratar."
+    },
+    "cta": "Cuéntanos qué puesto buscas",
+    "form": {
+      "email": "Correo electrónico profesional",
+      "company": "Empresa",
+      "role": "El puesto que necesitas cubrir",
+      "roleRequired": "Describe el puesto que necesitas cubrir.",
+      "success": "Gracias. Te responderemos por correo."
+    },
+    "smallPrint": "Cómo tratamos tus datos: <link>thelayersco.com/privacy#talent</link>"
+  },
+  "forms": {
+    "errors": {
+      "emailRequired": "Introduce tu correo electrónico de trabajo.",
+      "emailInvalid": "Introduce un correo electrónico de trabajo válido.",
+      "workflowRequired": "Describe el flujo de trabajo del que quieres hablar."
+    },
+    "notConnected": "Este formulario de vista previa no está conectado, así que no se ha enviado nada.",
+    "submitFailed": "No hemos podido enviar tus datos. Revísalos e inténtalo de nuevo.",
+    "thanksScheduled": "Gracias. Tenemos tus datos. Elige una hora. Los revisaremos antes de reunirnos.",
+    "thanksUnscheduled": "Gracias. Tenemos tus datos. Los revisaremos y te responderemos.",
+    "scheduleCta": "Programar una conversación",
+    "previewOnly": "Solo vista previa: este formulario aún no está conectado, así que no puede enviar tus datos.",
+    "emailInstead": "En su lugar, puedes escribir a <link>{email}</link>.",
+    "email": "Correo electrónico de trabajo",
+    "workflow": "Flujo de trabajo",
+    "workflowHint": "¿Qué se repite y dónde pierde tiempo la gente? Cuéntanos cómo sería un buen resultado.",
+    "organization": "Organización",
+    "role": "Cargo",
+    "optional": "(opcional)",
+    "consent": "Al enviar este formulario, nos autorizas a revisar tus datos y a responder a tu consulta. Consulta nuestro <link>Aviso de privacidad</link>.",
+    "submit": "Enviar los datos"
+  },
+  "calculator": {
+    "scenarios": {
+      "cautious": {
+        "label": "Baja"
+      },
+      "planning": {
+        "label": "Media"
+      },
+      "stretch": {
+        "label": "Alta"
+      }
+    },
+    "currentLabel": "Flujo de trabajo actual",
+    "currentTitle": "Estas son cifras de ejemplo. Cámbialas para que se ajusten a tu equipo.",
+    "currency": "Moneda",
+    "people": "Personas que hacen este trabajo",
+    "peopleHint": "Cuenta a los colaboradores habituales, no a quienes aprueban de forma ocasional.",
+    "hours": "Horas por persona a la semana",
+    "hoursHint": "Usa un promedio de las personas contadas arriba.",
+    "cost": "Coste laboral anual por persona ({currency})",
+    "costHint": "Salario más cargas sociales a cargo de la empresa y beneficios. Vale una estimación media.",
+    "scenarioLegend": "Cuánto del trabajo repetitivo se libera (ilustrativo)",
+    "scenarioAria": "Parte del trabajo repetitivo que se libera, escenario ilustrativo",
+    "scenarioHint": "Elige un escenario. Son ejemplos, no referencias ni previsiones.",
+    "resultLabel": "Estimación de trabajo",
+    "annualValue": "Valor anual estimado de la capacidad",
+    "hoursMoved": "{hours} horas al año de trabajo repetitivo podrían quedar liberadas.",
+    "currentValue": "Valor del flujo de trabajo actual",
+    "hoursReturned": "Horas liberadas",
+    "weeksReturned": "Semanas laborables liberadas",
+    "disclaimer": "Esto es una ilustración basada en las cifras que has introducido. La cifra real sale de medir tu flujo de trabajo.",
+    "method": "Método: {people} personas × {hours}/{workweek} de una semana laboral × {cost} de coste anual × {percent}% · Las horas se calculan con {weeks} semanas laborables",
+    "emailNotConnected": "El envío de correo no está conectado en esta vista previa, así que no se ha enviado nada.",
+    "emailSent": "Enviado. Revisa tu bandeja de entrada para ver la estimación.",
+    "emailFailed": "No hemos podido enviar la estimación. Revisa el correo electrónico e inténtalo de nuevo.",
+    "copyTitle": "Recibe una copia en tu bandeja de entrada.",
+    "copyBody": "Incluiremos tus datos de entrada, el resultado y el método de cálculo.",
+    "name": "Nombre",
+    "optional": "(opcional)",
+    "emailLabel": "Correo electrónico de trabajo",
+    "emailConsent": "Opcional: envíame también, de vez en cuando, ideas sobre flujos de trabajo. Puedes darte de baja cuando quieras.",
+    "privacy": "Usamos estos datos para enviarte la estimación y, solo si marcas la casilla, ideas ocasionales sobre flujos de trabajo. Consulta nuestro <link>Aviso de privacidad</link>.",
+    "sendEstimate": "Enviarme mi estimación",
+    "estimateSent": "Estimación enviada",
+    "keepNote": "Recibe por correo los datos de entrada, el resultado y el método de cálculo.",
+    "reveal": "Envíame estos resultados por correo"
+  },
+  "legal": {
+    "englishOnlyNotice": "El texto legal de esta página está disponible únicamente en inglés."
+  },
+  "api": {
+    "originRejected": "No se ha aceptado el origen de la solicitud.",
+    "tooLarge": "La solicitud es demasiado grande.",
+    "invalidBody": "El cuerpo de la solicitud no es válido.",
+    "checkRequiredFields": "Revisa los campos obligatorios.",
+    "checkEstimateFields": "Revisa los campos de la estimación y del correo electrónico.",
+    "emailNotConfigured": "El envío de correo no está configurado.",
+    "emailNotDelivered": "No se ha podido entregar el correo."
+  },
+  "emails": {
+    "estimate": {
+      "subject": "Tu estimación de oportunidad de flujo de trabajo de Layers",
+      "greetingNamed": "Hola {name},",
+      "greetingAnonymous": "Hola,",
+      "title": "Tu estimación de oportunidad de flujo de trabajo de Layers",
+      "preheader": "Tu estimación, con los datos introducidos y cómo se ha calculado.",
+      "eyebrow": "Estimación de oportunidad de flujo de trabajo",
+      "annualValue": "Valor anual estimado de la capacidad",
+      "hoursReturned": "Horas liberadas",
+      "weeksReturned": "Semanas laborables liberadas",
+      "currentValue": "Valor del flujo de trabajo actual",
+      "howCalculated": "Cómo se ha calculado",
+      "inputsLabel": "Datos de entrada:",
+      "inputsBody": "{people} personas × {hours} horas por persona a la semana × {cost} de coste laboral anual.",
+      "inputsBodyHtml": "{people} personas × {hours} horas a la semana × {cost} de coste laboral anual.",
+      "scenarioLabel": "Escenario ilustrativo:",
+      "scenarioLabelHtml": "Escenario ilustrativo:",
+      "scenarioValue": "{label} ({percent}% del trabajo repetitivo liberado)",
+      "methodText": "Método: {weeks} semanas laborables al año.",
+      "methodHtml": "El cálculo usa {weeks} semanas laborables.",
+      "nextStepText": "Si la cifra parece merecer una comprobación, podemos revisar un flujo de trabajo contigo y ver qué podría cambiar.",
+      "ctaTitle": "¿Quieres comprobarlo con un flujo de trabajo real?",
+      "ctaBody": "Podemos revisar un flujo de trabajo contigo y ver qué podría cambiar.",
+      "discussLabel": "Hablemos de un flujo de trabajo",
+      "rerunLabel": "Hacer otra estimación",
+      "disclaimer": "Esto es una ilustración basada en las cifras que has introducido, no una previsión ni un ahorro en efectivo. La cifra real sale de medir tu flujo de trabajo.",
+      "operatedBy": "Layers está operada por {legalName}.",
+      "privacy": "Privacidad",
+      "unsubscribeText": "Para dejar de recibir ideas ocasionales sobre flujos de trabajo, responde con «baja».",
+      "unsubscribeHtml": "Para dejar de recibir ideas ocasionales sobre flujos de trabajo, responde con «baja»."
+    }
+  },
+  "social": {
+    "alt": "Layers — Convierte los flujos de trabajo manuales en sistemas en producción",
+    "title": "Convierte los flujos de trabajo manuales en sistemas en producción.",
+    "tagline": "Transformación e implementación de flujos de trabajo."
+  },
+  "notFound": {
+    "title": "No se ha encontrado esta página."
+  }
+}

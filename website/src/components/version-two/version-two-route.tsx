@@ -1,16 +1,21 @@
+import { useTranslations } from "next-intl"
+
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { VersionTwoPage } from "@/components/version-two/version-two-page"
 import { siteConfig } from "@/lib/site-config"
 
 export function VersionTwoRoute() {
+  const t = useTranslations("footer")
+  const tCommon = useTranslations("common")
+
   return (
     <>
       <a
         className="fixed top-3 left-3 z-50 -translate-y-20 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-transform focus:translate-y-0"
         href="#main-content"
       >
-        Skip to content
+        {tCommon("skipToContent")}
       </a>
       <SiteHeader
         companyName={siteConfig.companyName}
@@ -24,11 +29,9 @@ export function VersionTwoRoute() {
       <SiteFooter
         companyName={siteConfig.companyName}
         contactEmail={siteConfig.contactEmail}
-        description="We redesign slow, manual workflows and build the systems that run them."
-        location={siteConfig.publicLocation}
         navigationLinks={[
-          { label: "Workflow pilot", href: "/workflow-pilot" },
-          { label: "FAQ", href: "/#faq" },
+          { label: t("workflowPilot"), href: "/workflow-pilot" },
+          { label: t("faq"), href: "/#faq" },
         ]}
         privacyUrl={siteConfig.privacyUrl}
         termsUrl={siteConfig.termsUrl}

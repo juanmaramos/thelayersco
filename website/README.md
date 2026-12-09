@@ -36,6 +36,45 @@ non-visual logic in `lib`. Do not introduce a second component system.
 duplicated in application code. The preview-only CSS under `design-system/`
 is not a production dependency.
 
+## Languages
+
+The site is available in English (default) and Castilian Spanish, using
+[`next-intl`](https://next-intl.dev) with `localePrefix: "as-needed"`: every
+English URL is unchanged and Spanish lives under `/es/...`.
+
+Spanish is behind a build-time flag and is **off by default**:
+
+```bash
+NEXT_PUBLIC_ENABLE_ES=true   # also accepts 1; anything else leaves it off
+```
+
+With the flag off, `/es/...` returns 404, the footer language links are
+hidden, the sitemap lists English only and no `hreflang` alternates are
+emitted, so the site is exactly the English site. With it on, the footer shows
+plain `EN` / `ES` links to the same page, pages carry per-language canonical
+and `hreflang` alternates, and the sitemap lists both languages. The language
+comes only from the URL: there is no cookie, no `Accept-Language` redirect and
+nothing stored about the visitor. Because `NEXT_PUBLIC_` values are inlined at
+build time, changing the flag needs a new deployment.
+
+Copy lives in `messages/en.json` (source of truth, types every key) and
+`messages/es.json` (unreviewed draft, see `messages/README.md`). Privacy and
+Terms stay English-only, with a short Spanish notice on their `/es` URLs.
+Form validation errors and the estimate confirmation email follow the
+language of the page the form was sent from; internal notification emails stay
+English with a `Page language` line added for Spanish submissions.
+
+To add a string: add it to `en.json`, add the Spanish to `es.json`, use
+`useTranslations` (or `getTranslations` in async server code) and run
+`npm test` to check the catalogs still match.
+
+Local Spanish preview:
+
+```bash
+NEXT_PUBLIC_ENABLE_ES=true npm run dev
+# http://localhost:3000/es
+```
+
 ## Verification
 
 ```bash

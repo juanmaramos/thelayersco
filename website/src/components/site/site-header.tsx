@@ -1,7 +1,7 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
-import { usePathname } from "next/navigation"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { useLocale, useTranslations } from "next-intl"
 import { IconMenu2 } from "@tabler/icons-react"
 
 import { LayersMark } from "@/components/site/layers-mark"
@@ -14,31 +14,36 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { localizeHref } from "@/i18n/href"
+import { usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
-
-const defaultNavItems = [
-  { label: "Workflow pilot", href: "/workflow-pilot" },
-  { label: "Workflow examples", href: "/#patterns" },
-  { label: "How we work", href: "/#approach" },
-  { label: "What you get", href: "/#deliverable" },
-]
 
 type SiteHeaderProps = {
   brandHref?: string
   companyName: string
-  navItems?: ReadonlyArray<{ label: string; href: string }>
-  ctaLabel?: string
   ctaHref?: string
+  ctaLabel?: string
 }
 
 export function SiteHeader({
   brandHref = "/",
   companyName,
-  navItems = defaultNavItems,
-  ctaLabel = "Discuss one workflow",
   ctaHref = "#discuss",
+  ctaLabel: ctaLabelOverride,
 }: SiteHeaderProps) {
+  const t = useTranslations("header")
+  const locale = useLocale()
   const pathname = usePathname()
+  const navItems = useMemo(
+    () => [
+      { label: t("nav.pilot"), href: "/workflow-pilot" },
+      { label: t("nav.examples"), href: "/#patterns" },
+      { label: t("nav.howWeWork"), href: "/#approach" },
+      { label: t("nav.build"), href: "/#deliverable" },
+    ],
+    [t]
+  )
+  const ctaLabel = ctaLabelOverride ?? t("cta")
   const [activeAnchorHref, setActiveAnchorHref] = useState<string | null>(null)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
@@ -133,14 +138,14 @@ export function SiteHeader({
       <div className="section-shell flex h-full items-center justify-between gap-6">
         <a
           className="flex min-h-11 items-center gap-2.5 text-[1.3125rem] leading-none font-semibold tracking-[-0.035em]"
-          href={brandHref}
+          href={localizeHref(brandHref, locale)}
         >
           <LayersMark className="size-7 shrink-0" variant="positive" />
           <span>{companyName}</span>
         </a>
 
         <div className="hidden items-center gap-7 md:flex">
-          <nav aria-label="Primary navigation">
+          <nav aria-label={t("primaryNavigation")}>
             <ul className="flex items-center gap-6">
               {navItems.map((item) => {
                 const isAnchor = item.href.includes("#")
@@ -158,7 +163,7 @@ export function SiteHeader({
                         "relative flex min-h-11 min-w-11 items-center justify-center px-1 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-state)] after:absolute after:inset-x-1 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-foreground after:transition-transform after:duration-[var(--duration-state)] hover:text-foreground",
                         isCurrent && "text-foreground after:scale-x-100"
                       )}
-                      href={item.href}
+                      href={localizeHref(item.href, locale)}
                     >
                       {item.label}
                     </a>
@@ -174,7 +179,7 @@ export function SiteHeader({
             )}
             eventName="cta_click"
             eventProperties={{ location: "header" }}
-            href={ctaHref}
+            href={localizeHref(ctaHref, locale)}
           >
             {ctaLabel}
           </TrackedAnchor>
@@ -184,7 +189,7 @@ export function SiteHeader({
           <SheetTrigger
             render={
               <Button
-                aria-label="Open navigation"
+                aria-label={t("openNavigation")}
                 className="md:hidden"
                 size="icon-lg"
                 variant="ghost"
@@ -195,9 +200,9 @@ export function SiteHeader({
           </SheetTrigger>
           <SheetContent className="w-[min(88vw,24rem)]" side="right">
             <SheetHeader className="p-0">
-              <SheetTitle className="sr-only">Navigation</SheetTitle>
+              <SheetTitle className="sr-only">{t("navigationTitle")}</SheetTitle>
             </SheetHeader>
-            <nav aria-label="Mobile navigation" className="px-8 pt-16 pb-8">
+            <nav aria-label={t("mobileNavigation")} className="px-8 pt-16 pb-8">
               <ul className="flex flex-col gap-1">
                 {navItems.map((item) => {
                   const isAnchor = item.href.includes("#")
@@ -215,7 +220,7 @@ export function SiteHeader({
                           "relative flex min-h-12 items-center border-b pl-4 text-base font-medium before:absolute before:left-0 before:h-5 before:w-0.5 before:bg-transparent",
                           isCurrent && "text-signal-strong before:bg-signal-strong"
                         )}
-                        href={item.href}
+                        href={localizeHref(item.href, locale)}
                         onClick={closeNavigation}
                       >
                         {item.label}
@@ -231,7 +236,7 @@ export function SiteHeader({
                 )}
                 eventName="cta_click"
                 eventProperties={{ location: "mobile_navigation" }}
-                href={ctaHref}
+                href={localizeHref(ctaHref, locale)}
                 onClick={closeNavigation}
               >
                 {ctaLabel}
