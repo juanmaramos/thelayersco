@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import {
   LegalContactDetails,
   LegalPageShell,
   LegalSection,
 } from "@/components/site/legal-page-shell"
+import { Link } from "@/i18n/navigation"
+import { requireLocale } from "@/i18n/server"
 import { legalEntity } from "@/lib/legal"
 import { siteConfig } from "@/lib/site-config"
 
@@ -42,7 +43,14 @@ const summary = [
   },
 ] as const
 
-export default function TermsPage() {
+export default async function TermsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale: localeParam } = await params
+  requireLocale(localeParam)
+
   return (
     <LegalPageShell
       eyebrow="Terms of use"
@@ -189,7 +197,7 @@ export default function TermsPage() {
 
       <LegalSection id="privacy" title="12. Privacy and contact">
         <p>
-          Our <a href="/privacy">Privacy Notice</a> explains how we handle
+          Our <Link href="/privacy">Privacy Notice</Link> explains how we handle
           information collected through the site. Use our{" "}
           <Link href="/#discuss">contact form</Link> for questions about these terms,
           or write to:

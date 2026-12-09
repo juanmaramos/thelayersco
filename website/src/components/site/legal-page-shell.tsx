@@ -1,3 +1,4 @@
+import { useLocale, useTranslations } from "next-intl"
 import type { ReactNode } from "react"
 
 import { SiteFooter } from "@/components/site/site-footer"
@@ -20,13 +21,67 @@ export function LegalPageShell({
   summary,
   title,
 }: LegalPageShellProps) {
+  const t = useTranslations()
+  const locale = useLocale()
+  const isEnglish = locale === "en"
+
+  const content = (
+    <>
+      <section
+        className="border-b border-line-strong bg-canvas"
+        id="top"
+      >
+        <div className="section-shell grid gap-10 py-16 sm:py-20 md:grid-cols-12 md:gap-6 lg:py-24">
+          <div className="md:col-span-8">
+            <p className="operational-label text-signal-strong">{eyebrow}</p>
+            <h1 className="mt-6 max-w-[11ch] text-[clamp(3.25rem,7vw,6.5rem)] leading-[0.9] font-semibold tracking-[-0.055em]">
+              {title}
+            </h1>
+          </div>
+          <div className="self-end border-t border-line-strong pt-5 md:col-span-4">
+            <p className="text-sm leading-6 text-muted-foreground">
+              Effective {effectiveDate}
+            </p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {legalEntity.legalName} operates this site under the Layers brand.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-shell grid gap-12 py-16 sm:py-20 md:grid-cols-12 md:gap-6 lg:py-28">
+        <aside className="self-start border-t border-line-strong md:col-span-4 md:sticky md:top-28">
+          <dl>
+            {summary.map((item) => (
+              <div
+                className="border-b border-line py-5"
+                key={item.label}
+              >
+                <dt className="font-mono text-[0.6875rem] leading-5 tracking-[0.08em] text-signal-strong uppercase">
+                  {item.label}
+                </dt>
+                <dd className="mt-2 max-w-[34ch] text-sm leading-6 text-muted-foreground">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+
+        <article className="min-w-0 md:col-span-7 md:col-start-6">
+          {children}
+        </article>
+      </div>
+    </>
+  )
+
   return (
     <>
       <a
         className="fixed top-3 left-3 z-50 -translate-y-20 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-transform focus:translate-y-0"
         href="#main-content"
       >
-        Skip to content
+        {t("common.skipToContent")}
       </a>
       <SiteHeader
         brandHref="/"
@@ -34,58 +89,24 @@ export function LegalPageShell({
         ctaHref="/#discuss"
       />
       <main id="main-content">
-        <section
-          className="border-b border-line-strong bg-canvas"
-          id="top"
-        >
-          <div className="section-shell grid gap-10 py-16 sm:py-20 md:grid-cols-12 md:gap-6 lg:py-24">
-            <div className="md:col-span-8">
-              <p className="operational-label text-signal-strong">{eyebrow}</p>
-              <h1 className="mt-6 max-w-[11ch] text-[clamp(3.25rem,7vw,6.5rem)] leading-[0.9] font-semibold tracking-[-0.055em]">
-                {title}
-              </h1>
-            </div>
-            <div className="self-end border-t border-line-strong pt-5 md:col-span-4">
-              <p className="text-sm leading-6 text-muted-foreground">
-                Effective {effectiveDate}
-              </p>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {legalEntity.legalName} operates this site under the Layers brand.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <div className="section-shell grid gap-12 py-16 sm:py-20 md:grid-cols-12 md:gap-6 lg:py-28">
-          <aside className="self-start border-t border-line-strong md:col-span-4 md:sticky md:top-28">
-            <dl>
-              {summary.map((item) => (
-                <div
-                  className="border-b border-line py-5"
-                  key={item.label}
-                >
-                  <dt className="font-mono text-[0.6875rem] leading-5 tracking-[0.08em] text-signal-strong uppercase">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-2 max-w-[34ch] text-sm leading-6 text-muted-foreground">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
-
-          <article className="min-w-0 md:col-span-7 md:col-start-6">
-            {children}
-          </article>
-        </div>
+        {isEnglish ? (
+          content
+        ) : (
+          <>
+            <p
+              className="section-shell pt-6 text-sm leading-6 text-muted-foreground"
+              lang={locale}
+            >
+              {t("legal.englishOnlyNotice")}
+            </p>
+            <div lang="en">{content}</div>
+          </>
+        )}
       </main>
       <SiteFooter
         companyName={siteConfig.companyName}
         contactEmail={siteConfig.contactEmail}
-        description="We redesign slow, manual workflows and build the systems that run them."
-        location={siteConfig.publicLocation}
-        navigationLinks={[{ label: "FAQ", href: "/#faq" }]}
+        navigationLinks={[{ label: t("footer.faq"), href: "/#faq" }]}
         privacyUrl={siteConfig.privacyUrl}
         termsUrl={siteConfig.termsUrl}
       />

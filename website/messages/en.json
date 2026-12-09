@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "home": {
+      "title": "{company} — Turn manual workflows into production systems",
+      "description": "Layers redesigns recurring business workflows and builds AI-enabled systems that teams can control and measure."
+    },
+    "pilot": {
+      "title": "Workflow pilot — One workflow, tested on your real cases",
+      "description": "A 4–6 week pilot that turns one repeatable workstream into a working AI skill or plugin, tested on your real cases and ending in a clear go or no-go for production."
+    }
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "privacyNotice": "Privacy Notice",
+    "loading": "Loading",
+    "close": "Close",
+    "sending": "Sending…"
+  },
+  "header": {
+    "nav": {
+      "pilot": "Workflow pilot",
+      "build": "What we build",
+      "examples": "Workflow examples",
+      "howWeWork": "How we work"
+    },
+    "cta": "Discuss one workflow",
+    "openNavigation": "Open navigation",
+    "navigationTitle": "Navigation",
+    "primaryNavigation": "Primary navigation",
+    "mobileNavigation": "Mobile navigation"
+  },
+  "footer": {
+    "description": "We redesign slow, manual workflows and build the systems that run them.",
+    "location": "Working from Miami, Madrid and Dubai.",
+    "navigation": "Footer navigation",
+    "home": "Home",
+    "faq": "FAQ",
+    "workflowPilot": "Workflow pilot",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "copyright": "© {year} - The Layers Co.",
+    "language": "Language"
+  },
+  "languages": {
+    "en": {
+      "short": "EN",
+      "name": "English"
+    },
+    "es": {
+      "short": "ES",
+      "name": "Español"
+    }
+  },
+  "platforms": {
+    "ariaLabel": "Supported AI environments",
+    "internalAssistant": "Your internal assistant",
+    "trademarks": "Product names and marks belong to their owners."
+  },
+  "home": {
+    "teamProof": "Our team has built the connectors that put millions of records and proprietary methodology to work for global insurance, human-capital and consulting organisations across the US and Europe, opening new analytics and new products for market.",
+    "hero": {
+      "title": "Turn manual workflows into production systems.",
+      "lead": "<strong>AI on top of a messy process is still a messy process.</strong> We work alongside the people who run one People, Workforce or client-delivery workflow. Together we redesign it, build the tested system that runs it in the AI tools your company already approves, and measure the result against today's baseline.",
+      "ctaPrimary": "Discuss one workflow",
+      "ctaSecondary": "See what you get"
+    },
+    "outcomes": {
+      "lessWaiting": {
+        "name": "Less waiting",
+        "description": "Move work through review and approval sooner."
+      },
+      "judgment": {
+        "name": "More time for judgment",
+        "description": "Take preparation and repeat handling off experts' plates."
+      },
+      "room": {
+        "name": "Room for more work",
+        "description": "Increase output without adding more manual coordination."
+      },
+      "effort": {
+        "name": "Lower effort per case",
+        "description": "Reduce the work behind each completed case or deliverable."
+      }
+    },
+    "fit": {
+      "label": "How it fits",
+      "title": "We redesign your workflow with your team. You run it where it works best.",
+      "redesign": {
+        "title": "Redesign it with the people who do it.",
+        "description": "We work with the process owner and the people who handle the cases every day."
+      },
+      "platform": {
+        "title": "You run it in your approved AI platform.",
+        "description": "A workflow pilot turns the first workstream into a tested working version for Claude, ChatGPT, Codex, Gemini, Microsoft Copilot, or your internal assistant."
+      },
+      "connect": {
+        "title": "Connect only what it needs.",
+        "description": "We link the systems the workflow touches through your existing sign-in, with only the permissions it needs and every call logged."
+      }
+    },
+    "problem": {
+      "label": "Built from real cases",
+      "lead": "We work directly with the people who run the process. Their cases show us where it breaks and what the new system has to handle.",
+      "title": "We start with your hardest real cases.",
+      "follow": {
+        "title": "Follow real cases",
+        "description": "We follow a case from request to decision and note every handoff, wait, and workaround. Many of the rules were never written down."
+      },
+      "difficult": {
+        "title": "Build for the difficult cases",
+        "description": "We use the systems and policies already in place. Exceptions are part of the test from the beginning."
+      },
+      "carry": {
+        "title": "Carry it into use",
+        "description": "The team that learns the workflow also builds it and proves it in use. Handover includes the checks and documentation your team needs."
+      }
+    },
+    "deliverable": {
+      "label": "What you get",
+      "lead": "Everything your team needs to run the new workflow without us.",
+      "title": "Working systems your team can take over.",
+      "method": {
+        "name": "Your method, written down so the system can follow it",
+        "description": "Only the information this workflow needs, with an owner who keeps it current."
+      },
+      "roles": {
+        "name": "AI and software, each with a role",
+        "description": "AI handles language and context. Software handles calculations and hard rules."
+      },
+      "beforeAfter": {
+        "name": "A clear before-and-after",
+        "description": "Pick two measures before we start, usually cycle time and error rate. We report the same ones after launch."
+      },
+      "team": {
+        "name": "Your team, ready to run it",
+        "description": "Someone on your team owns it after handover, with the tests and documentation to run it."
+      }
+    },
+    "patterns": {
+      "label": "Where this applies",
+      "lead": "An intake queue and a monthly report look unrelated. Both break when information is missing or nobody owns the approval.",
+      "title": "Different workflows, the same failure points.",
+      "closing": "Good first candidates are frequent and painful, with a clear owner and real examples we can test on.",
+      "intake": {
+        "name": "Intake and case handling",
+        "description": "Requests arrive through email, forms, and documents. We turn them into complete cases and send each one to the right owner. Everyone can see what is still open."
+      },
+      "data": {
+        "name": "Data preparation and reconciliation",
+        "description": "We bring spreadsheet and system data into one place. Then we apply the business rules and send gaps back to the owner before anyone relies on the data."
+      },
+      "documents": {
+        "name": "Document and evidence analysis",
+        "description": "We pull the relevant evidence from source material and send uncertain cases to the expert responsible."
+      },
+      "production": {
+        "name": "Deliverable production and approval",
+        "description": "We turn a repeatable method into a production flow for reports, assessments, proposals, or other client deliverables. An expert still reviews before anything goes out."
+      },
+      "reporting": {
+        "name": "Reporting and monitoring",
+        "description": "We collect updates and calculate the measures people use. When a change needs a decision, we flag it before the next review."
+      }
+    },
+    "approach": {
+      "label": "How we work",
+      "lead": "We measure today's baseline first, then the same measures after the change. The numbers decide what to build next.",
+      "title": "Prove the result before you expand.",
+      "measure": {
+        "title": "Measure and test",
+        "description": "We record what happens today, then run the new flow on real examples.",
+        "decision": "Did it improve the result without lowering quality?"
+      },
+      "production": {
+        "title": "Make it ready for production",
+        "description": "We connect the systems and handle exceptions. Human review stays where the work needs it.",
+        "decision": "Can your team use it safely in the real environment?"
+      },
+      "holdsUp": {
+        "title": "See how it holds up",
+        "description": "Once it is running, we watch the agreed measure and fix what breaks. Your team then takes over.",
+        "decision": "Is it worth expanding?"
+      }
+    },
+    "pilot": {
+      "label": "Workflow pilot",
+      "title": "Turn one repeatable workstream into a working AI skill or plugin.",
+      "body": "We map how the workflow runs today, remove the steps nobody needs, and build the smallest reliable version inside the AI environment your team already uses.",
+      "statement": "A workflow pilot takes 4–6 weeks on your real cases and ends with a clear go or <nowrap>no-go</nowrap> for production.",
+      "cta": "How a workflow pilot works",
+      "skill": {
+        "title": "Skill",
+        "description": "Package the methodology, templates, examples, and review points inside an approved AI workspace."
+      },
+      "plugin": {
+        "title": "Plugin",
+        "description": "Connect files, systems, and actions, with deterministic checks around exact work."
+      },
+      "application": {
+        "title": "Application",
+        "description": "Add dedicated software only when shared state, queues, or permissions require it."
+      },
+      "environment": "Run it in your approved AI environment"
+    },
+    "estimate": {
+      "label": "Workflow opportunity estimate",
+      "lead": "Three inputs show how much team capacity a well-suited workflow could return each year.",
+      "title": "Put a number on the opportunity.",
+      "note": "No contact details required"
+    },
+    "faq": {
+      "label": "Before we start",
+      "title": "Common questions.",
+      "aiWorkflow": {
+        "question": "What do you mean by an AI workflow?",
+        "answer": "AI is one part of the workflow. It prepares work that depends on language or context, while software handles calculations, permissions, and hard rules. People still make consequential decisions."
+      },
+      "firstWorkflow": {
+        "question": "What is a good first workflow?",
+        "answer": "Look for work that is frequent and painful, has a known output and clear owner, includes representative examples, and can receive a quick human review."
+      },
+      "platforms": {
+        "question": "Do we need to replace our existing platforms?",
+        "answer": "Usually not. Run the workflow in your approved AI environment, and connect only what it needs. Important instructions, tests, decision rules, and data boundaries stay documented so they can move where the target environment supports them."
+      },
+      "humanControl": {
+        "question": "What remains under human control?",
+        "answer": "People remain responsible for employment, legal, financial, regulated, and commercial decisions. The system can prepare evidence or draft the work, but the accountable person makes the call."
+      },
+      "proof": {
+        "question": "How do you prove the result?",
+        "answer": "Before we build, we agree today's baseline and two or three measures that matter to you, such as cycle time, error rate, or expert hours. We use the same scorecard before and after launch."
+      },
+      "beforeProduction": {
+        "question": "What happens before production?",
+        "answer": "We measure the current process and test the new one on real examples. Production starts only when the result, quality bar, deployment path, and owner are clear."
+      },
+      "itSecurity": {
+        "question": "How do you work with IT, security, and compliance?",
+        "answer": "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, controls, and risk review before production. Connectors use your existing sign-in, get only the permissions they need, and log every call."
+      }
+    },
+    "discuss": {
+      "label": "Get in touch",
+      "title": "Show us the workflow you want to fix.",
+      "lead": "Tell us how it runs today, who owns it, and what a better result looks like. A few real examples are enough to see where AI or software can help.",
+      "closing": "One workflow. One baseline. One measurable result."
+    }
+  },
+  "pilot": {
+    "hero": {
+      "label": "Workflow pilot by Layers",
+      "title": "Turn one repeatable workstream into a working AI skill or plugin.",
+      "lead": "We map how the work runs today, remove unnecessary steps, and define what AI prepares, what software checks, and what stays with your experts.",
+      "body": "Then we build the smallest reliable solution in the AI environment your team already uses. A dedicated application is the next step only when the work requires one.",
+      "statement": "A pilot takes 4–6 weeks on your real cases and ends with a clear go or <nowrap>no-go</nowrap> for production.",
+      "cta": "Discuss one workflow",
+      "environments": "Run it in your approved AI environment. Examples include Claude, ChatGPT, Codex, Gemini, Microsoft Copilot, and internal assistants."
+    },
+    "process": {
+      "label": "Process before platform",
+      "title": "Fix the flow before adding AI.",
+      "body": "Process maps rarely show the email threads, spreadsheet fixes, judgment calls, and local workarounds that keep delivery moving. We work alongside an internal process champion and the people who run it, following real cases from request to approved output.",
+      "emphasis": "The mapping is brief and practical. It shows what should change, what must stay under human control, and the fastest reliable way to put the new flow into use."
+    },
+    "build": {
+      "label": "Use what you already have",
+      "title": "Start with the simplest system that can run the work.",
+      "statement": "Some workflows need a new application. Many do not. We make that decision from the work itself.",
+      "skill": {
+        "name": "Skill",
+        "description": "Package the methodology, templates, examples, and review rules as a reusable skill inside an approved AI workspace."
+      },
+      "plugin": {
+        "name": "Plugin",
+        "description": "Connect the skill to the approved files and systems it needs. Calculations, permissions, and other exact steps run in deterministic software."
+      },
+      "application": {
+        "name": "Application",
+        "description": "Build dedicated software only when several teams need shared queues, persistent records, complex permissions, or external access."
+      }
+    },
+    "workflow": {
+      "label": "One workflow in familiar tools",
+      "title": "Production moves. Judgment stays with experts.",
+      "todayLabel": "Today",
+      "today": "Analysts rerun calculations, rebuild documents, format decks, and trace the latest version through review.",
+      "afterLabel": "After the pilot",
+      "after": "The workflow prepares the package, records each check, and brings experts only the exceptions and final decisions."
+    },
+    "workstreams": {
+      "label": "Good first workstreams",
+      "lead": "A strong first workstream is frequent and painful, has a known output and clear owner, includes representative examples, and can receive a quick human review.",
+      "title": "Start where experts rebuild the same output every time.",
+      "analysis": {
+        "name": "Analysis to client deliverable",
+        "description": "Verify calculations, draft the report, build the presentation, and prepare the review notes."
+      },
+      "research": {
+        "name": "Research to evidence pack",
+        "description": "Work from approved sources, structure the findings, preserve citations, and flag missing evidence."
+      },
+      "proposals": {
+        "name": "Proposal and RFP production",
+        "description": "Apply approved methodology, assemble the response, check the requirements, and send commercial decisions to the owner."
+      },
+      "reporting": {
+        "name": "Recurring reporting",
+        "description": "Reconcile inputs, calculate the measures, draft the commentary, and flag changes that need review."
+      }
+    },
+    "deliverables": {
+      "label": "What we deliver",
+      "title": "A workflow your team can inspect, run, and improve.",
+      "documented": "The workflow, owner, and success measure documented",
+      "package": "A tested, client-owned skill, plugin, or application package",
+      "sourceCode": "Source code for calculations, validation, and integrations",
+      "connections": "Only the system connections the workflow needs",
+      "testCases": "Representative test cases and acceptance criteria",
+      "humanReview": "Human review and escalation rules",
+      "decisionLog": "Decision log, source ownership, and freshness expectations",
+      "releaseHistory": "Release history and a named internal maintainer",
+      "documentation": "Versioned documentation and operating instructions"
+    },
+    "launch": {
+      "label": "Workflow pilot",
+      "lead": "We limit a pilot to one named workstream, one process owner, and one measurable result, then test it on real cases before expanding.",
+      "title": "From business result to working system.",
+      "frame": {
+        "name": "Frame the outcome",
+        "description": "Choose one workstream, name the business result, and record the current measure."
+      },
+      "discover": {
+        "name": "Discover the work",
+        "description": "Map the decisions, exceptions, data, tools, risks, and judgment hidden inside real cases."
+      },
+      "build": {
+        "name": "Redesign and build",
+        "description": "Redesign the sequence, then build the chosen skill, plugin, or application with its checks, permissions, and review points."
+      },
+      "prove": {
+        "name": "Prove and transfer",
+        "description": "Test representative and edge cases, measure the result, train the owner, and transfer the complete package."
+      }
+    },
+    "faq": {
+      "label": "Before we start",
+      "title": "Questions worth settling up front.",
+      "replaceTools": {
+        "question": "Do we need to replace our existing tools?",
+        "answer": "No, not by default. We build inside the tools your team has approved and connect only the files, systems, and actions the workflow needs. We recommend a new application only when the existing environment cannot run the work reliably."
+      },
+      "duration": {
+        "question": "How long does a pilot take?",
+        "answer": "4–6 weeks on your real cases. It ends with a clear go or no-go for production. Where it lands in that range depends on the workflow, data, integrations, and approvals."
+      },
+      "skillReliable": {
+        "question": "Is a skill reliable enough for real work?",
+        "answer": "Yes, when its role is clearly bounded and tested. The skill carries the methodology, examples, templates, and review instructions. Deterministic software handles calculations, validation, permissions, and other hard rules. We test both against representative cases before handover."
+      },
+      "fullApplication": {
+        "question": "When does this need a full application?",
+        "answer": "We recommend a dedicated application when several teams share a queue, the workflow must preserve state between runs, permissions are complex, or external users need access. Otherwise, a skill or plugin is the faster first build."
+      },
+      "modelTie": {
+        "question": "Are we tied to one model?",
+        "answer": "No. Run it in your approved AI environment. Important instructions, tests, decision rules, and data boundaries stay documented so they can move where the target environment supports them."
+      },
+      "ownership": {
+        "question": "Who owns the skills, plugins, and code?",
+        "answer": "You own the client-specific package: skills, plugins, configurations, source code, tests, decision log, release history, and documentation. A named internal maintainer owns the operating handover. Third-party platforms and open-source components remain governed by their existing terms and licenses."
+      },
+      "itSecurity": {
+        "question": "How do you work with IT, security, and compliance?",
+        "answer": "The business owner remains accountable for the workflow. With your technical teams, we agree the data boundary, access, controls, and risk review before production. The scrutiny matches the risk."
+      }
+    },
+    "discuss": {
+      "label": "Discuss one workflow",
+      "title": "Show us what your team rebuilds every time.",
+      "lead": "A few representative inputs and outputs are enough to see whether the right first build is a skill, a plugin, or dedicated software.",
+      "closing": "Start with the work. Then decide what to build."
+    }
+  },
+  "form": {
+    "errors": {
+      "emailRequired": "Enter your work email.",
+      "emailInvalid": "Enter a valid work email.",
+      "workflowRequired": "Describe the workflow you want to discuss."
+    },
+    "notConnected": "This preview form is not connected, so nothing was sent.",
+    "submitFailed": "We couldn’t send your details. Check them and try again.",
+    "thanksScheduled": "Thanks. We have the details. Choose a time. We’ll review them before we meet.",
+    "thanksUnscheduled": "Thanks. We have the details. We’ll review them and get back to you.",
+    "scheduleCta": "Schedule a conversation",
+    "previewOnly": "Preview only: this form is not connected yet, so it cannot send your details.",
+    "emailInstead": "You can instead email <link>{email}</link>.",
+    "email": "Work email",
+    "workflow": "Workflow",
+    "workflowHint": "What keeps repeating, and where do people lose time? Tell us what a good result looks like.",
+    "organization": "Organization",
+    "role": "Role",
+    "optional": "(optional)",
+    "consent": "By sending this form, you authorize us to review your details and respond to your inquiry. See our <link>Privacy Notice</link>.",
+    "submit": "Send the details"
+  },
+  "calculator": {
+    "scenarios": {
+      "cautious": {
+        "label": "Cautious",
+        "inline": "cautious"
+      },
+      "planning": {
+        "label": "Planning",
+        "inline": "planning"
+      },
+      "stretch": {
+        "label": "Stretch",
+        "inline": "stretch"
+      }
+    },
+    "currentLabel": "Current workflow",
+    "currentTitle": "Use the work as it runs today.",
+    "currency": "Currency",
+    "people": "People doing this work",
+    "peopleHint": "Count regular contributors, not occasional approvers.",
+    "hours": "Hours per person each week",
+    "hoursHint": "Use an average across the people counted above.",
+    "cost": "Annual employment cost per person ({currency})",
+    "costHint": "Salary plus employer taxes and benefits. A blended estimate is fine.",
+    "scenarioLegend": "Illustrative capacity scenarios",
+    "scenarioAria": "Illustrative capacity scenario",
+    "scenarioHint": "Choose a scenario to explore the opportunity. These are not Layers benchmarks, forecasts, or guaranteed results.",
+    "resultLabel": "Working estimate",
+    "annualValue": "Estimated annual capacity value",
+    "hoursMoved": "{hours} hours could move from repeat handling to higher-value work each year.",
+    "currentValue": "Current workflow value",
+    "hoursReturned": "Hours returned",
+    "weeksReturned": "Working weeks returned",
+    "disclaimer": "This estimates capacity, not guaranteed cash or headcount savings. It excludes implementation and model costs.",
+    "scenarioNote": "This uses the {scenario} scenario: {percent}% of repeat effort returned for a suitable workflow redesigned end to end. We validate the real result against your workflow.",
+    "method": "Method: {people} people × {hours}/{workweek} of a workweek × {cost} annual cost × {percent}% · Hours use {weeks} working weeks",
+    "emailNotConnected": "Email delivery is not connected in this preview, so nothing was sent.",
+    "emailSent": "Sent. Check your inbox for the estimate.",
+    "emailFailed": "We couldn’t send the estimate. Check the email and try again.",
+    "copyTitle": "Send a copy to your inbox.",
+    "copyBody": "We'll include your inputs, result, and calculation method.",
+    "noPaywall": "No paywall",
+    "name": "Name",
+    "optional": "(optional)",
+    "emailLabel": "Work email",
+    "emailConsent": "Email my estimate and occasional workflow insights. Unsubscribe anytime.",
+    "privacy": "We use these details to send the estimate and record your email preference. See our <link>Privacy Notice</link>.",
+    "sendEstimate": "Email my estimate",
+    "estimateSent": "Estimate sent",
+    "keepNote": "Keep the inputs, result, and calculation method for your review.",
+    "reveal": "Email me these results"
+  },
+  "legal": {
+    "englishOnlyNotice": "The legal text on this page is available in English only."
+  },
+  "api": {
+    "originRejected": "Request origin was not accepted.",
+    "tooLarge": "Request is too large.",
+    "invalidBody": "Request body is invalid.",
+    "checkRequiredFields": "Check the required fields.",
+    "checkEstimateFields": "Check the estimate and email fields.",
+    "emailNotConfigured": "Email delivery is not configured.",
+    "emailNotDelivered": "Email could not be delivered."
+  },
+  "emails": {
+    "estimate": {
+      "subject": "Your Layers workflow opportunity estimate",
+      "greetingNamed": "Hi {name},",
+      "greetingAnonymous": "Hello,",
+      "title": "Your Layers workflow opportunity estimate",
+      "preheader": "Your estimate is ready. See the capacity value and the next useful step.",
+      "eyebrow": "Workflow opportunity estimate",
+      "annualValue": "Estimated annual capacity value",
+      "hoursReturned": "Hours returned",
+      "weeksReturned": "Working weeks returned",
+      "currentValue": "Current workflow value",
+      "howCalculated": "How this was calculated",
+      "inputsLabel": "Inputs:",
+      "inputsBody": "{people} people × {hours} hours per person each week × {cost} annual employment cost.",
+      "inputsBodyHtml": "{people} people × {hours} hours each week × {cost} annual employment cost.",
+      "scenarioLabel": "Illustrative capacity scenario:",
+      "scenarioLabelHtml": "Illustrative scenario:",
+      "scenarioValue": "{label} ({percent}% of repeat effort returned)",
+      "methodText": "Method: {weeks} working weeks for a suitable recurring workflow redesigned end to end.",
+      "methodHtml": "The model uses {weeks} working weeks.",
+      "nextStepText": "This estimate shows where to look. The next step is to map the workflow, test the assumptions, and decide whether a skill, plugin, or application is the smallest reliable solution.",
+      "ctaTitle": "Turn the number into a workflow decision.",
+      "ctaBody": "We can map the work, test the assumptions, and identify whether a skill, plugin, or application is the smallest reliable solution.",
+      "discussLabel": "Discuss one workflow",
+      "rerunLabel": "Run another estimate",
+      "disclaimer": "This is a capacity estimate, not guaranteed cash or headcount savings. It excludes implementation and model costs.",
+      "operatedBy": "Layers is operated by {legalName}.",
+      "privacy": "Privacy",
+      "unsubscribeText": "To stop occasional workflow insights, reply with unsubscribe.",
+      "unsubscribeHtml": "To stop occasional workflow insights, reply with “unsubscribe.”"
+    }
+  }
+}

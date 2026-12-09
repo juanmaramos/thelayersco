@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl"
 import type { ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
@@ -87,10 +88,11 @@ const platforms = [
   { name: "Codex", mark: <OpenAIMark /> },
   { name: "Gemini", mark: <GeminiMark /> },
   { name: "Microsoft Copilot", mark: <CopilotMark /> },
-  { name: "Your internal assistant", mark: <InternalAssistantMark /> },
+  { name: null, mark: <InternalAssistantMark /> },
 ] satisfies ReadonlyArray<{
   mark?: ReactNode
-  name: string
+  // null means the name comes from the catalog (it is translated).
+  name: string | null
 }>
 
 type PlatformLogoStripProps = {
@@ -104,19 +106,24 @@ export function PlatformLogoStrip({
   marks = true,
   tone = "default",
 }: PlatformLogoStripProps) {
+  const t = useTranslations("platforms")
+
   return (
     <div className={cn("mt-4", className)}>
       <ul
-        aria-label="Supported AI environments"
+        aria-label={t("ariaLabel")}
         className={cn(
           "grid grid-cols-2 gap-x-6 gap-y-3.5 text-[0.8125rem] leading-none font-medium tracking-[-0.01em] sm:flex sm:flex-wrap sm:gap-x-7",
           tone === "inverse" ? "text-on-ink" : "text-ink"
         )}
       >
         {platforms.map((platform) => (
-          <li className="flex items-center gap-1.5" key={platform.name}>
+          <li
+            className="flex items-center gap-1.5"
+            key={platform.name ?? "internal-assistant"}
+          >
             {marks && "mark" in platform ? platform.mark : null}
-            <span>{platform.name}</span>
+            <span>{platform.name ?? t("internalAssistant")}</span>
           </li>
         ))}
       </ul>
@@ -127,7 +134,7 @@ export function PlatformLogoStrip({
             tone === "inverse" ? "text-on-ink-muted" : "text-muted-foreground"
           )}
         >
-          Product names and marks belong to their owners.
+          {t("trademarks")}
         </p>
       ) : null}
     </div>

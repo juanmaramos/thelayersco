@@ -66,4 +66,68 @@ describe("POST /api/contact", () => {
 
     expect(response.status).toBe(403)
   })
+
+  it("answers in Spanish when Spanish is on and the form sent es", async () => {
+    vi.stubEnv("NEXT_PUBLIC_ENABLE_ES", "true")
+    vi.resetModules()
+    const { POST: localizedPost } = await import("./route")
+
+    const response = await localizedPost(
+      request({ email: "", locale: "es", workflow: "", website: "" })
+    )
+
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({
+      error: "Revisa los campos obligatorios.",
+    })
+  })
+
+  it("answers in English when Spanish is off even if the form sent es", async () => {
+    vi.stubEnv("NEXT_PUBLIC_ENABLE_ES", "")
+    vi.resetModules()
+    const { POST: localizedPost } = await import("./route")
+
+    const response = await localizedPost(
+      request({ email: "", locale: "es", workflow: "", website: "" })
+    )
+
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({
+      error: "Check the required fields.",
+    })
+  })
+
+  it("labels the internal copy with the page language for Spanish only", async () => {
+    vi.stubEnv("NEXT_PUBLIC_ENABLE_ES", "true")
+    vi.stubEnv("RESEND_API_KEY", "test-key")
+    vi.stubEnv("EMAIL_FROM", "Layers <hello@thelayersco.com>")
+    vi.stubEnv("CONTACT_TO_EMAIL", "owner@example.com")
+    vi.resetModules()
+    const fetchMock = vi.fn().mockResolvedValue(deliveryResponse())
+    vi.stubGlobal("fetch", fetchMock)
+    const { POST: localizedPost } = await import("./route")
+
+    await localizedPost(
+      request({
+        email: "operador@example.com",
+        locale: "es",
+        workflow: "Preparar un informe operativo recurrente.",
+        website: "",
+      })
+    )
+    await localizedPost(
+      request({
+        email: "operator@example.com",
+        locale: "en",
+        workflow: "Prepare a recurring operating report.",
+        website: "",
+      })
+    )
+
+    const [spanish, english] = fetchMock.mock.calls.map(([, init]) =>
+      JSON.parse(String(init.body))
+    )
+    expect(spanish.text).toContain("Page language: es")
+    expect(english.text).not.toContain("Page language")
+  })
 })

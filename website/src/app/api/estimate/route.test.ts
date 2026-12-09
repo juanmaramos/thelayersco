@@ -114,4 +114,81 @@ describe("POST /api/estimate", () => {
     expect(response.status).toBe(400)
     expect(fetchMock).not.toHaveBeenCalled()
   })
+
+  it("sends the confirmation email in Spanish when Spanish is on", async () => {
+    vi.stubEnv("NEXT_PUBLIC_ENABLE_ES", "true")
+    vi.stubEnv("NEXT_PUBLIC_CANONICAL_URL", "https://thelayersco.com")
+    vi.stubEnv("RESEND_API_KEY", "test-key")
+    vi.stubEnv("EMAIL_FROM", "Layers <hello@thelayersco.com>")
+    vi.stubEnv("CONTACT_TO_EMAIL", "owner@example.com")
+    vi.resetModules()
+    const fetchMock = vi.fn().mockResolvedValue(deliveryResponse())
+    vi.stubGlobal("fetch", fetchMock)
+    const { POST: localizedPost } = await import("./route")
+
+    const response = await localizedPost(
+      request({
+        annualEmploymentCost: 75_000,
+        capacityReturnPercent: 50,
+        consent: true,
+        currency: "EUR",
+        email: "operador@example.com",
+        hoursPerPersonPerWeek: 10,
+        locale: "es",
+        name: "Ada",
+        people: 6,
+        website: "",
+      })
+    )
+
+    expect(response.status).toBe(200)
+    const bodies = fetchMock.mock.calls.map(([, init]) =>
+      JSON.parse(String(init.body))
+    )
+    const recipient = bodies.find((body) => body.to === "operador@example.com")
+    expect(recipient.subject).toBe(
+      "Tu estimación de oportunidad de flujo de trabajo de Layers"
+    )
+    expect(recipient.text).toContain("Hola Ada,")
+    expect(recipient.text).toContain("Planificación (50% del esfuerzo")
+    expect(recipient.text).toContain("responde con «baja»")
+    expect(recipient.text).toContain("https://thelayersco.com/es?utm_source")
+    expect(recipient.text).toContain("https://thelayersco.com/es/privacy")
+    expect(recipient.html).toContain('<html lang="es">')
+    expect(recipient.html).toContain(
+      "Convierte la cifra en una decisión sobre el flujo de trabajo."
+    )
+    expect(recipient.html).not.toContain("Turn the number")
+  })
+
+  it("keeps the English email when Spanish is off, even if es is requested", async () => {
+    vi.stubEnv("NEXT_PUBLIC_ENABLE_ES", "")
+    vi.stubEnv("RESEND_API_KEY", "test-key")
+    vi.stubEnv("EMAIL_FROM", "Layers <hello@thelayersco.com>")
+    vi.stubEnv("CONTACT_TO_EMAIL", "owner@example.com")
+    vi.resetModules()
+    const fetchMock = vi.fn().mockResolvedValue(deliveryResponse())
+    vi.stubGlobal("fetch", fetchMock)
+    const { POST: localizedPost } = await import("./route")
+
+    await localizedPost(
+      request({
+        annualEmploymentCost: 75_000,
+        capacityReturnPercent: 50,
+        consent: true,
+        currency: "USD",
+        email: "operator@example.com",
+        hoursPerPersonPerWeek: 10,
+        locale: "es",
+        people: 6,
+        website: "",
+      })
+    )
+
+    const recipient = fetchMock.mock.calls
+      .map(([, init]) => JSON.parse(String(init.body)))
+      .find((body) => body.to === "operator@example.com")
+    expect(recipient.subject).toBe("Your Layers workflow opportunity estimate")
+    expect(recipient.html).toContain('<html lang="en">')
+  })
 })

@@ -9,6 +9,8 @@ import {
   type FormEvent,
 } from "react"
 
+import { useLocale, useTranslations } from "next-intl"
+
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -26,6 +28,8 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@/components/ui/toggle-group"
+import { formattingTags, type Locale } from "@/i18n/config"
+import { localizeHref } from "@/i18n/href"
 import { trackLandingEvent } from "@/lib/analytics"
 import {
   CAPACITY_RETURN_SCENARIOS,
@@ -58,6 +62,10 @@ type WorkflowOpportunityCalculatorProps = {
 export function WorkflowOpportunityCalculator({
   emailEndpoint,
 }: WorkflowOpportunityCalculatorProps) {
+  const t = useTranslations("calculator")
+  const tCommon = useTranslations("common")
+  const locale = useLocale() as Locale
+  const formatTag = formattingTags[locale]
   const peopleId = useId()
   const hoursId = useId()
   const costId = useId()
@@ -101,16 +109,16 @@ export function WorkflowOpportunityCalculator({
 
   const currencyFormatter = useMemo(
     () =>
-      new Intl.NumberFormat("en", {
+      new Intl.NumberFormat(formatTag, {
         currency,
         maximumFractionDigits: 0,
         style: "currency",
       }),
-    [currency]
+    [currency, formatTag]
   )
   const wholeNumberFormatter = useMemo(
-    () => new Intl.NumberFormat("en", { maximumFractionDigits: 0 }),
-    []
+    () => new Intl.NumberFormat(formatTag, { maximumFractionDigits: 0 }),
+    [formatTag]
   )
   const handleCurrencyChange = useCallback(
     (values: string[]) => {
@@ -179,9 +187,7 @@ export function WorkflowOpportunityCalculator({
       }
 
       if (!emailEndpoint) {
-        setEmailStatus(
-          "Email delivery is not connected in this preview, so nothing was sent."
-        )
+        setEmailStatus(t("emailNotConnected"))
         trackLandingEvent("submit_failure", { reason: "not_configured" })
         return
       }
@@ -204,6 +210,7 @@ export function WorkflowOpportunityCalculator({
             hoursPerPersonPerWeek,
             annualEmploymentCost,
             capacityReturnPercent,
+            locale,
           }),
         })
 
@@ -212,10 +219,10 @@ export function WorkflowOpportunityCalculator({
         }
 
         setEmailSent(true)
-        setEmailStatus("Sent. Check your inbox for the estimate.")
+        setEmailStatus(t("emailSent"))
         trackLandingEvent("submit_success", { source: "calculator" })
       } catch {
-        setEmailStatus("We couldn’t send the estimate. Check the email and try again.")
+        setEmailStatus(t("emailFailed"))
         trackLandingEvent("submit_failure", { reason: "request_failed" })
       } finally {
         setIsEmailSending(false)
@@ -228,7 +235,9 @@ export function WorkflowOpportunityCalculator({
       emailConsent,
       emailEndpoint,
       hoursPerPersonPerWeek,
+      locale,
       people,
+      t,
     ]
   )
 
@@ -236,17 +245,17 @@ export function WorkflowOpportunityCalculator({
     <div className="grid md:grid-cols-12">
       <div className="border-b border-line p-6 sm:p-9 md:col-span-5 md:border-r md:border-b-0 lg:p-12">
         <div>
-          <p className="operational-label text-muted-foreground">Current workflow</p>
+          <p className="operational-label text-muted-foreground">{t("currentLabel")}</p>
           <h3 className="mt-4 max-w-[18ch] font-editorial text-[1.75rem] leading-[1.15] font-normal tracking-[-0.01em]">
-            Use the work as it runs today.
+            {t("currentTitle")}
           </h3>
         </div>
 
         <FieldGroup className="mt-10 gap-7">
           <FieldSet>
-            <FieldLegend variant="label">Currency</FieldLegend>
+            <FieldLegend variant="label">{t("currency")}</FieldLegend>
             <ToggleGroup
-              aria-label="Currency"
+              aria-label={t("currency")}
               className="w-full"
               onValueChange={handleCurrencyChange}
               spacing={0}
@@ -262,7 +271,7 @@ export function WorkflowOpportunityCalculator({
           </FieldSet>
 
           <Field>
-            <FieldLabel htmlFor={peopleId}>People doing this work</FieldLabel>
+            <FieldLabel htmlFor={peopleId}>{t("people")}</FieldLabel>
             <Input
               id={peopleId}
               max={500}
@@ -272,12 +281,12 @@ export function WorkflowOpportunityCalculator({
               value={people}
             />
             <FieldDescription>
-              Count regular contributors, not occasional approvers.
+              {t("peopleHint")}
             </FieldDescription>
           </Field>
 
           <Field>
-            <FieldLabel htmlFor={hoursId}>Hours per person each week</FieldLabel>
+            <FieldLabel htmlFor={hoursId}>{t("hours")}</FieldLabel>
             <Input
               id={hoursId}
               max={40}
@@ -288,13 +297,13 @@ export function WorkflowOpportunityCalculator({
               value={hoursPerPersonPerWeek}
             />
             <FieldDescription>
-              Use an average across the people counted above.
+              {t("hoursHint")}
             </FieldDescription>
           </Field>
 
           <Field>
             <FieldLabel htmlFor={costId}>
-              Annual employment cost per person ({currency})
+              {t("cost", { currency })}
             </FieldLabel>
             <Input
               id={costId}
@@ -306,14 +315,14 @@ export function WorkflowOpportunityCalculator({
               value={annualEmploymentCost}
             />
             <FieldDescription>
-              Salary plus employer taxes and benefits. A blended estimate is fine.
+              {t("costHint")}
             </FieldDescription>
           </Field>
 
           <FieldSet>
-            <FieldLegend variant="label">Illustrative capacity scenarios</FieldLegend>
+            <FieldLegend variant="label">{t("scenarioLegend")}</FieldLegend>
             <ToggleGroup
-              aria-label="Illustrative capacity scenario"
+              aria-label={t("scenarioAria")}
               className="w-full"
               onValueChange={handleCapacityReturnChange}
               spacing={1}
@@ -326,7 +335,7 @@ export function WorkflowOpportunityCalculator({
                   key={scenario.percent}
                   value={String(scenario.percent)}
                 >
-                  <span>{scenario.label}</span>
+                  <span>{t(`scenarios.${scenario.key}.label` as const)}</span>
                   <span className="text-xs tabular-nums">
                     {scenario.percent}%
                   </span>
@@ -334,8 +343,7 @@ export function WorkflowOpportunityCalculator({
               ))}
             </ToggleGroup>
             <FieldDescription>
-              Choose a scenario to explore the opportunity. These are not
-              Layers benchmarks, forecasts, or guaranteed results.
+              {t("scenarioHint")}
             </FieldDescription>
           </FieldSet>
         </FieldGroup>
@@ -343,32 +351,34 @@ export function WorkflowOpportunityCalculator({
 
       <div className="flex flex-col justify-between p-6 sm:p-9 md:col-span-7 lg:p-12">
         <div>
-          <p className="operational-label text-muted-foreground">Working estimate</p>
+          <p className="operational-label text-muted-foreground">{t("resultLabel")}</p>
           <p className="mt-8 text-sm leading-6 text-muted-foreground">
-            Estimated annual capacity value
+            {t("annualValue")}
           </p>
           <output className="mt-2 block type-figure text-signal-strong text-[clamp(3.25rem,6.5vw,6rem)]">
             {currencyFormatter.format(result.returnedCapacityValue)}
           </output>
           <p className="mt-7 max-w-[38ch] text-lg leading-8 text-muted-foreground">
-            {wholeNumberFormatter.format(result.returnedHours)} hours could move from repeat handling to higher-value work each year.
+            {t("hoursMoved", {
+              hours: wholeNumberFormatter.format(result.returnedHours),
+            })}
           </p>
 
           <dl className="mt-10 grid gap-x-6 tabular-nums sm:grid-cols-3">
             <div className="border-t border-line-strong py-4">
-              <dt className="text-xs leading-5 text-muted-foreground">Current workflow value</dt>
+              <dt className="text-xs leading-5 text-muted-foreground">{t("currentValue")}</dt>
               <dd className="mt-2 text-xl font-medium text-foreground">
                 {currencyFormatter.format(result.currentAnnualEffortValue)}
               </dd>
             </div>
             <div className="border-t border-line-strong py-4">
-              <dt className="text-xs leading-5 text-muted-foreground">Hours returned</dt>
+              <dt className="text-xs leading-5 text-muted-foreground">{t("hoursReturned")}</dt>
               <dd className="mt-2 text-xl font-medium text-foreground">
                 {wholeNumberFormatter.format(result.returnedHours)}
               </dd>
             </div>
             <div className="border-t border-line-strong py-4">
-              <dt className="text-xs leading-5 text-muted-foreground">Working weeks returned</dt>
+              <dt className="text-xs leading-5 text-muted-foreground">{t("weeksReturned")}</dt>
               <dd className="mt-2 text-xl font-medium text-foreground">
                 {wholeNumberFormatter.format(result.returnedHours / HOURS_PER_WORKWEEK)}
               </dd>
@@ -379,13 +389,23 @@ export function WorkflowOpportunityCalculator({
         <div className="mt-14">
           <Separator className="bg-line" />
           <p className="mt-7 max-w-[48ch] text-sm leading-6 text-muted-foreground">
-            This estimates capacity, not guaranteed cash or headcount savings. It excludes implementation and model costs.
+            {t("disclaimer")}
           </p>
           <p className="mt-3 max-w-[54ch] text-xs leading-5 text-muted-foreground">
-            This uses the {selectedScenario.label.toLowerCase()} scenario: {capacityReturnPercent}% of repeat effort returned for a suitable workflow redesigned end to end. We validate the real result against your workflow.
+            {t("scenarioNote", {
+              scenario: t(`scenarios.${selectedScenario.key}.inline` as const),
+              percent: capacityReturnPercent,
+            })}
           </p>
           <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            Method: {people} people × {hoursPerPersonPerWeek}/{HOURS_PER_WORKWEEK} of a workweek × {currencyFormatter.format(annualEmploymentCost)} annual cost × {capacityReturnPercent}% · Hours use {WORKING_WEEKS_PER_YEAR} working weeks
+            {t("method", {
+              people,
+              hours: hoursPerPersonPerWeek,
+              workweek: HOURS_PER_WORKWEEK,
+              cost: currencyFormatter.format(annualEmploymentCost),
+              percent: capacityReturnPercent,
+              weeks: WORKING_WEEKS_PER_YEAR,
+            })}
           </p>
           {showEmailForm ? (
             <form
@@ -404,21 +424,22 @@ export function WorkflowOpportunityCalculator({
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <h4 className="text-xl font-semibold tracking-[-0.025em]">
-                    Send a copy to your inbox.
+                    {t("copyTitle")}
                   </h4>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    We&apos;ll include your inputs, result, and calculation method.
+                    {t("copyBody")}
                   </p>
                 </div>
                 <span className="text-xs text-muted-foreground">
-                  No paywall
+                  {t("noPaywall")}
                 </span>
               </div>
 
               <FieldGroup className="mt-7 grid gap-5 sm:grid-cols-2">
                 <Field>
                   <FieldLabel htmlFor={estimateNameId}>
-                    Name <span className="font-normal">(optional)</span>
+                    {t("name")}{" "}
+                    <span className="font-normal">{t("optional")}</span>
                   </FieldLabel>
                   <Input
                     autoComplete="name"
@@ -428,7 +449,7 @@ export function WorkflowOpportunityCalculator({
                 </Field>
                 <Field>
                   <FieldLabel htmlFor={estimateEmailId}>
-                    Work email
+                    {t("emailLabel")}
                   </FieldLabel>
                   <Input
                     autoComplete="email"
@@ -451,20 +472,21 @@ export function WorkflowOpportunityCalculator({
                   className="max-w-[58ch] text-sm leading-6"
                   htmlFor={estimateConsentId}
                 >
-                  Email my estimate and occasional workflow insights. Unsubscribe anytime.
+                  {t("emailConsent")}
                 </FieldLabel>
               </Field>
 
               <p className="mt-4 max-w-[58ch] text-xs leading-5 text-muted-foreground">
-                We use these details to send the estimate and record your email
-                preference. See our {" "}
-                <a
-                  className="font-semibold underline underline-offset-4"
-                  href="/privacy"
-                >
-                  Privacy Notice
-                </a>
-                .
+                {t.rich("privacy", {
+                  link: (chunks) => (
+                    <a
+                      className="font-semibold underline underline-offset-4"
+                      href={localizeHref("/privacy", locale)}
+                    >
+                      {chunks}
+                    </a>
+                  ),
+                })}
               </p>
 
               {emailStatus ? (
@@ -485,13 +507,13 @@ export function WorkflowOpportunityCalculator({
                 {isEmailSending ? (
                   <>
                     <Spinner data-icon="inline-start" />
-                    Sending…
+                    {tCommon("sending")}
                   </>
                 ) : emailSent ? (
-                  "Estimate sent"
+                  t("estimateSent")
                 ) : (
                   <>
-                    Email my estimate
+                    {t("sendEstimate")}
                   </>
                 )}
               </Button>
@@ -499,7 +521,7 @@ export function WorkflowOpportunityCalculator({
           ) : (
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-[34ch] text-sm leading-6 text-muted-foreground">
-                Keep the inputs, result, and calculation method for your review.
+                {t("keepNote")}
               </p>
               <Button
                 aria-controls={emailPanelId}
@@ -509,7 +531,7 @@ export function WorkflowOpportunityCalculator({
                 type="button"
                 variant="outline"
               >
-                Email me these results
+                {t("reveal")}
               </Button>
             </div>
           )}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { requireLocale } from "@/i18n/server"
 import { VersionTwoRoute } from "@/components/version-two/version-two-route"
 import { siteConfig } from "@/lib/site-config"
 
@@ -12,6 +13,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function VersionTwoStillLife() {
+export default async function VersionTwoStillLife({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale: localeParam } = await params
+  requireLocale(localeParam)
+
   return <VersionTwoRoute heroBackground="still-life" />
 }

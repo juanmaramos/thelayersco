@@ -81,7 +81,6 @@ const analyticsReady = Boolean(
 export const siteConfig = {
   companyName: configuredCompanyName ?? "Layers",
   companyNameIsFallback: configuredCompanyName === null,
-  publicLocation: "Working from Miami, Madrid and Dubai.",
   contactEmail: readValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   formEndpoint,
   estimateEndpoint,
@@ -101,6 +100,3 @@ export const siteConfig = {
       estimateEndpoint
   ),
 } as const
-
-export const siteDescription =
-  "Layers redesigns recurring business workflows and builds AI-enabled systems that teams can control and measure."
