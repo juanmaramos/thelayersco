@@ -64,6 +64,14 @@ export function SiteFooter({
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    className={linkClassName}
+                    href={localizeHref("/talent", locale)}
+                  >
+                    {t("talentLink")}
+                  </a>
+                </li>
                 {contactEmail ? (
                   <li>
                     <a

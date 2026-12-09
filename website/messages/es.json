@@ -43,7 +43,8 @@
     "privacy": "Privacidad",
     "terms": "Términos",
     "copyright": "© {year} - The Layers Co.",
-    "language": "Idioma"
+    "language": "Idioma",
+    "talentLink": "AI-native talent"
   },
   "languages": {
     "en": {
@@ -385,6 +386,28 @@
       "lead": "Unas pocas entradas y salidas representativas bastan para ver si la mejor primera construcción es una skill, un plugin o software específico.",
       "closing": "Empieza por el trabajo. Después decide qué construir."
     }
+  },
+  "talent": {
+    "eyebrow": "Rhams Talent with Layers",
+    "headline": "Personas que se hagan cargo de los procesos que funcionan con IA.",
+    "body": "Un proceso solo mejora si alguien se hace cargo de él. Cuando un sistema ya está en producción, alguien tiene que manejarlo, revisarlo y seguir mejorándolo. Te ayudamos a encontrar a esas personas.",
+    "rolesHeading": "Perfiles con los que te ayudamos",
+    "roles": {
+      "workflow": "Responsables de procesos y operaciones",
+      "automation": "Ingenieros de automatización y de IA",
+      "data": "Perfiles de datos y evaluación",
+      "peopleOps": "Perfiles de operaciones de personas y tecnología de RR. HH."
+    },
+    "otherRolesNote": "También buscamos otros perfiles si un cliente nos lo pide.",
+    "howHeading": "Cómo trabajamos",
+    "steps": {
+      "one": "Nos cuentas el puesto.",
+      "two": "Buscamos, entrevistamos y te presentamos una lista corta de personas que encajan.",
+      "three": "Tú decides a quién contratar."
+    },
+    "cta": "Cuéntanos qué puesto buscas",
+    "contactSubject": "Consulta sobre un puesto",
+    "smallPrint": "Cómo tratamos tus datos: <link>thelayersco.com/privacy#talent</link>"
   },
   "forms": {
     "errors": {

@@ -43,7 +43,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "copyright": "© {year} - The Layers Co.",
-    "language": "Language"
+    "language": "Language",
+    "talentLink": "AI-native talent"
   },
   "languages": {
     "en": {
@@ -385,6 +386,28 @@
       "lead": "A few representative inputs and outputs are enough to see whether the right first build is a skill, a plugin, or dedicated software.",
       "closing": "Start with the work. Then decide what to build."
     }
+  },
+  "talent": {
+    "eyebrow": "Rhams Talent with Layers",
+    "headline": "People to own the workflows that run on AI.",
+    "body": "A workflow only improves if someone owns it. Once a system is in production, someone has to run it, check it and keep improving it. We help you find those people.",
+    "rolesHeading": "Roles we help with",
+    "roles": {
+      "workflow": "Workflow and operations owners",
+      "automation": "Automation and AI engineers",
+      "data": "Data and evaluation roles",
+      "peopleOps": "People-operations and HR-technology roles"
+    },
+    "otherRolesNote": "We also take on other roles when a client asks.",
+    "howHeading": "How it works",
+    "steps": {
+      "one": "You tell us the role.",
+      "two": "We search, interview and share a short list of people who fit it.",
+      "three": "You decide who to hire."
+    },
+    "cta": "Tell us about a role",
+    "contactSubject": "Role enquiry",
+    "smallPrint": "How we handle your data: <link>thelayersco.com/privacy#talent</link>"
   },
   "forms": {
     "errors": {

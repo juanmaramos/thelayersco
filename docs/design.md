@@ -264,6 +264,8 @@ A text-led page on a 12-column grid. The homepage hero is the only place where t
 
 **Workflow-pilot page order:** paper hero, process before platform, build options band, before and after, good first workstreams, what we deliver, the four pilot steps, questions, discuss.
 
+**Talent page order:** paper hero, roles we help with, how it works with the Talent contact button; no cobalt band, print or animation. Reached from the footer only; `src/lib/talent.ts` holds the mailbox, privacy and indexing switches.
+
 Do not add a long measurement lesson, duplicate step lists, an exhaustive service inventory or detailed technical architecture to a marketing page.
 
 ## Motion

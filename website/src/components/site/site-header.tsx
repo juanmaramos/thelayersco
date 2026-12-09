@@ -22,12 +22,14 @@ type SiteHeaderProps = {
   brandHref?: string
   companyName: string
   ctaHref?: string
+  ctaLabel?: string
 }
 
 export function SiteHeader({
   brandHref = "/",
   companyName,
   ctaHref = "#discuss",
+  ctaLabel: ctaLabelOverride,
 }: SiteHeaderProps) {
   const t = useTranslations("header")
   const locale = useLocale()
@@ -41,7 +43,7 @@ export function SiteHeader({
     ],
     [t]
   )
-  const ctaLabel = t("cta")
+  const ctaLabel = ctaLabelOverride ?? t("cta")
   const [activeAnchorHref, setActiveAnchorHref] = useState<string | null>(null)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
