@@ -48,11 +48,9 @@
   },
   "languages": {
     "en": {
-      "short": "EN",
       "name": "English"
     },
     "es": {
-      "short": "ES",
       "name": "Español"
     }
   },

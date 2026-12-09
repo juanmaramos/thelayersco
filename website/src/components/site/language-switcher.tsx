@@ -27,14 +27,13 @@ export function LanguageSwitcher({ linkClassName }: { linkClassName: string }) {
       {enabledLocales.map((option: Locale) => (
         <a
           aria-current={option === locale ? "true" : undefined}
-          aria-label={t(`${option}.name`)}
           className={cn(linkClassName, option === locale && "text-on-ink")}
           href={localizeHref(pathname, option)}
           hrefLang={option}
           key={option}
           lang={option}
         >
-          {t(`${option}.short`)}
+          {t(`${option}.name`)}
         </a>
       ))}
     </div>
