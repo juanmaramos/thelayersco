@@ -66,7 +66,7 @@ export function TalentPage() {
                 {t("rolesHeading")}
               </h2>
               <div className="md:col-span-9">
-                <div className="flex flex-col gap-10">
+                <div className="flex flex-col gap-16">
                   {roleGroups.map((group) => (
                     <div key={group.label}>
                       <h3 className="side-label mb-4">
@@ -75,7 +75,7 @@ export function TalentPage() {
                       <ul>
                         {group.items.map((item) => (
                           <li
-                            className="border-t border-line py-4 type-title first:border-t-0 first:pt-0"
+                            className="border-t border-line py-4 type-title first:border-ink"
                             key={item}
                           >
                             {t(item)}
