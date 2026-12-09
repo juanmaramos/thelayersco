@@ -7,7 +7,7 @@ export const talentConfig = {
   // Launch blocker: the privacy notice has no #talent section yet, so the
   // small-print link stays off until it does. Do not set this before then.
   privacyHref: null as string | null,
-  showOtherRolesNote: true,
+  showOtherRolesNote: false,
   // Noindex, no sitemap entry until Juan approves the page for search.
   indexable: false,
 } as const
