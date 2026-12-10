@@ -240,7 +240,7 @@ export function WorkflowOpportunityCalculator({
       <div className="border-b border-line p-6 sm:p-9 md:col-span-5 md:border-r md:border-b-0 lg:p-12">
         <div>
           <p className="operational-label text-muted-foreground">{t("currentLabel")}</p>
-          <h3 className="mt-4 max-w-[18ch] font-editorial text-[1.75rem] leading-[1.15] font-normal tracking-[-0.01em]">
+          <h3 className="mt-4 max-w-[18ch] text-[1.75rem] leading-[1.15] font-normal tracking-[-0.01em]">
             {t("currentTitle")}
           </h3>
         </div>

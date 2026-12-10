@@ -109,9 +109,9 @@ export function buildEstimateEmail({
             </tr>
             <tr>
               <td style="padding:36px 32px 38px;background-color:#1754d1;color:#f4f7fa;">
-                <p style="margin:0 0 16px;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:18px;letter-spacing:1.3px;text-transform:uppercase;">${escapeHtml(t("eyebrow"))}</p>
+                <p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;">${escapeHtml(t("eyebrow"))}</p>
                 <p style="margin:0 0 8px;font-size:15px;line-height:24px;">${escapeHtml(t("annualValue"))}</p>
-                <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:52px;line-height:56px;letter-spacing:-2px;">${escapeHtml(estimatedAnnualCapacityValue)}</p>
+                <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:52px;line-height:56px;letter-spacing:-2px;">${escapeHtml(estimatedAnnualCapacityValue)}</p>
               </td>
             </tr>
             <tr>
@@ -135,7 +135,7 @@ export function buildEstimateEmail({
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:24px;border-collapse:collapse;background-color:#eaf0f4;">
                   <tr>
                     <td style="padding:20px;">
-                      <p style="margin:0 0 8px;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:#1754d1;">${escapeHtml(t("howCalculated"))}</p>
+                      <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#1754d1;">${escapeHtml(t("howCalculated"))}</p>
                       <p style="margin:0 0 8px;font-size:14px;line-height:22px;"><strong>${escapeHtml(t("inputsLabel"))}</strong> ${escapeHtml(inputsBodyHtml)}</p>
                       <p style="margin:0;font-size:14px;line-height:22px;"><strong>${escapeHtml(t("scenarioLabelHtml"))}</strong> ${escapeHtml(capacityAssumption)}. ${escapeHtml(t("methodHtml", { weeks }))}</p>
                     </td>
@@ -145,7 +145,7 @@ export function buildEstimateEmail({
             </tr>
             <tr>
               <td style="padding:32px;background-color:#e5ecff;border-top:1px solid #c8d2dc;">
-                <p style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:34px;letter-spacing:-0.6px;">${escapeHtml(t("ctaTitle"))}</p>
+                <p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:28px;line-height:34px;letter-spacing:-0.6px;">${escapeHtml(t("ctaTitle"))}</p>
                 <p style="margin:0 0 24px;color:#293039;font-size:15px;line-height:24px;">${escapeHtml(t("ctaBody"))}</p>
                 ${talkUrl ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td bgcolor="#11161c" style="background-color:#11161c;"><a href="${escapeHtml(talkUrl)}" style="display:inline-block;padding:14px 20px;color:#f4f7fa;font-size:15px;line-height:20px;font-weight:700;text-decoration:none;">${escapeHtml(t("discussLabel"))}&nbsp;&nbsp;→</a></td></tr></table>` : ""}
                 ${rerunUrl ? `<p style="margin:20px 0 0;font-size:13px;line-height:20px;"><a href="${escapeHtml(rerunUrl)}" style="color:#11161c;text-decoration:underline;">${escapeHtml(t("rerunLabel"))}</a></p>` : ""}
