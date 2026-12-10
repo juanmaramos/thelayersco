@@ -179,7 +179,7 @@ describe("POST /api/estimate", () => {
     )
     const recipient = bodies.find((body) => body.to === "operador@example.com")
     expect(recipient.subject).toBe(
-      "Tu estimación de oportunidad de flujo de trabajo de Layers"
+      "Tu estimación de Layers para un flujo de trabajo"
     )
     expect(recipient.text).toContain("Hola Ada,")
     expect(recipient.text).toContain("Media (50% del trabajo")
