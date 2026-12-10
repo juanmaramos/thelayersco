@@ -112,11 +112,14 @@ export async function POST(request: Request) {
   const emailT = getEstimateEmailTranslator(locale)
   const currencyFormatter = new Intl.NumberFormat(formattingTags[locale], {
     currency,
+    currencyDisplay: "narrowSymbol",
     maximumFractionDigits: 0,
     style: "currency",
+    useGrouping: "always",
   })
   const numberFormatter = new Intl.NumberFormat(formattingTags[locale], {
     maximumFractionDigits: 0,
+    useGrouping: "always",
   })
   const greeting = name
     ? emailT("greetingNamed", { name })

@@ -73,7 +73,7 @@ export function WorkflowOpportunityCalculator({
   const estimateEmailId = useId()
   const estimateConsentId = useId()
   const started = useRef(false)
-  const [currency, setCurrency] = useState<Currency>("USD")
+  const [currency, setCurrency] = useState<Currency>(locale === "es" ? "EUR" : "USD")
   const [people, setPeople] = useState(12)
   const [hoursPerPersonPerWeek, setHoursPerPersonPerWeek] = useState(15)
   const [annualEmploymentCost, setAnnualEmploymentCost] = useState(80_000)
@@ -109,13 +109,18 @@ export function WorkflowOpportunityCalculator({
     () =>
       new Intl.NumberFormat(formatTag, {
         currency,
+        currencyDisplay: "narrowSymbol",
         maximumFractionDigits: 0,
         style: "currency",
+        useGrouping: "always",
       }),
     [currency, formatTag]
   )
   const wholeNumberFormatter = useMemo(
-    () => new Intl.NumberFormat(formatTag, { maximumFractionDigits: 0 }),
+    () => new Intl.NumberFormat(formatTag, {
+        maximumFractionDigits: 0,
+        useGrouping: "always",
+      }),
     [formatTag]
   )
   const handleCurrencyChange = useCallback(
