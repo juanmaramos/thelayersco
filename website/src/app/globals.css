@@ -13,7 +13,6 @@
 @theme inline {
   --font-sans: "Instrument Sans Variable", "Instrument Sans", "Avenir Next", sans-serif;
   --font-heading: "Instrument Sans Variable", "Instrument Sans", "Avenir Next", sans-serif;
-  --font-editorial: var(--font-serif);
   --font-mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
 
   --color-background: var(--background);
