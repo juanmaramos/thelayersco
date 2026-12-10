@@ -9,6 +9,22 @@
 
 > One ink on paper. Cobalt carries the type, the rules, the panels and the pictures; cool off-white paper carries everything else. Pictures are our own drawings of paperwork, printed as dots. There are no mock-ups.
 
+## Style statement
+
+**Name:** One Ink. **Style family:** Swiss / International Typographic Style, with the look of a technical drawing set and a one-colour print.
+
+Layers looks like the working documents of a careful team: one sans-serif family, one cobalt ink on cool off-white paper, large tight sentence-case headlines set flush left, and ruled rows instead of cards. Hierarchy comes from size, space and rules, not from extra colours, weights or effects. Pictures are our own dithered prints of paperwork.
+
+**What it is:** restrained, ordered, plain-spoken, and confident through scale and white space.
+
+**What it is not:**
+- Not brutalist. We do not use rough defaults, clashing colours or deliberately broken layouts.
+- Not editorial-serif. There is no serif and no italic on any live page.
+- Not "AI product" styling. No gradients, glow, glass, floating cards, mock-ups of software, or abstract AI imagery.
+- Not decorative. If an element does not help someone understand or act, it is removed.
+
+**If it needs to be bolder,** make the type larger and tighter, use more full-bleed cobalt fields and leave more empty space. Do not add a second colour, a second typeface or effects. Any change to this statement is a design decision and is recorded in LayerOS.
+
 **Theme:** light
 
 ## Purpose
