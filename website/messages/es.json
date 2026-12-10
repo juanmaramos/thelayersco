@@ -106,7 +106,7 @@
         "name": "Operaciones de People y Workforce",
         "description": "Reduce el trabajo de preparación y coordinación de los equipos de RR. HH. y de personal. Las personas siguen tomando todas las decisiones relevantes.",
         "examples": "Preparación de casos del servicio al empleado, preparación de datos de plantilla, consulta de políticas con fuentes citadas.",
-        "cta": "Hablemos de un flujo de RR. HH."
+        "cta": "Hablemos de un flujo de RR. HH. o de personal"
       },
       "services": {
         "name": "Prestación de servicios profesionales",
@@ -488,7 +488,7 @@
     "name": "Nombre",
     "optional": "(opcional)",
     "emailLabel": "Correo electrónico de trabajo",
-    "emailConsent": "Opcional: envíame también, de vez en cuando, contenidos sobre flujos de trabajo. Puedes darte de baja cuando quieras.",
+    "emailConsent": "Opcional: envíame también contenidos ocasionales sobre flujos de trabajo. Puedes darte de baja cuando quieras.",
     "privacy": "Usamos estos datos para enviarte la estimación y, solo si marcas la casilla, contenidos ocasionales sobre flujos de trabajo. Consulta nuestro <link>Aviso de privacidad</link>.",
     "sendEstimate": "Enviarme mi estimación",
     "estimateSent": "Estimación enviada",
